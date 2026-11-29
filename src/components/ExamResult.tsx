@@ -36,86 +36,139 @@ function generateCertificateImage(sub: ExamSubmission): Promise<string> {
       return;
     }
 
-    // Minecraft Parchment background
-    ctx.fillStyle = '#FAF7F0';
-    ctx.fillRect(0, 0, 1200, 820);
+    const drawCertificate = (logoImg?: HTMLImageElement) => {
+      // Minecraft Parchment background
+      ctx.fillStyle = '#FAF7F0';
+      ctx.fillRect(0, 0, 1200, 820);
 
-    // Outer Proctors Border
-    ctx.strokeStyle = '#2A241E';
-    ctx.lineWidth = 12;
-    ctx.strokeRect(12, 12, 1176, 796);
+      // Outer Proctors Border
+      ctx.strokeStyle = '#2A241E';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(12, 12, 1176, 796);
 
-    ctx.strokeStyle = '#16A34A';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(20, 20, 1160, 780);
+      ctx.strokeStyle = '#16A34A';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, 1160, 780);
 
-    // Header banner
-    ctx.fillStyle = '#1C1917';
-    ctx.fillRect(36, 36, 1128, 90);
+      // Header banner
+      ctx.fillStyle = '#1C1917';
+      ctx.fillRect(36, 36, 1128, 90);
 
-    ctx.fillStyle = '#FAF7F0';
-    ctx.font = 'bold 34px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('UJIAN MAUPINTAR - SERTIFIKAT HASIL SAS KELAS 8', 600, 92);
+      if (logoImg) {
+        ctx.drawImage(logoImg, 50, 48, 66, 66);
+      }
 
-    // Student Info Card
-    ctx.fillStyle = '#FFFFFF';
-    ctx.strokeStyle = '#2A241E';
-    ctx.lineWidth = 3;
-    ctx.fillRect(50, 150, 1100, 130);
-    ctx.strokeRect(50, 150, 1100, 130);
+      ctx.fillStyle = '#FAF7F0';
+      ctx.font = 'bold 30px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('MAUPINTAR · SERTIFIKAT HASIL UJIAN SAS KELAS 8', 640, 92);
 
-    ctx.fillStyle = '#1C1917';
-    ctx.font = 'bold 22px sans-serif';
-    ctx.textAlign = 'left';
-    ctx.fillText(`Nama Siswa: ${sub.studentName}`, 80, 195);
-    ctx.fillText(`Kelas: ${sub.studentClass}`, 750, 195);
-    ctx.fillText(`Mata Pelajaran: ${sub.subjectName}`, 80, 240);
-    ctx.fillText(`Mode: ${sub.modeLabel}`, 750, 240);
+      // Student Info Card
+      ctx.fillStyle = '#FFFFFF';
+      ctx.strokeStyle = '#2A241E';
+      ctx.lineWidth = 3;
+      ctx.fillRect(50, 145, 1100, 130);
+      ctx.strokeRect(50, 145, 1100, 130);
 
-    // Score & Stats Card
-    ctx.fillStyle = '#F5F5F4';
-    ctx.fillRect(50, 305, 1100, 260);
-    ctx.strokeRect(50, 305, 1100, 260);
+      ctx.fillStyle = '#1C1917';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Nama Siswa: ${sub.studentName}`, 80, 190);
+      ctx.fillText(`Kelas: ${sub.studentClass}`, 750, 190);
+      ctx.fillText(`Mata Pelajaran: ${sub.subjectName}`, 80, 235);
+      ctx.fillText(`Mode: ${sub.modeLabel}`, 750, 235);
 
-    ctx.fillStyle = '#15803D';
-    ctx.font = 'bold 60px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(`NILAI: ${sub.score} / 100`, 600, 385);
+      // Score & Stats Card
+      ctx.fillStyle = '#F5F5F4';
+      ctx.fillRect(50, 290, 1100, 230);
+      ctx.strokeRect(50, 290, 1100, 230);
 
-    ctx.fillStyle = '#44403C';
-    ctx.font = 'bold 20px sans-serif';
-    ctx.fillText(`Status KKM 75: ${sub.kkmStatus}`, 600, 430);
-    ctx.fillText(`Total Pelanggaran / Kecurangan: ${sub.totalViolations} (${sub.honestyStatus})`, 600, 470);
-    ctx.fillText(`Percobaan Mengerjakan: Ke-${sub.attemptNumber || 1}`, 600, 510);
+      ctx.fillStyle = '#15803D';
+      ctx.font = 'bold 54px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`NILAI: ${sub.score} / 100`, 600, 355);
 
-    // Readiness Footer Box
-    const isReady = sub.score >= 75 && sub.totalViolations === 0;
-    ctx.fillStyle = isReady ? '#DCFCE7' : '#FEE2E2';
-    ctx.fillRect(50, 585, 1100, 160);
-    ctx.strokeStyle = isReady ? '#16A34A' : '#DC2626';
-    ctx.strokeRect(50, 585, 1100, 160);
+      ctx.fillStyle = '#44403C';
+      ctx.font = 'bold 19px sans-serif';
+      ctx.fillText(`Status KKM 75: ${sub.kkmStatus}`, 600, 400);
+      ctx.fillText(`Total Pelanggaran / Kecurangan: ${sub.totalViolations} (${sub.honestyStatus})`, 600, 440);
+      ctx.fillText(`Percobaan Mengerjakan: Ke-${sub.attemptNumber || 1}`, 600, 480);
 
-    ctx.fillStyle = isReady ? '#14532D' : '#991B1B';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(
-      isReady
-        ? '🚀 KETERANGAN: SIAP UJIAN BESOK! (Pertahankan prestasi gemilangmu)'
-        : '📚 KETERANGAN: HARUS BELAJAR LAGI & LEBIH TELITI! (Ayo pelajari kembali Materi Inti)',
-      600,
-      645
-    );
+      // Readiness Footer Box
+      const isReady = sub.score >= 75 && sub.totalViolations === 0;
+      ctx.fillStyle = isReady ? '#DCFCE7' : '#FEE2E2';
+      ctx.fillRect(50, 535, 1100, 150);
+      ctx.strokeStyle = isReady ? '#16A34A' : '#DC2626';
+      ctx.strokeRect(50, 535, 1100, 150);
 
-    ctx.fillStyle = '#57534E';
-    ctx.font = '15px sans-serif';
-    ctx.fillText(
-      `Sertifikat Cadangan Otomatis · Waktu Kirim: ${new Date(sub.submittedAt).toLocaleString('id-ID')} · MauPintar Sidoarjo`,
-      600,
-      705
-    );
+      ctx.fillStyle = isReady ? '#14532D' : '#991B1B';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        isReady
+          ? '🚀 KETERANGAN: SIAP UJIAN BESOK! (Pertahankan prestasi gemilangmu)'
+          : '📚 KETERANGAN: HARUS BELAJAR LAGI & LEBIH TELITI! (Ayo pelajari kembali Materi Inti)',
+        600,
+        595
+      );
 
-    resolve(canvas.toDataURL('image/png'));
+      // ==========================================
+      // OFFICIAL MAUPINTAR SECURITY STAMP / SEAL
+      // ==========================================
+      ctx.save();
+      ctx.translate(970, 610);
+
+      // Outer gold/green stamp circle
+      ctx.beginPath();
+      ctx.arc(0, 0, 62, 0, Math.PI * 2);
+      ctx.fillStyle = '#FEF3C7';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#15803D';
+      ctx.stroke();
+
+      // Inner dashed security ring
+      ctx.beginPath();
+      ctx.arc(0, 0, 53, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = '#B45309';
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#14532D';
+      ctx.font = 'bold 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('MAUPINTAR OFFICIAL', 0, -22);
+      ctx.font = 'bold 12px monospace';
+      ctx.fillStyle = '#B45309';
+      ctx.fillText('★ VERIFIED ★', 0, -4);
+      ctx.font = 'bold 9px monospace';
+      ctx.fillStyle = '#1C1917';
+      ctx.fillText('SECURE SEAL', 0, 13);
+      ctx.font = '8px monospace';
+      ctx.fillText(`ID:${sub.sessionId.slice(0, 6).toUpperCase()}`, 0, 28);
+
+      ctx.restore();
+
+      // Footer metadata & anti-tamper notice
+      ctx.fillStyle = '#57534E';
+      ctx.font = '13px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(
+        `Dokumen Resmi Otomatis · Waktu Submit: ${new Date(sub.submittedAt).toLocaleString('id-ID')} · Terproteksi Stempel MauPintar (Anti AI-Tamper)`,
+        600,
+        720
+      );
+
+      resolve(canvas.toDataURL('image/png'));
+    };
+
+    const logo = new Image();
+    logo.crossOrigin = 'anonymous';
+    logo.src = '/assets/logo-maupintar.png';
+    logo.onload = () => drawCertificate(logo);
+    logo.onerror = () => drawCertificate();
   });
 }
 
