@@ -1,0 +1,6 @@
+{
+  "name": "MauPintar SAS Kelas 8",
+  "description": "Platform persiapan Sumatif Akhir Semester (SAS) Ganjil Kelas 8 Kabupaten Sidoarjo oleh MauPintar Bimbingan Belajar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

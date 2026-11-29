@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: "Silkscreen", monospace;
+    --font-sans: "Plus Jakarta Sans", "Noto Sans Javanese", "Noto Naskh Arabic", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F4F1EA;
+    color: #1C1917;
+    background-image:
+      linear-gradient(rgba(42, 36, 30, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42, 36, 30, 0.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minecraft-inspired crisp block cards & tactile buttons */
+.mc-card {
+  background-color: #FFFFFF;
+  border: 2px solid #2A241E;
+  box-shadow: 0 4px 0 #2A241E;
+}
+
+.mc-card-stone {
+  background-color: #EDE8DC;
+  border: 2px solid #2A241E;
+  box-shadow: 0 4px 0 #2A241E;
+}
+
+.mc-btn {
+  border: 2px solid #1C1917;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    0 3px 0 #1C1917;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.mc-btn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.mc-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(0, 0, 0, 0.2),
+    0 1px 0 #1C1917;
+}
+
+.mc-btn-emerald {
+  background-color: #16A34A;
+  color: #FFFFFF;
+}
+
+.mc-btn-oak {
+  background-color: #B45309;
+  color: #FFFFFF;
+}
+
+.mc-btn-redstone {
+  background-color: #DC2626;
+  color: #FFFFFF;
+}
+
+.mc-btn-stone {
+  background-color: #E7E2D6;
+  color: #1C1917;
+}
+
+.mc-btn-diamond {
+  background-color: #0284C7;
+  color: #FFFFFF;
+}
+
+.mc-input {
+  border: 2px solid #2A241E;
+  background-color: #FFFFFF;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.mc-input:focus {
+  outline: none;
+  border-color: #16A34A;
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.06), 0 0 0 3px rgba(22, 163, 74, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-btn {
+    transition: none;
+  }
+}
