@@ -20,6 +20,7 @@ import type {
 } from '../types';
 import { audioEngine } from '../utils/audioEngine';
 import { formatMathText, stripMathForSpeech } from '../utils/mathText';
+import { RichText } from './RichText';
 
 interface ExamSessionProps {
   session: ActiveExamSession;
@@ -527,9 +528,10 @@ export function ExamSession({
             </button>
           </div>
 
-          <p className="text-base sm:text-lg text-[#1C1917] font-medium leading-relaxed">
-            {formatMathText(activeQuestion.question)}
-          </p>
+          <RichText
+            text={activeQuestion.question}
+            className="text-base sm:text-lg text-[#1C1917] font-medium leading-relaxed"
+          />
 
           {/* Shuffled Options A, B, C, D */}
           <div className="space-y-3">

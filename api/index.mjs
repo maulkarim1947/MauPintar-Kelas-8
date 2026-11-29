@@ -353,6 +353,10 @@ function createApp() {
       violationSummary: String(body.violationSummary || "Tidak ada pelanggaran"),
       honestyStatus: body.honestyStatus === "Pelanggaran Fokus" || body.honestyStatus === "Perlu Perhatian" ? body.honestyStatus : "Jujur Penuh",
       durationUsedSeconds: Number(body.durationUsedSeconds) || 0,
+      attemptNumber: Number(body.attemptNumber) || 1,
+      readinessStatus: String(
+        body.readinessStatus || (Number(body.score) >= 75 && (Number(body.totalViolations) || 0) === 0 ? "Siap Ujian Besok!" : "Harus Belajar Lagi")
+      ),
       syncedToSheet: false
     };
     const url = getEffectiveAppsScriptUrl();

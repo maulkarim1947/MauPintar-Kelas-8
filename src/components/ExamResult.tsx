@@ -14,6 +14,7 @@ import type { SubjectBank } from '../content/questions';
 import type { ExamSubmission, OptionKey } from '../types';
 import { audioEngine } from '../utils/audioEngine';
 import { formatMathText } from '../utils/mathText';
+import { RichText } from './RichText';
 
 interface ExamResultProps {
   submission: ExamSubmission;
@@ -118,6 +119,33 @@ function generateCertificateImage(sub: ExamSubmission): Promise<string> {
   });
 }
 
+async function downloadCanvasPng(sub: ExamSubmission, filename: string): Promise<void> {
+  const dataUrl = await generateCertificateImage(sub);
+  if (!dataUrl) return;
+
+  try {
+    const res = await fetch(dataUrl);
+    const blob = await res.blob();
+    const blobUrl = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = blobUrl;
+    a.download = filename;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+    return;
+  } catch {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+}
+
 export function ExamResult({
   submission,
   subject,
@@ -135,14 +163,10 @@ export function ExamResult({
     setDownloadingCert(true);
     audioEngine.playClick();
     try {
-      const dataUrl = await generateCertificateImage(submission);
-      if (!dataUrl) return;
-      const a = document.createElement('a');
-      a.href = dataUrl;
       const cleanName = submission.studentName.replace(/[^a-zA-Z0-9]/g, '_');
       const cleanSubject = submission.subjectName.replace(/[^a-zA-Z0-9]/g, '_');
-      a.download = `Sertifikat_Nilai_SAS_${cleanName}_${cleanSubject}_Percobaan_${submission.attemptNumber || 1}.png`;
-      a.click();
+      const filename = `Sertifikat_Nilai_SAS_${cleanName}_${cleanSubject}_Percobaan_${submission.attemptNumber || 1}.png`;
+      await downloadCanvasPng(submission, filename);
       audioEngine.playXpOrb();
     } catch {
       // Ignore
@@ -354,9 +378,10 @@ export function ExamResult({
                   </span>
                 </div>
 
-                <p className="text-sm sm:text-base font-medium text-[#1C1917] leading-relaxed">
-                  {formatMathText(q.question)}
-                </p>
+                <RichText
+                  text={q.question}
+                  className="text-sm sm:text-base font-medium text-[#1C1917] leading-relaxed"
+                />
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
                   <div className="p-2.5 bg-[#FAF7F0] border border-[#2A241E]/25">
@@ -373,9 +398,10 @@ export function ExamResult({
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-[#44403C] bg-[#F5F5F4] p-3 border border-[#2A241E]/15">
-                  <strong>Pembahasan:</strong> {formatMathText(q.explanation)}
-                </p>
+                <div className="text-xs sm:text-sm text-[#44403C] bg-[#F5F5F4] p-3 border border-[#2A241E]/15 space-y-1.5">
+                  <strong className="block text-[#1C1917]">Pembahasan:</strong>
+                  <RichText text={q.explanation} />
+                </div>
               </div>
             );
           })}

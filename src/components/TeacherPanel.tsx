@@ -23,6 +23,7 @@ import type { SubjectBank } from '../content/questions';
 import type { ExamSubmission } from '../types';
 import { audioEngine } from '../utils/audioEngine';
 import { formatMathText } from '../utils/mathText';
+import { RichText } from './RichText';
 import {
   createSasSpreadsheet,
   findOrCreateSasSpreadsheet,
@@ -156,6 +157,8 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
 
   const [activeTab, setActiveTab] = useState<'analytics' | 'questions' | 'settings'>('analytics');
   const [teacherSubjectId, setTeacherSubjectId] = useState(subjects[0].id);
+  const [questionSearch, setQuestionSearch] = useState('');
+  const [selectedQuestionNum, setSelectedQuestionNum] = useState<number | null>(null);
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [loadingData, setLoadingData] = useState(false);
 
@@ -828,7 +831,7 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
         )}
       </div>
 
-      {activeTab === 'analytics' ? (
+      {activeTab === 'analytics' && (
         <div className="space-y-6">
           {/* Filters + Export CSV */}
           <div className="mc-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
@@ -1209,11 +1212,23 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
                                     <span className="font-mono-num">{s.wrongNumbers}</span>
                                   </div>
                                 </div>
-                                <div className="pt-1 text-[#44403C]">
-                                  <span className="font-bold text-[#1C1917]">Rincian Kecurangan:</span>{' '}
-                                  Keluar Tab/Aplikasi = {s.violations.tabBlurCount} · Split-Screen/Keluar Fullscreen ={' '}
-                                  {s.violations.splitFullscreenCount} · Salin/Tempel/Pintasan ={' '}
-                                  {s.violations.copyShortcutCount}
+                                <div className="pt-1 text-[#44403C] space-y-1">
+                                  <div>
+                                    <span className="font-bold text-[#1C1917]">Percobaan & Kesiapan:</span>{' '}
+                                    Percobaan ke-{s.attemptNumber || 1} ·{' '}
+                                    <span className="font-bold">
+                                      {s.readinessStatus ||
+                                        (s.score >= 75 && s.totalViolations === 0
+                                          ? 'SIAP UJIAN BESOK'
+                                          : 'HARUS BELAJAR LAGI')}
+                                    </span>
+                                  </div>
+                                  <div>
+                                    <span className="font-bold text-[#1C1917]">Rincian Kecurangan:</span>{' '}
+                                    Keluar Tab/Aplikasi = {s.violations.tabBlurCount} · Split-Screen/Keluar Fullscreen ={' '}
+                                    {s.violations.splitFullscreenCount} · Salin/Tempel/Pintasan ={' '}
+                                    {s.violations.copyShortcutCount}
+                                  </div>
                                   {s.syncError && (
                                     <span className="block text-[#B45309] mt-1">
                                       Catatan Sinkronisasi: {s.syncError}
@@ -1232,7 +1247,194 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
             )}
           </div>
         </div>
-      ) : (
+      )}
+
+      {activeTab === 'questions' && (() => {
+        const currentBank = subjects.find((s) => s.id === teacherSubjectId) || subjects[0];
+        const query = questionSearch.trim().toLowerCase();
+        const keyCounts = { A: 0, B: 0, C: 0, D: 0 };
+        currentBank.questions.forEach((q) => {
+          keyCounts[q.correctKey] += 1;
+        });
+        const mappedQuestions = currentBank.questions.filter((q) => {
+          if (selectedQuestionNum !== null && q.number !== selectedQuestionNum) {
+            return false;
+          }
+          if (!query) return true;
+          return (
+            String(q.number) === query ||
+            q.question.toLowerCase().includes(query) ||
+            q.explanation.toLowerCase().includes(query) ||
+            Object.values(q.options).some((opt) => opt.toLowerCase().includes(query))
+          );
+        });
+
+        return (
+          <div className="space-y-5">
+            {/* Subject Selector + Search + Key Map */}
+            <div className="mc-card p-5 bg-[#FAF7F0] space-y-4">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                  <h2 className="font-pixel text-sm sm:text-base text-[#1C1917]">
+                    Pemetaan Kunci Jawaban & Pembahasan Lengkap ({currentBank.name})
+                  </h2>
+                  <p className="text-xs text-[#57534E] mt-1">
+                    Sebaran Kunci Jawaban: A = {keyCounts.A} · B = {keyCounts.B} · C = {keyCounts.C} · D = {keyCounts.D} (Opsi juga diacak per sesi siswa)
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[440px]">
+                  <div>
+                    <label
+                      htmlFor="teacher-subject-select"
+                      className="block text-xs font-bold text-[#1C1917] mb-1"
+                    >
+                      Pilih Mata Pelajaran
+                    </label>
+                    <select
+                      id="teacher-subject-select"
+                      value={currentBank.id}
+                      onChange={(e) => {
+                        audioEngine.playClick();
+                        setTeacherSubjectId(e.target.value);
+                        setSelectedQuestionNum(null);
+                      }}
+                      className="mc-input w-full px-3 py-2 text-xs sm:text-sm font-semibold"
+                    >
+                      {subjects.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name} ({s.questions.length} Soal)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="teacher-question-search"
+                      className="block text-xs font-bold text-[#1C1917] mb-1"
+                    >
+                      Cari Nomor / Kata Kunci
+                    </label>
+                    <input
+                      id="teacher-question-search"
+                      type="text"
+                      value={questionSearch}
+                      onChange={(e) => {
+                        setQuestionSearch(e.target.value);
+                        setSelectedQuestionNum(null);
+                      }}
+                      placeholder="Mis. 14, tajwid, tuas..."
+                      className="mc-input w-full px-3 py-2 text-xs sm:text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Numbered Quick Map Grid */}
+              <div className="pt-3 border-t border-[#2A241E]/15 space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#1C1917]">
+                    Peta Nomor Soal & Kunci Jawaban (Klik nomor untuk fokus):
+                  </span>
+                  {selectedQuestionNum !== null && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        audioEngine.playClick();
+                        setSelectedQuestionNum(null);
+                      }}
+                      className="text-xs font-bold text-[#0284C7] hover:underline"
+                    >
+                      Tampilkan Semua ({currentBank.questions.length} Soal)
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5">
+                  {currentBank.questions.map((q) => {
+                    const isFocused = selectedQuestionNum === q.number;
+                    return (
+                      <button
+                        key={q.number}
+                        type="button"
+                        onClick={() => {
+                          audioEngine.playClick();
+                          setSelectedQuestionNum(isFocused ? null : q.number);
+                        }}
+                        className={`px-2 py-1.5 border-2 font-mono-num text-xs font-bold transition-colors flex items-center justify-center gap-1 ${
+                          isFocused
+                            ? 'bg-[#0284C7] text-white border-[#1C1917]'
+                            : 'bg-white text-[#1C1917] border-[#2A241E]/40 hover:bg-[#DCFCE7] hover:border-[#16A34A]'
+                        }`}
+                      >
+                        <span>{q.number}.</span>
+                        <span className={isFocused ? 'text-[#FEF08A]' : 'text-[#15803D]'}>
+                          {q.correctKey}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Mapped Question Cards */}
+            {mappedQuestions.length === 0 ? (
+              <div className="mc-card p-8 text-center text-sm text-[#57534E]">
+                Tidak ditemukan soal yang sesuai dengan kata kunci tersebut.
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {mappedQuestions.map((q) => (
+                  <article key={q.number} className="mc-card p-5 space-y-3 bg-white">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#2A241E]/15">
+                      <span className="font-pixel text-xs sm:text-sm text-[#1C1917]">
+                        Nomor {q.number} · {currentBank.shortName}
+                      </span>
+                      <span className="font-mono-num text-xs font-bold text-[#14532D] bg-[#DCFCE7] px-2.5 py-1 border border-[#16A34A]">
+                        Kunci Jawaban: {q.correctKey}
+                      </span>
+                    </div>
+
+                    <RichText
+                      text={q.question}
+                      className="text-sm sm:text-base font-medium text-[#1C1917] leading-relaxed"
+                    />
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+                      {(['A', 'B', 'C', 'D'] as const).map((key) => {
+                        const isAnswer = q.correctKey === key;
+                        return (
+                          <div
+                            key={key}
+                            className={`p-2.5 border-2 flex items-start gap-2 ${
+                              isAnswer
+                                ? 'bg-[#DCFCE7] border-[#16A34A] text-[#14532D] font-semibold'
+                                : 'bg-[#FAF7F0] border-[#2A241E]/25 text-[#292524]'
+                            }`}
+                          >
+                            <span className="font-mono-num font-bold shrink-0">{key}.</span>
+                            <span className="flex-1">{formatMathText(q.options[key])}</span>
+                            {isAnswer && <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#15803D]" />}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    <div className="p-3 bg-[#EFF6FF] border border-[#1D4ED8]/35 text-xs sm:text-sm text-[#1E3A8A] space-y-1">
+                      <span className="font-bold block">Pembahasan Lengkap:</span>
+                      <RichText text={q.explanation} />
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
+      {activeTab === 'settings' && (
         <div className="space-y-6">
           {/* Direct Google Drive & Google Sheets Integration */}
           <div className="mc-card p-6 space-y-4 bg-[#FAF7F0]">

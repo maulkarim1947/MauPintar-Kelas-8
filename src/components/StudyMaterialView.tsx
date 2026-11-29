@@ -11,7 +11,7 @@ import {
 import type { SubjectBank } from '../content/questions';
 import { STUDY_MATERIALS } from '../content/studyMaterials';
 import { audioEngine } from '../utils/audioEngine';
-import { formatMathText } from '../utils/mathText';
+import { RichText } from './RichText';
 
 interface StudyMaterialViewProps {
   subjects: SubjectBank[];
@@ -117,10 +117,12 @@ export function StudyMaterialView({
                 <ul className="space-y-2 text-sm text-[#292524] leading-relaxed">
                   {section.summaryPoints.map((pt, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="font-mono-num text-xs font-bold text-[#16A34A] mt-1">
+                      <span className="font-mono-num text-xs font-bold text-[#16A34A] mt-1 shrink-0">
                         {i + 1}.
                       </span>
-                      <span>{formatMathText(pt)}</span>
+                      <div className="min-w-0 flex-1">
+                        <RichText text={pt} />
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -134,10 +136,12 @@ export function StudyMaterialView({
                   <ul className="space-y-1.5 text-sm text-[#292524] leading-relaxed">
                     {section.formulasOrRules.map((rule, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="font-mono-num text-xs font-bold text-[#B45309] mt-1">
+                        <span className="font-mono-num text-xs font-bold text-[#B45309] mt-1 shrink-0">
                           •
                         </span>
-                        <span>{formatMathText(rule)}</span>
+                        <div className="min-w-0 flex-1">
+                          <RichText text={rule} />
+                        </div>
                       </li>
                     ))}
                   </ul>
@@ -149,9 +153,14 @@ export function StudyMaterialView({
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Contoh Soal & Kunci Cepat</span>
                     </p>
-                    <ul className="space-y-1 text-xs sm:text-sm text-[#1E3A8A] leading-relaxed">
+                    <ul className="space-y-1.5 text-xs sm:text-sm text-[#1E3A8A] leading-relaxed">
                       {section.keyExamples.map((ex, i) => (
-                        <li key={i}>• {formatMathText(ex)}</li>
+                        <li key={i} className="flex items-start gap-1.5">
+                          <span className="shrink-0">•</span>
+                          <div className="min-w-0 flex-1">
+                            <RichText text={ex} />
+                          </div>
+                        </li>
                       ))}
                     </ul>
                   </div>
@@ -162,9 +171,10 @@ export function StudyMaterialView({
                     <Lightbulb className="w-4 h-4" />
                     <span>Cara Cepat Menjawab Soal</span>
                   </p>
-                  <p className="text-sm text-[#422006] leading-relaxed">
-                    {formatMathText(section.thinkingPattern)}
-                  </p>
+                  <RichText
+                    text={section.thinkingPattern}
+                    className="text-sm text-[#422006] leading-relaxed"
+                  />
                 </div>
               </div>
             </div>
