@@ -10,7 +10,7 @@ import {
   ArrowRight,
   UserCheck,
 } from 'lucide-react';
-import type { SubjectBank } from '../data/questions';
+import type { SubjectBank } from '../content/questions';
 import type { ActiveExamSession, ExamMode } from '../types';
 import { audioEngine } from '../utils/audioEngine';
 

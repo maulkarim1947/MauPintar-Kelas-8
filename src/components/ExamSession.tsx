@@ -10,7 +10,7 @@ import {
   AlertTriangle,
   CheckCircle2,
 } from 'lucide-react';
-import type { SubjectBank } from '../data/questions';
+import type { SubjectBank } from '../content/questions';
 import type {
   ActiveExamSession,
   ExamSubmission,

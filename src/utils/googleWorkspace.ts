@@ -7,7 +7,7 @@ import {
   type User,
 } from 'firebase/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
-import { SUBJECT_BANKS } from '../data/questions';
+import { SUBJECT_BANKS } from '../content/questions';
 import type { ExamSubmission, HonestyStatus } from '../types';
 
 export const SCOPES = [

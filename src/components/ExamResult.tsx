@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle2, XCircle, RotateCcw, BookOpen, ShieldCheck, CloudCheck, CloudAlert } from 'lucide-react';
-import type { SubjectBank } from '../data/questions';
+import type { SubjectBank } from '../content/questions';
 import type { ExamSubmission, OptionKey } from '../types';
 import { audioEngine } from '../utils/audioEngine';
 import { formatMathText } from '../utils/mathText';

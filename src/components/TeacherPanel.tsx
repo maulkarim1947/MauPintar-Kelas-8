@@ -18,7 +18,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
-import type { SubjectBank } from '../data/questions';
+import type { SubjectBank } from '../content/questions';
 import type { ExamSubmission } from '../types';
 import { audioEngine } from '../utils/audioEngine';
 import {

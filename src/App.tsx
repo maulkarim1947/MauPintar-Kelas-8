@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { SUBJECT_BANKS } from './data/questions';
+import { SUBJECT_BANKS } from './content/questions';
 import type { ActiveExamSession, ExamMode, ExamSubmission, OptionKey } from './types';
 import { Header, type AppView } from './components/Header';
 import { AudioControlBar } from './components/AudioControlBar';

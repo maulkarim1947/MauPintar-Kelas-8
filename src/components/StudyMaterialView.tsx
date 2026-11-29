@@ -8,8 +8,8 @@ import {
   Link2,
   Sparkles,
 } from 'lucide-react';
-import type { SubjectBank } from '../data/questions';
-import { STUDY_MATERIALS } from '../data/studyMaterials';
+import type { SubjectBank } from '../content/questions';
+import { STUDY_MATERIALS } from '../content/studyMaterials';
 import { audioEngine } from '../utils/audioEngine';
 import { formatMathText } from '../utils/mathText';
 
