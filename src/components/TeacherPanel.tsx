@@ -40,6 +40,18 @@ interface AuthStatus {
   envConfigured: boolean;
   hasClaimedPasscode: boolean;
   needsSetup: boolean;
+  isVercel?: boolean;
+  hasSessionSecret?: boolean;
+  storageMode?: string;
+}
+
+async function safeReadJson<T>(res: Response): Promise<T> {
+  const text = await res.text();
+  try {
+    return JSON.parse(text) as T;
+  } catch {
+    throw new Error(`Respons server tidak valid (HTTP ${res.status}).`);
+  }
 }
 
 type TimeFilter = 'all' | 'today' | '7d' | '30d';
@@ -196,44 +208,44 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
   const loadTeacherData = useCallback(async (authToken: string) => {
     setLoadingData(true);
     try {
-      const [analyticsRes, settingsRes] = await Promise.all([
-        fetch('/api/teacher/analytics', {
-          headers: { Authorization: `Bearer ${authToken}` },
-        }),
-        fetch('/api/teacher/settings', {
-          headers: { Authorization: `Bearer ${authToken}` },
-        }),
-      ]);
+      const dashRes = await fetch('/api/teacher/dashboard', {
+        headers: { Authorization: `Bearer ${authToken}` },
+      });
 
-      if (analyticsRes.status === 401 || settingsRes.status === 401) {
+      if (dashRes.status === 401) {
         setToken(null);
         setAuthError('Sesi berakhir. Silakan masukkan sandi guru kembali.');
         return null;
       }
 
-      let latestSubs: ExamSubmission[] = [];
-      let latestSheetId = '';
-      if (analyticsRes.ok) {
-        const aData = (await analyticsRes.json()) as { submissions?: ExamSubmission[] };
-        latestSubs = aData.submissions || [];
-        setSubmissions(latestSubs);
+      if (!dashRes.ok) {
+        return null;
       }
-      if (settingsRes.ok) {
-        const sData = (await settingsRes.json()) as {
+
+      const dData = await safeReadJson<{
+        submissions?: ExamSubmission[];
+        settings?: {
           appsScriptUrl?: string;
           spreadsheetId?: string;
           spreadsheetUrl?: string;
           envAppsScriptConfigured?: boolean;
           pendingCount?: number;
         };
-        latestSheetId = sData.spreadsheetId || '';
-        setAppsScriptUrl(sData.appsScriptUrl || '');
-        setSpreadsheetId(latestSheetId);
-        setSpreadsheetUrl(sData.spreadsheetUrl || '');
-        setEnvAppsScriptConfigured(Boolean(sData.envAppsScriptConfigured));
-        setPendingCount(Number(sData.pendingCount) || 0);
-      }
+      }>(dashRes);
+
+      const latestSubs = dData.submissions || [];
+      const sData = dData.settings || {};
+      const latestSheetId = sData.spreadsheetId || '';
+      setSubmissions(latestSubs);
+      setAppsScriptUrl(sData.appsScriptUrl || '');
+      setSpreadsheetId(latestSheetId);
+      setSpreadsheetUrl(sData.spreadsheetUrl || '');
+      setEnvAppsScriptConfigured(Boolean(sData.envAppsScriptConfigured));
+      setPendingCount(Number(sData.pendingCount) || 0);
+
       return { submissions: latestSubs, spreadsheetId: latestSheetId };
+    } catch {
+      return null;
     } finally {
       setLoadingData(false);
     }
@@ -374,7 +386,7 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ passcode: passcodeInput }),
       });
-      const data = (await res.json()) as { ok?: boolean; token?: string; error?: string };
+      const data = await safeReadJson<{ ok?: boolean; token?: string; error?: string }>(res);
       if (!res.ok || !data.token) {
         setAuthError(data.error || 'Gagal masuk ke Panel Guru.');
         return;
@@ -383,8 +395,8 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
       setToken(data.token);
       setAuthStatus((prev) => (prev ? { ...prev, needsSetup: false, hasClaimedPasscode: true } : prev));
       loadTeacherData(data.token);
-    } catch {
-      setAuthError('Tidak dapat menghubungi server.');
+    } catch (err) {
+      setAuthError(err instanceof Error ? err.message : 'Tidak dapat menghubungi server.');
     } finally {
       setAuthLoading(false);
     }
@@ -1362,6 +1374,21 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
             <p className="text-sm text-[#44403C] leading-relaxed">
               Tempelkan URL Web App Google Apps Script (<code className="font-mono-num">doPost</code>) Anda agar setiap siswa menekan Kumpulkan, nilai langsung tercatat rapi ke Google Spreadsheet 24 jam tanpa guru harus online.
             </p>
+
+            {authStatus?.isVercel && (
+              <div className="p-3 bg-[#FEF3C7] border border-[#D97706] text-xs text-[#78350F] space-y-1">
+                <p className="font-bold">Mode Vercel Serverless Aktif</p>
+                <p>
+                  Agar data nilai tersimpan permanen 24 jam tanpa terdampak reset container Vercel, pastikan{' '}
+                  <strong>APPS_SCRIPT_URL</strong> dan <strong>TEACHER_PASSCODE</strong> sudah diisi di{' '}
+                  <em>Vercel Project Settings → Environment Variables</em>, serta tambahkan domain{' '}
+                  <code className="font-mono-num">
+                    {typeof window !== 'undefined' ? window.location.hostname : '*.vercel.app'}
+                  </code>{' '}
+                  ke <em>Firebase Console → Authentication → Authorized domains</em> untuk login Google Drive.
+                </p>
+              </div>
+            )}
 
             {envAppsScriptConfigured && (
               <div className="p-3 bg-[#DCFCE7] border border-[#16A34A] text-xs text-[#14532D]">

@@ -1,6 +1,13 @@
 import express, { type Request, type Response, type NextFunction } from 'express';
 import crypto from 'crypto';
-import { readStore, writeStore, hashPasscode, verifyHashedPasscode, safeComparePlain } from './store.js';
+import {
+  readStore,
+  writeStore,
+  hashPasscode,
+  verifyHashedPasscode,
+  safeComparePlain,
+  getStorageMode,
+} from './store.js';
 import type { ActiveExamSession, ExamSubmission } from '../src/types.js';
 
 const SIGNING_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
@@ -102,7 +109,7 @@ async function pushToAppsScript(
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 12000);
+  const timeout = setTimeout(() => controller.abort(), 8000);
   try {
     const response = await fetch(url, {
       method: 'POST',
@@ -160,10 +167,28 @@ function escapeCsvCell(value: string | number | boolean): string {
 
 export function createApp() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  const jsonParser = express.json({ limit: '1mb' });
+  app.use((req, res, next) => {
+    if (req.body !== undefined && typeof req.body === 'object' && req.body !== null) {
+      next();
+      return;
+    }
+    jsonParser(req, res, (err) => {
+      if (err) {
+        res.status(400).json({ error: 'Format JSON tidak valid.' });
+        return;
+      }
+      next();
+    });
+  });
 
-  app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'MauPintar SAS Kelas 8 API' });
+  app.get(['/api', '/api/health'], (_req, res) => {
+    res.json({
+      ok: true,
+      service: 'MauPintar SAS Kelas 8 API',
+      storageMode: getStorageMode(),
+      isVercel: Boolean(process.env.VERCEL),
+    });
   });
 
   // Auto-save active exam progress
@@ -271,6 +296,9 @@ export function createApp() {
       envConfigured: Boolean(envPass),
       hasClaimedPasscode: hasClaimed,
       needsSetup: !envPass && !hasClaimed,
+      isVercel: Boolean(process.env.VERCEL),
+      hasSessionSecret: Boolean((process.env.SESSION_SECRET || '').trim()),
+      storageMode: getStorageMode(),
     });
   });
 
@@ -317,6 +345,25 @@ export function createApp() {
       return;
     }
     res.json({ ok: true, token: createTeacherToken() });
+  });
+
+  // Combined dashboard endpoint (analytics + settings in 1 request for serverless efficiency)
+  app.get('/api/teacher/dashboard', requireTeacherAuth, (_req, res) => {
+    const store = readStore();
+    const envUrl = (process.env.APPS_SCRIPT_URL || '').trim();
+    const pendingCount = store.submissions.filter((s) => !s.syncedToSheet).length;
+    res.json({
+      ok: true,
+      submissions: store.submissions,
+      settings: {
+        appsScriptUrl: envUrl || store.settings.appsScriptUrl || '',
+        spreadsheetId: store.settings.spreadsheetId || '',
+        spreadsheetUrl: store.settings.spreadsheetUrl || '',
+        envAppsScriptConfigured: Boolean(envUrl),
+        pendingCount,
+        totalSubmissions: store.submissions.length,
+      },
+    });
   });
 
   // Teacher settings (protected)
@@ -540,6 +587,17 @@ export function createApp() {
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
     res.setHeader('Content-Disposition', 'attachment; filename="rekap-sas-kelas8-maupintar.csv"');
     res.send(csv);
+  });
+
+  app.use('/api', (_req, res) => {
+    res.status(404).json({ error: 'Endpoint API tidak ditemukan.' });
+  });
+
+  app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+    console.error('Unhandled API error:', err);
+    if (!res.headersSent) {
+      res.status(500).json({ error: 'Terjadi kesalahan pada server API.' });
+    }
   });
 
   return app;

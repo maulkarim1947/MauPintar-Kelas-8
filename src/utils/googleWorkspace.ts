@@ -54,6 +54,26 @@ export async function signInGoogleWorkspace(): Promise<{
     }
     cachedAccessToken = credential.accessToken;
     return { user: result.user, accessToken: cachedAccessToken };
+  } catch (err) {
+    const code =
+      typeof err === 'object' && err !== null && 'code' in err
+        ? String((err as { code?: unknown }).code || '')
+        : '';
+    if (code === 'auth/unauthorized-domain') {
+      const host = typeof window !== 'undefined' ? window.location.hostname : 'domain Vercel Anda';
+      throw new Error(
+        `Domain "${host}" belum terdaftar di Firebase Authentication. Buka Firebase Console → Authentication → Settings → Authorized domains lalu tambahkan "${host}".`
+      );
+    }
+    if (code === 'auth/popup-blocked') {
+      throw new Error(
+        'Popup login Google diblokir oleh browser. Izinkan pop-up untuk situs ini lalu klik Sign in with Google lagi.'
+      );
+    }
+    if (code === 'auth/popup-closed-by-user') {
+      throw new Error('Jendela login Google ditutup sebelum proses selesai.');
+    }
+    throw err;
   } finally {
     isSigningIn = false;
   }

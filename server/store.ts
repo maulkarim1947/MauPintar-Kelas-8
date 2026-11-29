@@ -24,35 +24,70 @@ const DEFAULT_STORE: PersistedStore = {
   inProgress: {},
 };
 
+export type StorageMode = 'local-disk' | 'vercel-tmp' | 'memory-only';
+
 let memoryStore: PersistedStore | null = null;
 let activeStorePath: string | null = null;
+let activeStorageMode: StorageMode = 'memory-only';
+
+function readSeedStoreIfPresent(localPath: string): PersistedStore | null {
+  try {
+    if (!fs.existsSync(localPath)) return null;
+    const raw = fs.readFileSync(localPath, 'utf8');
+    const parsed = JSON.parse(raw) as Partial<PersistedStore>;
+    return {
+      settings: {
+        appsScriptUrl: parsed.settings?.appsScriptUrl || '',
+        spreadsheetId: parsed.settings?.spreadsheetId || '',
+        spreadsheetUrl: parsed.settings?.spreadsheetUrl || '',
+        teacherPasscodeHash: parsed.settings?.teacherPasscodeHash,
+      },
+      submissions: Array.isArray(parsed.submissions) ? parsed.submissions : [],
+      inProgress: parsed.inProgress && typeof parsed.inProgress === 'object' ? parsed.inProgress : {},
+    };
+  } catch {
+    return null;
+  }
+}
 
 function resolveWritableStorePath(): string | null {
   if (activeStorePath) return activeStorePath;
 
-  const candidates = [
-    path.resolve(process.cwd(), 'data', 'store.json'),
-    path.resolve('/tmp', 'maupintar-sas8-store.json'),
+  const localPath = path.resolve(process.cwd(), 'data', 'store.json');
+  const tmpPath = path.resolve('/tmp', 'maupintar-sas8-store.json');
+  const seedStore = readSeedStoreIfPresent(localPath);
+
+  const candidates: Array<{ filePath: string; mode: StorageMode }> = [
+    { filePath: localPath, mode: 'local-disk' },
+    { filePath: tmpPath, mode: 'vercel-tmp' },
   ];
 
   for (const candidate of candidates) {
     try {
-      const dir = path.dirname(candidate);
+      const dir = path.dirname(candidate.filePath);
       if (!fs.existsSync(dir)) {
         fs.mkdirSync(dir, { recursive: true });
       }
-      if (!fs.existsSync(candidate)) {
-        fs.writeFileSync(candidate, JSON.stringify(DEFAULT_STORE, null, 2), 'utf8');
+      if (!fs.existsSync(candidate.filePath)) {
+        const initial = candidate.mode === 'vercel-tmp' && seedStore ? seedStore : DEFAULT_STORE;
+        fs.writeFileSync(candidate.filePath, JSON.stringify(initial, null, 2), 'utf8');
       } else {
-        fs.accessSync(candidate, fs.constants.R_OK | fs.constants.W_OK);
+        fs.accessSync(candidate.filePath, fs.constants.R_OK | fs.constants.W_OK);
       }
-      activeStorePath = candidate;
-      return candidate;
+      activeStorePath = candidate.filePath;
+      activeStorageMode = candidate.mode;
+      return candidate.filePath;
     } catch {
       // Read-only filesystem fallback: try next candidate
     }
   }
+  activeStorageMode = 'memory-only';
   return null;
+}
+
+export function getStorageMode(): StorageMode {
+  resolveWritableStorePath();
+  return activeStorageMode;
 }
 
 export function readStore(): PersistedStore {
