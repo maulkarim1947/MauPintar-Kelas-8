@@ -1,5 +1,15 @@
-import { useState } from 'react';
-import { CheckCircle2, XCircle, RotateCcw, BookOpen, ShieldCheck, CloudCheck, CloudAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  CheckCircle2,
+  XCircle,
+  RotateCcw,
+  BookOpen,
+  ShieldCheck,
+  CloudCheck,
+  CloudAlert,
+  Download,
+  Award,
+} from 'lucide-react';
 import type { SubjectBank } from '../content/questions';
 import type { ExamSubmission, OptionKey } from '../types';
 import { audioEngine } from '../utils/audioEngine';
@@ -14,6 +24,100 @@ interface ExamResultProps {
   onOpenMaterials: () => void;
 }
 
+function generateCertificateImage(sub: ExamSubmission): Promise<string> {
+  return new Promise((resolve) => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 820;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      resolve('');
+      return;
+    }
+
+    // Minecraft Parchment background
+    ctx.fillStyle = '#FAF7F0';
+    ctx.fillRect(0, 0, 1200, 820);
+
+    // Outer Proctors Border
+    ctx.strokeStyle = '#2A241E';
+    ctx.lineWidth = 12;
+    ctx.strokeRect(12, 12, 1176, 796);
+
+    ctx.strokeStyle = '#16A34A';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(20, 20, 1160, 780);
+
+    // Header banner
+    ctx.fillStyle = '#1C1917';
+    ctx.fillRect(36, 36, 1128, 90);
+
+    ctx.fillStyle = '#FAF7F0';
+    ctx.font = 'bold 34px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('UJIAN MAUPINTAR - SERTIFIKAT HASIL SAS KELAS 8', 600, 92);
+
+    // Student Info Card
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#2A241E';
+    ctx.lineWidth = 3;
+    ctx.fillRect(50, 150, 1100, 130);
+    ctx.strokeRect(50, 150, 1100, 130);
+
+    ctx.fillStyle = '#1C1917';
+    ctx.font = 'bold 22px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Nama Siswa: ${sub.studentName}`, 80, 195);
+    ctx.fillText(`Kelas: ${sub.studentClass}`, 750, 195);
+    ctx.fillText(`Mata Pelajaran: ${sub.subjectName}`, 80, 240);
+    ctx.fillText(`Mode: ${sub.modeLabel}`, 750, 240);
+
+    // Score & Stats Card
+    ctx.fillStyle = '#F5F5F4';
+    ctx.fillRect(50, 305, 1100, 260);
+    ctx.strokeRect(50, 305, 1100, 260);
+
+    ctx.fillStyle = '#15803D';
+    ctx.font = 'bold 60px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(`NILAI: ${sub.score} / 100`, 600, 385);
+
+    ctx.fillStyle = '#44403C';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.fillText(`Status KKM 75: ${sub.kkmStatus}`, 600, 430);
+    ctx.fillText(`Total Pelanggaran / Kecurangan: ${sub.totalViolations} (${sub.honestyStatus})`, 600, 470);
+    ctx.fillText(`Percobaan Mengerjakan: Ke-${sub.attemptNumber || 1}`, 600, 510);
+
+    // Readiness Footer Box
+    const isReady = sub.score >= 75 && sub.totalViolations === 0;
+    ctx.fillStyle = isReady ? '#DCFCE7' : '#FEE2E2';
+    ctx.fillRect(50, 585, 1100, 160);
+    ctx.strokeStyle = isReady ? '#16A34A' : '#DC2626';
+    ctx.strokeRect(50, 585, 1100, 160);
+
+    ctx.fillStyle = isReady ? '#14532D' : '#991B1B';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(
+      isReady
+        ? '🚀 KETERANGAN: SIAP UJIAN BESOK! (Pertahankan prestasi gemilangmu)'
+        : '📚 KETERANGAN: HARUS BELAJAR LAGI & LEBIH TELITI! (Ayo pelajari kembali Materi Inti)',
+      600,
+      645
+    );
+
+    ctx.fillStyle = '#57534E';
+    ctx.font = '15px sans-serif';
+    ctx.fillText(
+      `Sertifikat Cadangan Otomatis · Waktu Kirim: ${new Date(sub.submittedAt).toLocaleString('id-ID')} · MauPintar Sidoarjo`,
+      600,
+      705
+    );
+
+    resolve(canvas.toDataURL('image/png'));
+  });
+}
+
 export function ExamResult({
   submission,
   subject,
@@ -23,8 +127,39 @@ export function ExamResult({
   onOpenMaterials,
 }: ExamResultProps) {
   const [showReview, setShowReview] = useState(true);
+  const [downloadingCert, setDownloadingCert] = useState(false);
 
   const questionsMap = new Map(subject.questions.map((q) => [q.number, q]));
+
+  const handleDownloadCertificate = async () => {
+    setDownloadingCert(true);
+    audioEngine.playClick();
+    try {
+      const dataUrl = await generateCertificateImage(submission);
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      const cleanName = submission.studentName.replace(/[^a-zA-Z0-9]/g, '_');
+      const cleanSubject = submission.subjectName.replace(/[^a-zA-Z0-9]/g, '_');
+      a.download = `Sertifikat_Nilai_SAS_${cleanName}_${cleanSubject}_Percobaan_${submission.attemptNumber || 1}.png`;
+      a.click();
+      audioEngine.playXpOrb();
+    } catch {
+      // Ignore
+    } finally {
+      setDownloadingCert(false);
+    }
+  };
+
+  // Auto-download certificate image on mount once
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      handleDownloadCertificate();
+    }, 600);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const isReady = submission.score >= 75 && submission.totalViolations === 0;
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6 space-y-6">
@@ -42,7 +177,7 @@ export function ExamResult({
         <div className="md:col-span-8 space-y-4">
           <div className="space-y-1">
             <p className="text-xs font-semibold text-[#15803D]">
-              Hasil Ujian · {submission.subjectName} · {submission.modeLabel}
+              Ujian Selesai · {submission.subjectName} · {submission.modeLabel} · Percobaan ke-{submission.attemptNumber || 1}
             </p>
             <h1 className="font-pixel text-2xl sm:text-3xl text-[#1C1917]">
               Nilai Akhir: <span className="font-mono-num">{submission.score}</span>/100
@@ -53,6 +188,22 @@ export function ExamResult({
                 {submission.kkmStatus}
               </span>
             </p>
+          </div>
+
+          {/* Readiness Banner */}
+          <div
+            className={`p-3.5 border-2 text-xs sm:text-sm font-bold flex items-center gap-2.5 ${
+              isReady
+                ? 'bg-[#DCFCE7] border-[#16A34A] text-[#14532D]'
+                : 'bg-[#FEE2E2] border-[#DC2626] text-[#991B1B]'
+            }`}
+          >
+            <Award className="w-5 h-5 shrink-0" />
+            <span>
+              {isReady
+                ? 'Keterangan: SIAP UJIAN BESOK! 🚀 (Pertahankan prestasi gemilangmu)'
+                : 'Keterangan: HARUS BELAJAR LAGI & LEBIH TELITI 📚 (Ayo pelajari kembali Materi Inti)'}
+            </span>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -97,12 +248,22 @@ export function ExamResult({
             )}
             <span>
               {submission.syncedToSheet
-                ? 'Nilai otomatis terkirim ke Google Spreadsheet guru.'
-                : 'Nilai sudah tersimpan aman di server MauPintar untuk direkap guru.'}
+                ? 'Nilai otomatis terkirim ke Google Spreadsheet guru & file gambar sertifikat ter-download otomatis.'
+                : 'Nilai sudah tersimpan aman di server MauPintar & file gambar sertifikat ter-download otomatis sebagai cadangan.'}
             </span>
           </div>
 
           <div className="flex flex-wrap gap-3 pt-1">
+            <button
+              type="button"
+              disabled={downloadingCert}
+              onClick={handleDownloadCertificate}
+              className="mc-btn mc-btn-diamond px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 disabled:opacity-50"
+            >
+              <Download className="w-4 h-4" />
+              <span>{downloadingCert ? 'Menyiapkan Gambar...' : '⬇️ Download Ulang Sertifikat (.PNG)'}</span>
+            </button>
+
             <button
               type="button"
               onClick={() => {
@@ -154,8 +315,10 @@ export function ExamResult({
           </p>
         </div>
         <div>
-          <p className="font-bold text-[#1C1917]">Catatan Pengawas Kejujuran</p>
-          <p className="text-xs text-[#57534E] mt-2">{submission.violationSummary}</p>
+          <p className="font-bold text-[#1C1917]">Catatan Pengawas Kejujuran & Kesiapan</p>
+          <p className="text-xs text-[#57534E] mt-2">
+            {submission.violationSummary} · Percobaan ke-{submission.attemptNumber || 1} · {submission.readinessStatus || '-'}
+          </p>
         </div>
       </section>
 
@@ -163,7 +326,7 @@ export function ExamResult({
       {showReview && (
         <section className="space-y-4">
           <h2 className="font-pixel text-base sm:text-lg text-[#1C1917]">
-            Kunci Jawaban & Pembahasan
+            Kunci Jawaban & Pembahasan Lengkap
           </h2>
           {questionNumbers.map((origNum, idx) => {
             const q = questionsMap.get(origNum);

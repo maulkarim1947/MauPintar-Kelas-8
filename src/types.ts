@@ -57,6 +57,8 @@ export interface ExamSubmission {
   violationSummary: string;
   honestyStatus: HonestyStatus;
   durationUsedSeconds: number;
+  attemptNumber: number;
+  readinessStatus: string;
   syncedToSheet: boolean;
   syncError?: string;
 }

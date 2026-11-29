@@ -379,6 +379,8 @@ export async function readSubmissionsFromGoogleSheet(
           : `Keluar Tab/Aplikasi: ${tabBlurCount}, Split-Screen/Keluar Fullscreen: ${splitFullscreenCount}, Salin/Tempel/Pintasan: ${copyShortcutCount}`,
       honestyStatus,
       durationUsedSeconds: 0,
+      attemptNumber: 1,
+      readinessStatus: score >= 75 && totalViolations === 0 ? 'Siap Ujian Besok!' : 'Harus Belajar Lagi',
       syncedToSheet: true,
     });
   }

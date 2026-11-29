@@ -16,11 +16,13 @@ import {
   ExternalLink,
   FileSpreadsheet,
   AlertTriangle,
+  BookOpen,
 } from 'lucide-react';
 import type { User } from 'firebase/auth';
 import type { SubjectBank } from '../content/questions';
 import type { ExamSubmission } from '../types';
 import { audioEngine } from '../utils/audioEngine';
+import { formatMathText } from '../utils/mathText';
 import {
   createSasSpreadsheet,
   findOrCreateSasSpreadsheet,
@@ -152,7 +154,8 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
-  const [activeTab, setActiveTab] = useState<'analytics' | 'settings'>('analytics');
+  const [activeTab, setActiveTab] = useState<'analytics' | 'questions' | 'settings'>('analytics');
+  const [teacherSubjectId, setTeacherSubjectId] = useState(subjects[0].id);
   const [submissions, setSubmissions] = useState<ExamSubmission[]>([]);
   const [loadingData, setLoadingData] = useState(false);
 
@@ -698,6 +701,20 @@ export function TeacherPanel({ subjects }: TeacherPanelProps) {
           >
             <BarChart3 className="w-3.5 h-3.5" />
             <span>Analitik Nilai</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playClick();
+              setActiveTab('questions');
+            }}
+            className={`mc-btn px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 ${
+              activeTab === 'questions' ? 'mc-btn-diamond' : 'mc-btn-stone'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>Kunci & Pembahasan Soal</span>
           </button>
 
           <button

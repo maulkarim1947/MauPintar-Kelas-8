@@ -306,6 +306,29 @@ export function ExamSession({
         ? 'Tidak ada pelanggaran (0)'
         : `Keluar Tab/Aplikasi: ${cur.violations.tabBlurCount}, Split-Screen/Keluar Fullscreen: ${cur.violations.splitFullscreenCount}, Salin/Tempel/Pintasan: ${cur.violations.copyShortcutCount}`;
 
+    const isReady = score >= 75 && totalV === 0;
+    const readinessStatus = isReady
+      ? 'Siap Ujian Besok! (Pertahankan prestasi gemilangmu)'
+      : 'Perlu Belajar Lagi & Lebih Teliti (Ayo pelajari Materi Inti)';
+
+    let attemptNumber = 1;
+    const historyKey = 'maupintar_sas8_submissions_history';
+    try {
+      const rawHist = localStorage.getItem(historyKey);
+      if (rawHist) {
+        const hist = JSON.parse(rawHist) as ExamSubmission[];
+        const sameStudentSubject = hist.filter(
+          (h) =>
+            h.studentName.trim().toLowerCase() === cur.studentName.trim().toLowerCase() &&
+            h.studentClass.trim().toLowerCase() === cur.studentClass.trim().toLowerCase() &&
+            h.subjectId === cur.subjectId
+        );
+        attemptNumber = sameStudentSubject.length + 1;
+      }
+    } catch {
+      // Ignore
+    }
+
     const payload: ExamSubmission = {
       sessionId: cur.sessionId,
       submittedAt: new Date().toISOString(),
@@ -328,8 +351,19 @@ export function ExamSession({
       violationSummary,
       honestyStatus: status,
       durationUsedSeconds: Math.max(1, cur.durationSeconds - cur.remainingSeconds),
+      attemptNumber,
+      readinessStatus,
       syncedToSheet: false,
     };
+
+    try {
+      const rawHist = localStorage.getItem(historyKey);
+      const hist = rawHist ? (JSON.parse(rawHist) as ExamSubmission[]) : [];
+      hist.unshift(payload);
+      localStorage.setItem(historyKey, JSON.stringify(hist.slice(0, 50)));
+    } catch {
+      // Ignore
+    }
 
     try {
       if (document.fullscreenElement && document.exitFullscreen) {
