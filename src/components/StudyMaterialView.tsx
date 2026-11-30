@@ -7,6 +7,8 @@ import {
   ExternalLink,
   Link2,
   Sparkles,
+  Printer,
+  FileText,
 } from 'lucide-react';
 import type { SubjectBank } from '../content/questions';
 import { STUDY_MATERIALS } from '../content/studyMaterials';
@@ -18,6 +20,7 @@ interface StudyMaterialViewProps {
   selectedSubjectId: string;
   onSelectSubject: (id: string) => void;
   onProceedToExamSetup: () => void;
+  onOpenPrintModal?: () => void;
 }
 
 export function StudyMaterialView({
@@ -25,6 +28,7 @@ export function StudyMaterialView({
   selectedSubjectId,
   onSelectSubject,
   onProceedToExamSetup,
+  onOpenPrintModal,
 }: StudyMaterialViewProps) {
   const subject = subjects.find((s) => s.id === selectedSubjectId) || subjects[0];
   const material = STUDY_MATERIALS[subject.id];
@@ -82,6 +86,44 @@ export function StudyMaterialView({
           </select>
         </div>
       </div>
+
+      {/* Print Out Materi Banner (Max 2 pages per subject / 1 file all 10 subjects) */}
+      {onOpenPrintModal && (
+        <div className="mc-card p-4 sm:p-5 bg-gradient-to-r from-[#DCFCE7] to-[#FEF3C7] border-2 border-[#16A34A] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_3px_0_#16A34A]">
+          <div className="flex items-start gap-3 min-w-0">
+            <div className="p-2.5 bg-white border-2 border-[#16A34A] text-[#15803D] shrink-0 mt-0.5">
+              <Printer className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-pixel text-xs sm:text-sm text-[#14532D]">
+                  Print Out Materi Siap Cetak (A4 Duplex)
+                </span>
+                <span className="bg-[#15803D] text-white text-[10px] font-bold px-2 py-0.5 rounded">
+                  Maks. 2 Hal / Mapel
+                </span>
+              </div>
+              <p className="text-xs text-[#292524] mt-1 leading-relaxed">
+                Unduh 1 file lengkap seluruh 10 mata pelajaran (20 hal) atau cetak khusus {subject.shortName} (pas 2 halaman bolak-balik). Memuat rumus resmi Kemendikbud, tabel komparasi, dan strategi tembus 30 soal SAS.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                audioEngine.playClick();
+                onOpenPrintModal();
+              }}
+              className="mc-btn mc-btn-emerald px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap shadow-[0_2px_0_#14532D]"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Buka Menu Print Out</span>
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Chapter sections */}
       <div className="space-y-5">
@@ -229,17 +271,32 @@ export function StudyMaterialView({
             Klik tombol di samping untuk memilih mode dan memulai ujian.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            audioEngine.playChestOpen();
-            onProceedToExamSetup();
-          }}
-          className="mc-btn mc-btn-emerald px-5 py-3 text-sm font-bold flex items-center gap-2 whitespace-nowrap shrink-0"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Mulai Ujian {subject.shortName}</span>
-        </button>
+        <div className="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
+          {onOpenPrintModal && (
+            <button
+              type="button"
+              onClick={() => {
+                audioEngine.playClick();
+                onOpenPrintModal();
+              }}
+              className="mc-btn mc-btn-stone px-4 py-3 text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <Printer className="w-4 h-4 text-[#15803D]" />
+              <span>Print Out Materi</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playChestOpen();
+              onProceedToExamSetup();
+            }}
+            className="mc-btn mc-btn-emerald px-5 py-3 text-sm font-bold flex items-center gap-2 whitespace-nowrap"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Mulai Ujian {subject.shortName}</span>
+          </button>
+        </div>
       </div>
     </div>
   );

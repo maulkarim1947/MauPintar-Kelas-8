@@ -9,6 +9,7 @@ import { StudyMaterialView } from './components/StudyMaterialView';
 import { ExamSession } from './components/ExamSession';
 import { ExamResult } from './components/ExamResult';
 import { TeacherPanel } from './components/TeacherPanel';
+import { PrintMaterialModal } from './components/PrintMaterialModal';
 import { audioEngine } from './utils/audioEngine';
 
 const STORAGE_KEY = 'maupintar_sas8_active_session';
@@ -42,6 +43,7 @@ export default function App() {
     answers: Record<number, OptionKey>;
     subjectId: string;
   } | null>(null);
+  const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
 
   // Restore student identity + saved exam session on mount & trigger welcome guide
   useEffect(() => {
@@ -327,6 +329,7 @@ export default function App() {
             card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 90);
         }}
+        onOpenPrintModal={() => setIsPrintModalOpen(true)}
       />
 
       <AudioControlBar
@@ -362,6 +365,7 @@ export default function App() {
             useFullscreen={useFullscreen}
             onToggleFullscreen={() => setUseFullscreen((v) => !v)}
             onOpenMaterials={() => setView('materials')}
+            onOpenPrintModal={() => setIsPrintModalOpen(true)}
             onStartExam={handleStartExam}
             savedSession={savedSession}
             onResumeSavedSession={handleResumeSavedSession}
@@ -381,6 +385,7 @@ export default function App() {
                 card?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }, 90);
             }}
+            onOpenPrintModal={() => setIsPrintModalOpen(true)}
           />
         )}
 
@@ -416,6 +421,13 @@ export default function App() {
       <footer className="border-t-2 border-[#2A241E]/20 bg-[#FAF7F0] py-4 px-4 text-center text-xs text-[#57534E]">
         MauPintar Bimbingan Belajar · Persiapan SAS Ganjil Kelas 8 Kabupaten Sidoarjo · Kurikulum Merdeka
       </footer>
+
+      <PrintMaterialModal
+        isOpen={isPrintModalOpen}
+        onClose={() => setIsPrintModalOpen(false)}
+        subjects={SUBJECT_BANKS}
+        currentSubjectId={selectedSubjectId}
+      />
     </div>
   );
 }

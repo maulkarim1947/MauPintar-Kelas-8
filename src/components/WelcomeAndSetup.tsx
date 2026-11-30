@@ -9,6 +9,7 @@ import {
   Check,
   ArrowRight,
   UserCheck,
+  Printer,
 } from 'lucide-react';
 import type { SubjectBank } from '../content/questions';
 import type { ActiveExamSession, ExamMode } from '../types';
@@ -28,6 +29,7 @@ interface WelcomeAndSetupProps {
   useFullscreen: boolean;
   onToggleFullscreen: () => void;
   onOpenMaterials: () => void;
+  onOpenPrintModal?: () => void;
   onStartExam: () => void;
   savedSession: ActiveExamSession | null;
   onResumeSavedSession: () => void;
@@ -64,6 +66,7 @@ export function WelcomeAndSetup({
   useFullscreen,
   onToggleFullscreen,
   onOpenMaterials,
+  onOpenPrintModal,
   onStartExam,
   savedSession,
   onResumeSavedSession,
@@ -221,17 +224,34 @@ export function WelcomeAndSetup({
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            audioEngine.playChestOpen();
-            onOpenMaterials();
-          }}
-          className="mc-btn mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
-        >
-          <span>Buka Materi {selectedSubject.shortName}</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
+        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap shrink-0">
+          {onOpenPrintModal && (
+            <button
+              type="button"
+              onClick={() => {
+                audioEngine.playClick();
+                onOpenPrintModal();
+              }}
+              className="mc-btn mc-btn-emerald px-3.5 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
+              title="Unduh 1 file cetak 10 mapel (maks 2 hal/mapel)"
+            >
+              <Printer className="w-4 h-4" />
+              <span>Print Out Materi</span>
+              <span className="text-[10px] bg-[#14532D] text-white px-1 py-0.5 font-mono">2 Hal</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playChestOpen();
+              onOpenMaterials();
+            }}
+            className="mc-btn mc-btn-oak px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-2 whitespace-nowrap"
+          >
+            <span>Buka Materi {selectedSubject.shortName}</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
       </section>
 
       {/* Langkah 3: Pilih Mode, Ikrar & Mulai Ujian */}
