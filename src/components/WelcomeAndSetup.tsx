@@ -233,7 +233,7 @@ export function WelcomeAndSetup({
                 onOpenPrintModal();
               }}
               className="mc-btn mc-btn-emerald px-3.5 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap"
-              title="Unduh 1 file cetak 10 mapel (maks 2 hal/mapel)"
+              title={`Unduh 1 file cetak ${subjects.length} mapel (maks 2 hal/mapel)`}
             >
               <Printer className="w-4 h-4" />
               <span>Print Out Materi</span>

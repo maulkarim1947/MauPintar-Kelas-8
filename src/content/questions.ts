@@ -5,6 +5,7 @@ import { BTQ_QUESTIONS } from './subjects/btq';
 import { INFORMATIKA_QUESTIONS } from './subjects/informatika';
 import { IPA_QUESTIONS } from './subjects/ipa';
 import { IPS_QUESTIONS } from './subjects/ips';
+import { MATEMATIKA_QUESTIONS } from './subjects/matematika';
 import { PAI_QUESTIONS } from './subjects/pai';
 import { PJOK_QUESTIONS } from './subjects/pjok';
 import { PKN_QUESTIONS } from './subjects/pkn';
@@ -95,6 +96,15 @@ export const SUBJECT_BANKS: SubjectBank[] = [
     blockColor: "oak",
     rawTitle: "ILMU PENGETAHUAN SOSIAL / IPS",
     questions: IPS_QUESTIONS,
+  },
+  {
+    id: "matematika",
+    name: "Matematika",
+    shortName: "Matematika",
+    lang: "id-ID",
+    blockColor: "diamond",
+    rawTitle: "MATEMATIKA",
+    questions: MATEMATIKA_QUESTIONS,
   },
   {
     id: "pai",

@@ -104,7 +104,7 @@ export function StudyMaterialView({
                 </span>
               </div>
               <p className="text-xs text-[#292524] mt-1 leading-relaxed">
-                Unduh 1 file lengkap seluruh 10 mata pelajaran (20 hal) atau cetak khusus {subject.shortName} (pas 2 halaman bolak-balik). Memuat rumus resmi Kemendikbud, tabel komparasi, dan strategi tembus 30 soal SAS.
+                Unduh 1 file lengkap seluruh {subjects.length} mata pelajaran ({subjects.length * 2} hal) atau cetak khusus {subject.shortName} (pas 2 halaman bolak-balik). Memuat rumus resmi Kemendikbud, tabel komparasi, dan strategi tembus 30 soal SAS.
               </p>
             </div>
           </div>

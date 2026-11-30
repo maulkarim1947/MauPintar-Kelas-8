@@ -884,7 +884,7 @@ export function downloadPrintableBooklet(
 
     const cleanSubName = sub
       ? sub.shortName.replace(/[^a-zA-Z0-9]/g, '_')
-      : '10_Mapel_Lengkap';
+      : `${subjects.length}_Mapel_Lengkap`;
 
     const filename = `Buku_Saku_Materi_SAS_Kelas8_MauPintar_${cleanSubName}_A4_2Halaman.html`;
 

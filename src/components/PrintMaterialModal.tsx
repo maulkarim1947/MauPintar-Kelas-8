@@ -122,20 +122,20 @@ export function PrintMaterialModal({
           </div>
         )}
 
-        {/* Main Option 1: Complete 1-File 10 Subjects Download */}
+        {/* Main Option 1: Complete 1-File All Subjects Download */}
         <div className="p-4 bg-white border-2 border-[#15803D] shadow-[0_3px_0_#15803D] space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
                 <span className="font-pixel text-sm text-[#14532D]">
-                  🌟 UNDUH 1 FILE LENGKAP (10 MATA PELAJARAN)
+                  🌟 UNDUH 1 FILE LENGKAP ({subjects.length} MATA PELAJARAN)
                 </span>
                 <span className="bg-[#15803D] text-white text-[9px] font-bold px-1.5 py-0.5 rounded">
                   Rekomendasi
                 </span>
               </div>
               <p className="text-xs text-[#57534E] mt-1 leading-relaxed">
-                Tepat 1 file berisi seluruh 10 mata pelajaran (20 halaman A4). Setiap mata pelajaran disusun pas 2 halaman bolak-balik (duplex), mencakup definisi resmi, tabel komparasi, rumus penting, strategi lolos 30 soal SAS, dan stempel pengaman anti-AI tamper.
+                Tepat 1 file berisi seluruh {subjects.length} mata pelajaran ({subjects.length * 2} halaman A4). Setiap mata pelajaran disusun pas 2 halaman bolak-balik (duplex), mencakup definisi resmi, tabel komparasi, rumus penting, strategi lolos 30 soal SAS, dan stempel pengaman anti-AI tamper.
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function PrintMaterialModal({
               className="mc-btn mc-btn-emerald px-4 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2"
             >
               <Download className="w-4 h-4" />
-              <span>Unduh 1 File Lengkap (10 Mapel)</span>
+              <span>Unduh 1 File Lengkap ({subjects.length} Mapel)</span>
             </button>
             <button
               type="button"

@@ -665,6 +665,103 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     ],
   },
 
+  matematika: {
+    subjectId: 'matematika',
+    curriculumTag: 'Kurikulum Merdeka · Matematika Kelas VIII Semester Ganjil',
+    overview:
+      'Menguasai Bab 1–3 Buku Siswa & Buku Panduan Guru Matematika SMP/MTs Kelas VIII Kemendikbudristek (Mohammad Tohir, dkk.) serta Modul MGMP Sidoarjo: Bab 1 Bilangan Berpangkat, Bentuk Akar, dan Penulisan Bentuk Baku; Bab 2 Teorema Pythagoras, Jenis Segitiga, Tripel, Sudut Istimewa, dan Rumus Jarak Kartesius; serta Bab 3 Persamaan Linier (PLSV) dan Pertidaksamaan Linier Satu Variabel (PtLSV).',
+    sources: [
+      {
+        title: 'Buku Siswa Matematika SMP/MTs Kelas VIII Kurikulum Merdeka (Mohammad Tohir, dkk.)',
+        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
+        url: 'https://buku.kemendikdasmen.go.id/',
+      },
+      {
+        title: 'Buku Panduan Guru Matematika SMP/MTs Kelas VIII Kurikulum Merdeka',
+        publisher: 'Kemendikdasmen · Pusat Perbukuan Nasional',
+        url: 'https://buku.kemendikdasmen.go.id/',
+      },
+      {
+        title: 'Bilangan Berpangkat, Bentuk Akar, & Notasi Ilmiah Kelas 8 Kurikulum Merdeka',
+        publisher: 'Portal Edukasi · Modul Pendamping Siswa',
+        url: 'https://portaledukasi.org/',
+      },
+      {
+        title: 'Teorema Pythagoras, Tripel, & Segitiga Istimewa Kelas 8',
+        publisher: 'Ruangguru Blog · Referensi Matematika SMP',
+        url: 'https://www.ruangguru.com/blog/',
+      },
+    ],
+    sections: [
+      {
+        id: 'mtk-1',
+        chapterTitle: 'Bab 1: Bilangan Berpangkat, Bentuk Akar, & Bentuk Baku',
+        summaryPoints: [
+          'Bilangan berpangkat bulat positif aⁿ berarti perkalian berulang bilangan pokok (basis) a sebanyak n faktor. Untuk a ≠ 0 berlaku pangkat nol a⁰ = 1 dan pangkat negatif a⁻ⁿ = 1/aⁿ.',
+          'Sifat Operasi Bilangan Berpangkat Bulat:\n| Sifat Eksponen | Rumus Baku | Contoh Penerapan |\n| --- | --- | --- |\n| Perkalian basis sama | aᵐ × aⁿ = a^(m+n) | 3⁴ × 3⁵ = 3⁹ |\n| Pembagian basis sama | aᵐ ÷ aⁿ = a^(m-n) | 3⁹ ÷ 3⁶ = 3³ = 27 |\n| Pangkat dipangkatkan | (aᵐ)ⁿ = a^(m×n) | (2³)² = 2⁶ = 64 |\n| Pangkat nol & negatif | a⁰ = 1 ; a⁻ⁿ = 1/aⁿ | 5⁰ = 1 ; 2⁻² = 1/4 |',
+          'Bentuk Akar & Pangkat Pecahan: a^(m/n) = ⁿ√(aᵐ). Penjumlahan dan pengurangan bentuk akar hanya dapat dilakukan pada akar sejenis: p√c ± q√c = (p ± q)√c (contoh: √75 = √(25×3) = 5√3).',
+          'Penulisan Bentuk Baku (Notasi Ilmiah): dinyatakan sebagai a × 10ⁿ dengan 1 ≤ a < 10 dan n bilangan bulat. Bilangan sangat besar (≥ 10) memakai n positif (geser koma ke kiri); bilangan desimal kecil (0 < x < 1) memakai n negatif (geser koma ke kanan).',
+        ],
+        formulasOrRules: [
+          'Pangkat perkalian aljabar: (k · aᵐbⁿ)ᵖ = kᵖ · a^(m×p) · b^(n×p).',
+          'Perkalian selisih kuadrat bentuk akar: (a - b)(a + b) = a² - b², sehingga (p√m - √n)(p√m + √n) = p²m - n.',
+          'Merasionalkan penyebut: kalikan pembilang & penyebut dengan sekawannya. Sekawan dari (√a - √b) adalah (√a + √b): c / (√a - √b) = [c(√a + √b)] / (a - b).',
+        ],
+        keyExamples: [
+          'Persamaan eksponen: 2^(3x - 1) = 32 = 2⁵ ⇒ 3x - 1 = 5 ⇒ x = 2. | Pangkat pecahan: 27^(2/3) = (3³)^(2/3) = 3² = 9.',
+          'Notasi ilmiah: 0,0000075 m → koma digeser ke kanan 6 angka menjadi 7,5 × 10⁻⁶ m.',
+        ],
+        thinkingPattern:
+          'Waspadai jebakan paling sering: saat mengalikan basis sama (aᵐ × aⁿ), pangkatnya DIJUMLAHKAN bukan dikali! Untuk merasionalkan penyebut (√a - √b), kalikan dengan sekawan bertanda lawan (√a + √b).',
+        speechText:
+          'Bab satu Matematika membahas Bilangan Berpangkat, Bentuk Akar, dan Bentuk Baku. Setiap bilangan bukan nol berpangkat nol sama dengan satu, dan pangkat negatif berarti seper pangkat positif. Pada perkalian basis sama pangkat dijumlahkan, pada pembagian pangkat dikurangkan, dan pada pangkat dipangkatkan eksponennya dikalikan. Bentuk baku ditulis a kali sepuluh pangkat n dengan a antara satu sampai kurang dari sepuluh.',
+      },
+      {
+        id: 'mtk-2',
+        chapterTitle: 'Bab 2: Teorema Pythagoras & Penerapannya',
+        summaryPoints: [
+          'Pada segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa, selalu berada di depan sudut siku-siku 90°) sama dengan jumlah kuadrat dua sisi penyikunya. Contoh pada △PQR siku-siku di Q: PR² = PQ² + QR².',
+          'Kebalikan Teorema Pythagoras (uji sisi terpanjang c terhadap sisi a dan b) & Segitiga Istimewa:\n| Pengujian / Sudut | Syarat Hubungan Sisi | Jenis / Perbandingan Sisi |\n| --- | --- | --- |\n| Siku-siku | c² = a² + b² | Membentuk sudut 90° (Tripel Pythagoras) |\n| Lancip / Tumpul | c² < a² + b² (Lancip) ; c² > a² + b² (Tumpul) | Tentukan sisi terpanjang c terlebih dahulu |\n| Sudut 45° - 45° - 90° | Siku-siku sama kaki / diagonal persegi | Perbandingan sisi = 1 : 1 : √2 |\n| Sudut 30° - 60° - 90° | Segitiga siku-siku sudut khusus | Sisi depan 30° : 60° : 90° = 1 : √3 : 2 |',
+          'Tripel Pythagoras utama (berlaku pula kelipatannya): (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), dan (9, 40, 41).',
+          'Rumus Jarak Dua Titik Koordinat Kartesius A(x₁, y₁) dan B(x₂, y₂): d = √((x₂ - x₁)² + (y₂ - y₁)²).',
+        ],
+        formulasOrRules: [
+          'Mencari sisi miring (terpanjang): c = √(a² + b²). Mencari sisi siku-siku (lebih pendek): a = √(c² - b²).',
+          'Belah ketupat: 4 sisi sama panjang (s = Keliling ÷ 4), diagonal berpotongan tegak lurus di tengah membentuk 4 segitiga siku-siku dengan sisi miring s, sehingga s² = (d₁/2)² + (d₂/2)² dan Luas = (d₁ × d₂) ÷ 2.',
+        ],
+        keyExamples: [
+          'Sisi 8 cm, 11 cm, 15 cm → 15² = 225 > 8² + 11² = 185 ⇒ Segitiga Tumpul.',
+          'Kapal ke Utara 12 km lalu Timur 9 km → Jarak = √(12² + 9²) = √225 = 15 km.',
+        ],
+        thinkingPattern:
+          'Jangan terkecoh huruf! Identifikasi sudut siku-sikunya lebih dulu: sisi di seberang sudut siku-siku adalah hipotenusa (terpanjang). Untuk persegi berdiagonal d = s√2, sisi langsung diperoleh tanpa √ lagi.',
+        speechText:
+          'Bab dua membahas Teorema Pythagoras. Kuadrat hipotenusa atau sisi di depan sudut siku-siku sama dengan jumlah kuadrat kedua sisi penyikunya. Jika kuadrat sisi terpanjang lebih kecil dari jumlah kuadrat dua sisi lain maka segitiga lancip, sedangkan jika lebih besar maka segitiga tumpul. Ingat perbandingan segitiga istimewa tiga puluh, enam puluh, sembilan puluh derajat adalah satu banding akar tiga banding dua, dan empat puluh lima derajat adalah satu banding satu banding akar dua.',
+      },
+      {
+        id: 'mtk-3',
+        chapterTitle: 'Bab 3: Persamaan & Pertidaksamaan Linier Satu Variabel (PLSV & PtLSV)',
+        summaryPoints: [
+          'Persamaan Linier Satu Variabel (PLSV) adalah kalimat terbuka dengan tanda sama dengan (=), memuat tepat satu jenis variabel berpangkat 1 (bentuk umum ax + b = c dengan a ≠ 0). Persamaan bervariabel x² (kuadrat) atau bervariabel lebih dari satu (a dan b) BUKAN PLSV.',
+          'Pertidaksamaan Linier Satu Variabel (PtLSV) memakai tanda ketidaksamaan dan grafik garis bilangan:\n| Kata Kunci Soal Cerita | Simbol PtLSV | Titik pada Garis Bilangan |\n| --- | --- | --- |\n| Kurang dari / di bawah | < | Titik kosong (○), nilai batas tidak ikut |\n| Lebih dari / di atas | > | Titik kosong (○), nilai batas tidak ikut |\n| Maksimal / paling banyak / tidak lebih dari | ≤ | Titik penuh/pejal (●), nilai batas ikut |\n| Minimal / paling sedikit / tidak kurang dari | ≥ | Titik penuh/pejal (●), nilai batas ikut |',
+          'Penyelesaian PLSV pecahan: kalikan kedua ruas dengan KPK seluruh penyebut untuk menghilangkan pecahan, lalu kumpulkan suku bervariabel di satu ruas dan konstanta di ruas lain.',
+        ],
+        formulasOrRules: [
+          'ATURAN EMAS PtLSV: Jika kedua ruas pertidaksamaan dikali atau dibagi dengan BILANGAN NEGATIF, maka tanda pertidaksamaan WAJIB DIBALIK (< menjadi >, ≤ menjadi ≥, dan sebaliknya).',
+          'Aplikasi Geometri & Rata-rata: Keliling persegi panjang K = 2(p + l) ⇒ p + l = K ÷ 2; Rata-rata n ulangan ≥ T ⇒ (jumlah semua nilai) ÷ n ≥ T.',
+        ],
+        keyExamples: [
+          '4 - 3x ≥ 19 ⇒ -3x ≥ 15 ⇒ dibagi (-3) tanda dibalik ⇒ x ≤ -5.',
+          'PLSV 5x - 7 = 2x + 11 ⇒ 3x = 18 ⇒ x = 6; periksa pertanyaan akhir (misal nilai 2x + 3 = 15).',
+        ],
+        thinkingPattern:
+          'Periksa dua hal penting saat menyelesaikan PLSV/PtLSV: (1) Apakah soal menanyakan nilai x saja atau ekspresi lanjutan seperti 2x + 3 atau Luas? (2) Pada PtLSV, selalu balik tanda ketidaksamaan saat membagi dengan koefisien negatif!',
+        speechText:
+          'Bab tiga membahas Persamaan dan Pertidaksamaan Linier Satu Variabel. PLSV hanya memiliki satu variabel berpangkat satu dengan tanda sama dengan. Pada PtLSV, kata maksimal atau tidak lebih dari berarti kurang dari atau sama dengan, sedangkan minimal berarti lebih dari atau sama dengan. Ingat aturan emas: jika kedua ruas dikali atau dibagi bilangan negatif, tanda pertidaksamaan wajib dibalik.',
+      },
+    ],
+  },
+
   pai: {
     subjectId: 'pai',
     curriculumTag: 'Kurikulum Merdeka · PAI & Budi Pekerti Kelas VIII Semester Ganjil',
