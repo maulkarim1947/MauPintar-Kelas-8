@@ -121,7 +121,7 @@ export const MATEMATIKA_QUESTIONS: QuestionItem[] = [
       A: '12',
       B: '24',
       C: '6√3',
-      D: '18 - √6',
+      D: '12√3',
     },
     correctKey: 'A',
     explanation:

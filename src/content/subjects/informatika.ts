@@ -358,7 +358,7 @@ export const INFORMATIKA_QUESTIONS: QuestionItem[] = [
     options: {
       A: 'Flashdisk USB eksternal',
       B: 'Optical disc (CD/DVD)',
-      C: 'Register',
+      C: 'Register di dalam chip CPU',
       D: 'Cloud storage di internet',
     },
     correctKey: 'C',
@@ -399,7 +399,7 @@ export const INFORMATIKA_QUESTIONS: QuestionItem[] = [
       'Perangkat jaringan komputer yang bertugas menghubungkan dua atau lebih jaringan yang berbeda (misalnya jaringan lokal sekolah dengan jaringan internet) serta menentukan rute terbaik pengiriman paket data adalah ....',
     options: {
       A: 'Switch penghubung komputer dalam satu LAN',
-      B: 'Router',
+      B: 'Router pengarah rute paket antarjaringan',
       C: 'Kabel UTP penghantar sinyal listrik',
       D: 'Monitor penampil antarmuka pengguna',
     },

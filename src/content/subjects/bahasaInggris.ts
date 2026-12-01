@@ -300,10 +300,10 @@ export const BAHASA_INGGRIS_QUESTIONS: QuestionItem[] = [
     question:
       'In a procedure text about making "Udeng Pacul Gowang", the section that lists batik cloth, hard cardboard, scissors, and glue gun is called ....',
     options: {
-      A: 'Goal',
-      B: 'Steps',
+      A: 'Goal or Aim of Text',
+      B: 'Steps and Directions',
       C: 'Materials and Tools',
-      D: 'Sender',
+      D: 'Sender and Receiver',
     },
     correctKey: 'C',
     explanation:

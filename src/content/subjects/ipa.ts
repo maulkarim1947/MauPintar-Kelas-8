@@ -202,9 +202,9 @@ export const IPA_QUESTIONS: QuestionItem[] = [
     question:
       'Andi mendorong sebuah lemari besi besar di ruang kelas dengan gaya sebesar 250 N selama sepuluh menit, namun lemari tersebut tetap diam di tempat dan tidak bergeser sedikit pun. Besar usaha yang dilakukan Andi menurut konsep IPA adalah ....',
     options: {
-      A: '250 Joule',
-      B: '2.500 Joule',
-      C: '25 Joule',
+      A: '250 Joule sesuai besar gaya dorongan',
+      B: '2.500 Joule akibat lama waktu dorong',
+      C: '25 Joule karena massa lemari berat',
       D: '0 Joule karena tidak terjadi perpindahan',
     },
     correctKey: 'D',

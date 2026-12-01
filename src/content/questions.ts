@@ -9,6 +9,8 @@ import { MATEMATIKA_QUESTIONS } from './subjects/matematika';
 import { PAI_QUESTIONS } from './subjects/pai';
 import { PJOK_QUESTIONS } from './subjects/pjok';
 import { PKN_QUESTIONS } from './subjects/pkn';
+import { PRAKARYA_QUESTIONS } from './subjects/prakarya';
+import { SENI_BUDAYA_QUESTIONS } from './subjects/seniBudaya';
 
 export interface QuestionItem {
   number: number;
@@ -132,5 +134,23 @@ export const SUBJECT_BANKS: SubjectBank[] = [
     blockColor: "iron",
     rawTitle: "PENDIDIKAN PANCASILA / PKN",
     questions: PKN_QUESTIONS,
+  },
+  {
+    id: "prakarya",
+    name: "Prakarya",
+    shortName: "Prakarya",
+    lang: "id-ID",
+    blockColor: "oak",
+    rawTitle: "PRAKARYA (KERAJINAN, REKAYASA, & PENGOLAHAN)",
+    questions: PRAKARYA_QUESTIONS,
+  },
+  {
+    id: "seni-budaya",
+    name: "Seni Budaya",
+    shortName: "Seni Budaya",
+    lang: "id-ID",
+    blockColor: "lapis",
+    rawTitle: "SENI BUDAYA (SENI RUPA, MUSIK, & TARI)",
+    questions: SENI_BUDAYA_QUESTIONS,
   },
 ];

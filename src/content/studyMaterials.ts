@@ -5,7 +5,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'bahasa-indonesia',
     curriculumTag: 'Kurikulum Merdeka · Bahasa Indonesia Kelas VIII Semester Ganjil',
     overview:
-      'Menguasai tiga bab utama semester ganjil sesuai Buku Siswa Kemendikbudristek: Bab 1 Menulis Teks Laporan Hasil Observasi (LHO), Bab 2 Membuat Iklan, Slogan, dan Poster, serta Bab 3 Menulis Artikel Ilmiah Populer beserta kaidah EYD V, paragraf deduktif-induktif, fakta-opini, dan teknik pengumpulan data.',
+      'Menguasai tiga bab utama semester ganjil sesuai Buku Siswa Kemendikbudristek: Bab 1 Menulis Teks Laporan Hasil Observasi (LHO), Bab 2 Membuat Iklan, Slogan, dan Poster, serta Bab 3 Menulis Artikel Ilmiah Populer beserta kaidah EYD V, paragraf deduktif-induktif, fakta-opini, kalimat perbandingan, analogi, dan teknik pengumpulan data.',
     sources: [
       {
         title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kelas VIII Kurikulum Merdeka',
@@ -33,10 +33,10 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'bind-1',
         chapterTitle: 'Bab 1: Teks Laporan Hasil Observasi (LHO)',
         summaryPoints: [
-          'Teks LHO melaporkan informasi tentang suatu objek (hewan, tumbuhan, tempat, kendaraan, atau fenomena) secara apa adanya berdasarkan hasil pengamatan langsung.',
-          'Sifat wajib teks LHO: Objektif (tidak memihak), Faktual (sesuai kenyataan dan dapat dibuktikan), Sistematis, dan bebas dari penilaian subjektif atau opini pribadi penulis.',
-          'Struktur baku Teks LHO:\n| Bagian Struktur | Fungsi Utama | Penanda Kebahasaan |\n| --- | --- | --- |\n| 1. Pembuka (Definisi Umum) | Memperkenalkan objek secara umum | Kopula: adalah, merupakan, ialah |\n| 2. Isi (Deskripsi Bagian) | Merinci ciri fisik, ukuran, dan bagian objek | Kata sifat, angka ukuran, rincian |\n| 3. Penutup (Simpulan/Manfaat) | Menjelaskan manfaat objek (bersifat opsional) | Kata fungsi, guna, manfaat |',
-          'Jenis data observasi: Data Kuantitatif (berupa angka atau ukuran terukur, misalnya tinggi 2,4 meter dan berat 4,2 kg) dan Data Kualitatif (berupa mutu, sifat, warna, atau bentuk, misalnya berdaun hijau tua).',
+          'Teks LHO melaporkan informasi tentang suatu objek (hewan, tumbuhan, tempat, kendaraan, atau fenomena alam) secara apa adanya berdasarkan hasil pengamatan langsung di lapangan.',
+          'Sifat wajib teks LHO: Objektif (tidak memihak), Faktual (sesuai kenyataan empiris dan dapat dibuktikan kebenarannya), Sistematis, dan bebas dari unsur opini atau prasangka pribadi penulis.',
+          'Struktur baku Teks LHO:\n| Bagian Struktur | Fungsi Utama | Penanda Kebahasaan |\n| --- | --- | --- |\n| 1. Pernyataan Umum (Definisi) | Memperkenalkan objek secara umum | Kopula: adalah, merupakan, ialah |\n| 2. Deskripsi Bagian | Merinci ciri fisik, ukuran, dan bagian objek | Kata sifat, angka ukuran, rincian |\n| 3. Deskripsi Manfaat | Menjelaskan kegunaan objek (bersifat opsional) | Kata fungsi, guna, manfaat |',
+          'Jenis data observasi: Data Kuantitatif (berupa angka atau ukuran terukur, misal tinggi 2,4 meter, suhu 32°C) dan Data Kualitatif (berupa mutu, sifat, warna, atau bentuk, misal berdaun hijau tua).',
         ],
         formulasOrRules: [
           'Paragraf Deskripsi melukiskan ciri fisik objek secara rinci sehingga pembaca seolah melihat langsung; Paragraf Eksposisi memaparkan data, fakta, atau proses secara informatif.',
@@ -45,7 +45,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         ],
         keyExamples: [
           'Kalimat fakta LHO: "Sepeda motor memiliki dua roda berdiameter 17 inci dengan kapasitas mesin 110 cc." (Objektif & Terukur).',
-          'Bukan fakta LHO: "Pohon mangga kakek pasti paling istimewa dibandingkan pohon lain." (Opini subjektif).',
+          'Bukan fakta LHO: "Pohon mangga kakek di Sidoarjo pasti paling istimewa dibandingkan pohon lain." (Opini subjektif).',
         ],
         thinkingPattern:
           'Saat menjawab soal LHO, periksa apakah kalimat berisi fakta terukur atau perasaan pribadi ("paling bagus/istimewa" = opini, hindari!). Perhatikan juga letak kalimat utama (awal = deduktif, akhir = induktif) serta kaidah cetak miring kata asing atau daerah.',
@@ -56,7 +56,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'bind-2',
         chapterTitle: 'Bab 2: Teks Iklan, Slogan, dan Poster',
         summaryPoints: [
-          'Iklan adalah teks persuasi yang memadukan unsur kata, gambar, gerak, dan/atau suara untuk membujuk khalayak agar membeli produk, menggunakan jasa, atau mengikuti imbauan.',
+          'Iklan adalah teks persuasi yang memadukan unsur kata, gambar, gerak, dan/atau suara untuk membujuk khalayak agar membeli produk, menggunakan jasa, atau mengikuti imbauan sosial.',
           'Perbandingan Iklan, Slogan, dan Poster:\n| Jenis Media | Unsur Dominan | Tujuan & Tempat Pemasangan |\n| --- | --- | --- |\n| Iklan Komersial | Kata, gambar, suara/gerak | Menawarkan produk/jasa untuk memperoleh keuntungan |\n| Iklan Nonkomersial | Kata, gambar, pesan sosial | Mengajak kepedulian sosial, kesehatan, atau lingkungan |\n| Slogan | Rangkaian kata singkat & padat | Menyampaikan semboyan atau prinsip tanpa gambar besar |\n| Poster | Gambar visual mencolok + kata singkat | Dipajang di dinding, mading, atau tempat umum |',
           'Langkah menyusun poster: menentukan tujuan dan sasaran pembaca, merumuskan inti pesan dengan bahasa singkat dan jelas, lalu menata tata letak gambar dan tulisan secara menarik.',
         ],
@@ -103,7 +103,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'bahasa-inggris',
     curriculumTag: 'Kurikulum Merdeka · English Grade 8 Odd Semester',
     overview:
-      'Mastering Grade 8 essential English texts and grammar aligned with Kurikulum Merdeka & Sidoarjo teaching modules: Short Messages, Asking & Giving Opinion, Shopping Lists (Countable/Uncountable Nouns & Quantifiers), Procedure Text (including Sidoarjo local wisdom Udeng Pacul Gowang), and Greeting Cards.',
+      'Mastering Grade 8 essential English texts, grammar, and tenses aligned with Kurikulum Merdeka & Sidoarjo teaching modules: Short Messages, Asking & Giving Opinion, Shopping Lists (Countable/Uncountable Nouns & Quantifiers), Procedure Text (including Sidoarjo local wisdom Udeng Pacul Gowang), Greeting Cards, and Simple Past Tense / Recount & Narrative Texts.',
     sources: [
       {
         title: 'Buku Siswa English for Nusantara SMP/MTs Kelas VIII Kurikulum Merdeka',
@@ -121,32 +121,32 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         url: 'https://www.ruangguru.com/blog/countable-noun-dan-uncountable-noun',
       },
       {
-        title: 'Procedure Text: Pengertian, Struktur, dan Unsur Kebahasaan',
-        publisher: 'Ruangguru Blog',
-        url: 'https://www.ruangguru.com/blog/aspek-procedure-text-dan-contohnya',
+        title: 'Simple Past Tense: Pengertian, Rumus, dan Contoh Kalimat',
+        publisher: 'Kompas.com Skola',
+        url: 'https://www.kompas.com/skola/read/2023/02/10/080000069/simple-past-tense-pengertian-rumus-dan-contoh-kalimat',
       },
     ],
     sections: [
       {
         id: 'bing-1',
-        chapterTitle: 'Unit 1: Short Messages & Asking / Giving Opinion',
+        chapterTitle: 'Unit 1: Short Messages & Simple Past Tense (Recount Text)',
         summaryPoints: [
           'A Short Message is a brief written note or digital message sent when we cannot meet someone in person. Structure: Receiver ("To / Dear..."), Body (purpose: remind, inform, invite, postpone, apologize), and Sender (closing signature at the end).',
-          'Modal "will" (contraction "I\'ll") expresses a future plan or promise ("I\'ll be home soon").',
+          'Simple Past Tense expresses activities, events, or situations that happened and finished in the past. Time markers: yesterday, last night, two days ago, in 2023.',
           'Asking & Giving Opinion:\n| Function | Common Expressions |\n| --- | --- |\n| Asking Opinion | "What do you think about...?", "How do you feel about...?" |\n| Giving Opinion | "In my opinion...", "I think (that)..." |\n| Agreeing | "I agree with you because...", "That is a great idea." |\n| Hesitating / Doubting | "I\'m not sure about that..." |\n| Polite Disagreeing | "I don\'t think that idea works." |',
         ],
         formulasOrRules: [
-          'Always distinguish Receiver (addressed at the top: "To: Mom", "Hi Dika") from Sender (signed at the bottom: "Love, Tari", "— Citra").',
-          'Purpose clue verbs: "don\'t forget to..." → to remind; "is postponed until..." → to inform about schedule changes.',
+          'Simple Past Tense Formulas:\n| Sentence Type | Formula / Structure | Example |\n| --- | --- | --- |\n| Verbal (+) | Subject + Verb 2 (V2) + Object | "We visited Mpu Tantular Museum yesterday." |\n| Verbal (-) | Subject + did + not + Verb 1 (V1) | "We did not (didn\'t) visit the museum." |\n| Verbal (?) | Did + Subject + Verb 1 (V1) + ? | "Did you visit the museum yesterday?" |\n| Nominal (+) | Subject + was/were + Adjective/Noun | "I was happy when I won the race." |',
+          'Regular Verbs add -ed/-d (visit → visited, clean → cleaned), while Irregular Verbs change completely (go → went, buy → bought, see → saw, win → won).',
         ],
         keyExamples: [
-          '"Hi Dika, don\'t forget to bring our group poster tomorrow!" → Purpose: To remind Dika to bring the poster.',
-          '"I\'m not sure about that because some drinks still need straws." → Expressing hesitation or doubt.',
+          '"Yesterday morning, Galang and his friends participated in the Independence Day parade in Sidoarjo." (Simple Past Tense verbal sentence with V2 "participated").',
+          '"Hi Dika, don\'t forget to bring our group poster tomorrow!" → Purpose: To remind Dika.',
         ],
         thinkingPattern:
-          'Check the top line for the receiver, the closing signature for the sender, and clue verbs such as "remind", "postpone", or "agree" to determine the communicative purpose.',
+          'When spotting a past event question, check for past time markers (yesterday, last night) and ensure Verb 2 (V2) is used in positive sentences, while "did" is used for negative and interrogative forms.',
         speechText:
-          'Unit one covers Short Messages and Asking or Giving Opinion. In a short message, the top line indicates the receiver and the bottom name is the sender. Look for key verbs such as remind or postpone to determine the purpose. When sharing viewpoints, use In my opinion or I think, use I agree to show agreement, and use I am not sure to express hesitation.',
+          'Unit one covers Short Messages, Asking and Giving Opinion, and Simple Past Tense. Simple Past Tense uses Verb 2 for positive sentences and did or didn’t plus Verb 1 for negative and interrogative sentences with past time markers like yesterday or last night.',
       },
       {
         id: 'bing-2',
@@ -398,7 +398,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'informatika',
     curriculumTag: 'Kurikulum Merdeka · Informatika Kelas VIII Semester Ganjil',
     overview:
-      'Menguasai Bab 1–4 Buku Resmi Informatika SMP/MTs Kelas VIII Kemendikbudristek & modul ajar Sidoarjo: Berpikir Komputasional (4 pilar, fungsi berantai, himpunan, konversi bilangan biner-oktal-heksadesimal, Stack & Queue), Teknologi Informasi & Komunikasi (Snipping Tool, Spreadsheet, Lab Maya PhET), Sistem Komputer (Hardware/Software, CPU: ALU, CU, Register), serta pengantar Jaringan Komputer.',
+      'Menguasai Bab 1–4 Buku Resmi Informatika SMP/MTs Kelas VIII Kemendikbudristek & modul ajar Sidoarjo: Berpikir Komputasional (4 pilar, fungsi berantai, himpunan, konversi bilangan biner-oktal-heksadesimal, Stack & Queue), Teknologi Informasi & Komunikasi (Snipping Tool, Spreadsheet: SUM, AVERAGE, IF, COUNT, absolut $A$1 vs relatif), Sistem Komputer (Hardware/Software, CPU: ALU, CU, Register), serta Jaringan Komputer & Keamanan Digital.',
     sources: [
       {
         title: 'Buku Resmi Informatika untuk SMP/MTs Kelas VIII Kurikulum Merdeka',
@@ -457,23 +457,23 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
       },
       {
         id: 'inf-3',
-        chapterTitle: 'Bab 3 & 4: Perkakas TIK, Sistem Komputer (CPU), & Jaringan Komputer',
+        chapterTitle: 'Bab 3 & 4: Perkakas TIK, Spreadsheet, Sistem Komputer & Jaringan',
         summaryPoints: [
-          'Perkakas TIK: Snipping Tool (menangkap sebagian area layar / screenshot), Sel atau Cell (pertemuan baris dan kolom pada spreadsheet), dan PhET Interactive Simulations (laboratorium maya interaktif untuk percobaan fisika dan sains).',
-          'Komponen Sistem Komputer: Perangkat masukan / input (scanner, mikrofon, webcam, keyboard, mouse) memasukkan data ke komputer; Sistem Operasi (Windows, Linux, Android) mengelola seluruh sumber daya perangkat keras dan perangkat lunak.',
-          'Arsitektur CPU (Central Processing Unit):\n| Komponen CPU | Tugas Utama |\n| --- | --- |\n| ALU (Arithmetic Logic Unit) | Operasi hitung aritmatika (+, -, ×, ÷) & logika (AND, OR, NOT) |\n| Control Unit (CU) | Mengatur lalu lintas instruksi dengan siklus Fetch–Decode–Execute |\n| Register | Memori internal berkecepatan sangat tinggi di dalam chip CPU |',
-          'Jaringan Komputer: LAN (Local Area Network, jaringan lokal satu ruangan atau gedung sekolah), Internet (jaringan global memakai protokol TCP/IP), Router (menghubungkan jaringan berbeda dan menentukan rute paket data), dan Access Point (pemancar sinyal Wi-Fi nirkabel).',
+          'Perkakas TIK & Spreadsheet:\n| Fungsi Spreadsheet | Sintaks Rumus / Perintah | Kegunaan Utama |\n| --- | --- | --- |\n| SUM | =SUM(A1:A10) | Menjumlahkan rentang sel angka |\n| AVERAGE | =AVERAGE(B1:B10) | Menghitung rata-rata nilai |\n| COUNT | =COUNT(C1:C10) | Menghitung jumlah sel berisi angka |\n| IF | =IF(D1>75,"Lulus","Remedial") | Menguji kondisi logika bersyarat |\n| Referensi Sel | $A$1 vs A1 | $A$1 adalah sel absolut (tetap saat disalin), A1 relatif |',
+          'Komponen Sistem Komputer: Perangkat masukan / input (scanner, mikrofon, webcam, keyboard, mouse); Sistem Operasi (Windows, Linux, Android) mengelola seluruh sumber daya perangkat keras dan perangkat lunak.',
+          'Arsitektur CPU (Central Processing Unit): ALU (Arithmetic Logic Unit: hitung & logika), Control Unit (CU: siklus Fetch-Decode-Execute), dan Register (memori internal tercepat).',
+          'Jaringan Komputer: LAN (Local Area Network), Internet (TCP/IP), Router (pengarah rute), dan Access Point (pemancar Wi-Fi).',
         ],
         formulasOrRules: [
-          'Siklus eksekusi CPU: Fetch (mengambil instruksi dari memori) → Decode (menerjemahkan instruksi oleh CU) → Execute (menjalankan instruksi oleh ALU).',
+          'Siklus eksekusi CPU: Fetch (ambil instruksi) → Decode (terjemahkan oleh CU) → Execute (jalankan oleh ALU).',
         ],
         keyExamples: [
-          'Menangkap sebagian grafik di layar laporan → gunakan Snipping Tool (Win+Shift+S).',
+          '=IF(E2>=80,"Sangat Baik","Cukup") → jika nilai sel E2 minimal 80 bernilai Sangat Baik, selain itu Cukup.',
         ],
         thinkingPattern:
-          'Ingat peran tiga komponen inti CPU: ALU = berhitung dan logika, Control Unit = pengendali instruksi, Register = penyimpanan tercepat di dalam chip prosesor.',
+          'Ingat rumus dasar spreadsheet: SUM untuk jumlah, AVERAGE untuk rata-rata, IF untuk kondisi logika. Tanda dolar ($) menandakan sel absolut yang tidak berubah saat rumus disalin.',
         speechText:
-          'Bab tiga dan empat membahas Perkakas TIK, Sistem Komputer, dan Jaringan. Snipping Tool berguna menangkap sebagian layar, dan PhET adalah laboratorium maya. Di dalam CPU, ALU menjalankan operasi aritmatika dan logika, Control Unit mengendalikan siklus Fetch Decode Execute, dan Register adalah memori internal tercepat. Pada jaringan, LAN mencakup area lokal, Router menghubungkan jaringan berbeda, dan Access Point memancarkan sinyal Wi-Fi.',
+          'Bab tiga dan empat membahas Perkakas TIK, Spreadsheet, Sistem Komputer, dan Jaringan. Rumus SUM menjumlahkan data, AVERAGE mencari rata-rata, dan IF menguji kondisi logika. Di dalam CPU, ALU menghitung dan memproses logika, Control Unit mengendalikan siklus eksekusi, dan Register adalah memori tercepat. LAN mencakup jaringan lokal, Router mengatur rute data, dan Access Point memancarkan Wi-Fi.',
       },
     ],
   },
@@ -482,7 +482,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'ipa',
     curriculumTag: 'Kurikulum Merdeka · IPA Kelas VIII Semester Ganjil',
     overview:
-      'Menguasai Bab 1–3 Buku Resmi IPA SMP/MTs Kelas VIII Kemendikbudristek: Bab 1 Pengenalan Sel & Mikroskop, Bab 2 Struktur dan Fungsi Tubuh Makhluk Hidup (Pencernaan, Peredaran Darah, Pernapasan, Ekskresi), serta Bab 3 Usaha, Energi, Daya, dan Pesawat Sederhana (Tuas, Katrol, Bidang Miring).',
+      'Menguasai Bab 1–3 Buku Resmi IPA SMP/MTs Kelas VIII Kemendikbudristek: Bab 1 Pengenalan Sel & Mikroskop, Bab 2 Struktur dan Fungsi Tubuh Makhluk Hidup (Uji Bahan Makanan: Lugol/Iodin, Benedict, Biuret, Kertas Buram; 4 Ruang Jantung & Peredaran Darah; Sistem Pernapasan & 3 Tahap Pembentukan Urine), serta Bab 3 Usaha, Energi (Ek = ½mv², Kekekalan Energi Mekanik), Daya, dan Pesawat Sederhana (Tuas T-B-K, Katrol, Bidang Miring).',
     sources: [
       {
         title: 'Buku Resmi Ilmu Pengetahuan Alam SMP/MTs Kelas VIII PDF',
@@ -506,68 +506,60 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         chapterTitle: 'Bab 1: Pengenalan Sel, Mikroskop, & Organisasi Kehidupan',
         summaryPoints: [
           'Robert Hooke (1665) pertama kali menemukan dan menamai "sel" (cellula) saat mengamati sayatan gabus pohon ek dengan mikroskop sederhana.',
-          'Bagian Mikroskop: Lensa Okuler (dekat mata), Lensa Objektif (dekat preparat), Makrometer (pemutar kasar untuk mencari bayangan awal), Mikrometer (pemutar halus untuk mempertajam fokus bayangan), dan Diafragma (mengatur intensitas cahaya).',
-          'Organel penting: Mitokondria (tempat respirasi seluler penghasil energi ATP), Ribosom (sintesis protein), Nukleus (inti sel pengendali aktivitas sel).',
-          'Perbedaan Sel Tumbuhan vs Sel Hewan:\n| Bagian Sel | Sel Tumbuhan | Sel Hewan |\n| --- | --- | --- |\n| Dinding Sel | Ada (bentuk kaku dan tetap) | Tidak ada |\n| Kloroplas | Ada (untuk fotosintesis) | Tidak ada |\n| Vakuola | Berukuran sangat besar | Kecil / tidak ada |\n| Sentriol & Lisosom | Umumnya tidak ada | Ada |',
-          'Sel Punca (Stem Cells): sel yang belum terspesialisasi dan mampu memperbarui diri serta berdiferensiasi menjadi sel khusus di bidang kedokteran.',
+          'Bagian Mikroskop: Lensa Okuler (dekat mata), Lensa Objektif (dekat preparat), Makrometer (pemutar kasar mencari fokus awal), Mikrometer (pemutar halus mempertajam fokus), dan Diafragma (mengatur intensitas cahaya).',
+          'Organel penting: Mitokondria (respirasi seluler penghasil ATP), Ribosom (sintesis protein), Nukleus (inti sel pengendali aktivitas).',
+          'Perbedaan Sel Tumbuhan vs Sel Hewan:\n| Bagian Sel | Sel Tumbuhan | Sel Hewan |\n| --- | --- | --- |\n| Dinding Sel | Ada (kaku dari selulosa) | Tidak ada |\n| Kloroplas | Ada (untuk fotosintesis) | Tidak ada |\n| Vakuola | Besar (sentral) | Kecil / tidak ada |\n| Sentriol & Lisosom | Umumnya tidak ada | Ada |',
         ],
         formulasOrRules: [
           'Perbesaran Total Mikroskop: M_total = M_okuler × M_objektif.',
           'Urutan Organisasi Kehidupan: Sel → Jaringan → Organ → Sistem Organ → Organisme.',
-          'Jaringan penting: Xilem (mengangkut air & garam mineral dari akar ke daun), Floem (mengangkut hasil fotosintesis dari daun ke seluruh tubuh tumbuhan), dan Otot Jantung (serabut bercabang, bekerja tidak sadar/involunter, tidak mudah lelah).',
+          'Jaringan tumbuhan: Xilem (mengangkut air & mineral dari akar ke daun), Floem (mengangkut hasil fotosintesis).',
         ],
         keyExamples: [
-          'Lensa okuler 10× dan lensa objektif 40× → Perbesaran total = 10 × 40 = 400×.',
-          'Bayangan sudah ditemukan tetapi masih agak buram → putar Mikrometer (sekrup pemutar halus).',
+          'Lensa okuler 10× dan objektif 40× → Perbesaran total = 10 × 40 = 400×.',
         ],
         thinkingPattern:
-          'Hafalkan rumus perbesaran total (Okuler × Objektif), fungsi Mikrometer (memfokuskan halus), serta 3 ciri khas sel tumbuhan: Dinding Sel, Kloroplas, dan Vakuola Besar.',
+          'Hafalkan rumus perbesaran total (Okuler × Objektif), fungsi Mikrometer (memfokuskan halus), serta 3 ciri sel tumbuhan: Dinding Sel, Kloroplas, dan Vakuola Besar.',
         speechText:
-          'Bab satu IPA membahas Pengenalan Sel dan Mikroskop. Robert Hooke adalah penemu istilah sel pada tahun seribu enam ratus enam puluh lima. Perbesaran total mikroskop adalah perbesaran lensa okuler dikali objektif, dan mikrometer dipakai mempertajam fokus bayangan. Mitokondria menghasilkan energi ATP, sedangkan tiga ciri khas sel tumbuhan adalah dinding sel, kloroplas, dan vakuola besar.',
+          'Bab satu IPA membahas Sel dan Mikroskop. Perbesaran total mikroskop adalah okuler kali objektif. Mitokondria menghasilkan ATP, dan tiga ciri khas sel tumbuhan adalah dinding sel, kloroplas, serta vakuola besar.',
       },
       {
         id: 'ipa-2',
-        chapterTitle: 'Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup',
+        chapterTitle: 'Bab 2: Struktur dan Fungsi Tubuh Makhluk Hidup (Pencernaan, Darah, Pernapasan, Ekskresi)',
         summaryPoints: [
-          'Sistem Pencernaan: Di mulut, enzim amilase (ptialin) dalam air liur memecah amilum (zat tepung) menjadi gula maltosa. Di lambung, asam klorida (HCl) membunuh kuman dan pepsin menguraikan protein. Penyerapan sari makanan berlangsung optimal di Usus Halus melalui jonjot usus (vili).',
-          'Sistem Peredaran Darah: Arteri pulmonalis mengalirkan darah kaya CO₂ dari bilik kanan jantung menuju paru-paru; Vena pulmonalis mengalirkan darah kaya O₂ kembali ke serambi kiri jantung; Vena kava membawa darah miskin oksigen dari seluruh tubuh menuju serambi kanan.',
-          'Sistem Pernapasan: Urutan saluran napas = Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus. Pertukaran gas O₂ dan CO₂ berlangsung secara difusi melalui dinding tipis Alveolus.',
-          'Sistem Ekskresi: Ginjal menyaring darah untuk mengeluarkan urine yang mengandung air, garam mineral, dan urea.',
+          'Uji Bahan Makanan:\n| Reagen / Pereaksi | Target Zat Makanan | Perubahan Warna Positif |\n| --- | --- | --- |\n| Lugol / Iodin | Amilum (Zat Tepung) | Biru tua / kehitaman |\n| Benedict / Fehling A+B | Glukosa / Gula | Merah bata / jingga |\n| Biuret (NaOH + CuSO₄) | Protein | Ungu / lembayung |\n| Kertas Buram | Lemak / Minyak | Noda transparan / tembus cahaya |',
+          'Sistem Pencernaan & Sirkulasi: Amilase di mulut memecah amilum jadi maltosa; pepsin & HCl di lambung mencerna protein; vili usus halus menyerap sari makanan. Jantung manusia memiliki 4 ruang (2 serambi, 2 bilik). Arteri pulmonalis bawa darah kaya CO₂ ke paru-paru; Vena pulmonalis bawa darah kaya O₂ ke jantung.',
+          'Sistem Pernapasan & Ekskresi: O₂ dan CO₂ bertukar secara difusi di Alveolus. Ginjal menyaring darah melalui 3 tahap (Filtrasi di glomerulus, Reabsorpsi di tubulus kontortus proksimal, Augmentasi di tubulus distalis) menghasilkan urine.',
         ],
         formulasOrRules: [
-          'Ringkasan Pasangan Organ & Fungsi:\n| Sistem | Organ / Enzim | Fungsi Utama |\n| --- | --- | --- |\n| Pencernaan | Amilase (Mulut) | Memecah amilum (zat tepung) menjadi maltosa |\n| Pencernaan | Vili Usus Halus | Memperluas bidang penyerapan sari makanan |\n| Peredaran Darah | Arteri Pulmonalis | Mengalirkan darah kaya CO₂ ke paru-paru |\n| Pernapasan | Alveolus | Pertukaran difusi O₂ dan CO₂ |\n| Ekskresi | Ginjal | Menyaring darah dan mengekskresikan urine (urea) |',
+          'Urutan saluran napas: Hidung → Faring → Laring → Trakea → Bronkus → Bronkiolus → Alveolus.',
         ],
         keyExamples: [
-          'Mengunyah nasi putih cukup lama terasa agak manis → kerja enzim amilase memecah amilum menjadi maltosa.',
+          'Bahan makanan ditetesi larutan Biuret berubah warna menjadi ungu → makanan tersebut mengandung protein.',
         ],
         thinkingPattern:
-          'Pasangkan setiap sistem dengan kata kuncinya: Mulut = Amilase; Usus Halus = Vili penyerap sari makanan; Arteri Pulmonalis = bawa CO₂ ke paru-paru; Alveolus = difusi O₂ dan CO₂; Ginjal = ekskresi urine.',
+          'Hafalkan 4 reagen uji makanan (Lugol = Amilum/Biru tua; Benedict = Glukosa/Merah bata; Biuret = Protein/Ungu; Kertas Buram = Lemak/Transparan).',
         speechText:
-          'Bab dua membahas Struktur dan Fungsi Tubuh Makhluk Hidup. Di mulut, enzim amilase memecah amilum menjadi maltosa, lalu sari makanan diserap oleh jonjot vili di usus halus. Pada peredaran darah, arteri pulmonalis membawa darah kaya karbon dioksida dari bilik kanan jantung ke paru-paru. Pertukaran gas oksigen dan karbon dioksida terjadi di alveolus secara difusi, sedangkan ginjal menyaring darah menjadi urine.',
+          'Bab dua membahas Struktur dan Tubuh Makhluk Hidup. Uji amilum memakai Lugol berwana biru tua, uji glukosa memakai Benedict berwarna merah bata, uji protein memakai Biuret berwarna ungu, dan uji lemak memakai kertas buram. Jantung memiliki empat ruang, dan ginjal menyaring darah melalui filtrasi, reabsorpsi, serta augmentasi.',
       },
       {
         id: 'ipa-3',
         chapterTitle: 'Bab 3: Usaha, Energi, Daya, & Pesawat Sederhana',
         summaryPoints: [
-          'Usaha (W) hanya bernilai jika gaya menyebabkan perpindahan (s > 0). Jika mendorong lemari atau tembok tetapi benda tidak bergeser (s = 0), maka Usaha W = 0 Joule.',
-          'Perubahan Energi pada PLTA / kincir air: Energi Potensial air di ketinggian → Energi Kinetik memutar turbin → Energi Listrik.',
-          'Pengelompokan 3 Golongan Tuas (ingat posisi tengah "T-B-K"):\n| Golongan Tuas | Posisi di Tengah | Contoh Alat |\n| --- | --- | --- |\n| Golongan I | Titik Tumpu | Linggis, gunting, tang, jungkat-jungkit |\n| Golongan II | Beban | Gerobak dorong roda satu, pemecah kemiri, pembuka tutup botol |\n| Golongan III | Kuasa | Pinset, sekop, stapler, lengan manusia |',
+          'Usaha (W) bernilai nol jika gaya tidak menyebabkan perpindahan (s = 0). Energi Kinetik berhubungan dengan gerak kecepatan: Ek = ½mv².',
+          'Pengelompokan 3 Golongan Tuas (ingat posisi tengah "T-B-K"):\n| Golongan Tuas | Posisi di Tengah | Contoh Alat |\n| --- | --- | --- |\n| Golongan I | Titik Tumpu | Gunting, tang, jungkat-jungkit, linggis |\n| Golongan II | Beban | Gerobak dorong roda satu, pemecah kemiri |\n| Golongan III | Kuasa | Pinset, sekop, stapler, lengan manusia |',
         ],
         formulasOrRules: [
-          'Usaha: W = F_resultan × s (gaya searah dijumlahkan; gaya berlawanan dikurangkan!). Satuan: Joule (J).',
-          'Energi Potensial Gravitasi: Eₚ = m × g × h (Joule). | Daya: P = W / t (Watt).',
-          'Tuas / Pengungkit: w × l_b = F × l_k ⇒ F = (w × l_b) / l_k. Keuntungan Mekanis KM = l_k / l_b.',
-          'Katrol: Katrol tetap KM = 1 (F = w); Katrol bebas KM = 2 (F = w/2); Katrol majemuk n tali penopang KM = n (F = w/n).',
-          'Bidang Miring (juga kapak, pisau, baji, sekrup): KM = s / h = w / F ⇒ F = (w × h) / s. Memperpanjang papan (s) membuat lintasan lebih landai dan memperkecil gaya kuasa (F).',
+          'Usaha: W = F × s. | Energi Kinetik: Ek = ½mv². | Energi Potensial: Ep = m·g·h. | Daya: P = W / t.',
+          'Bidang Miring & Katrol: KM bidang miring = s / h = w / F. Katrol tetap KM = 1, katrol bebas KM = 2, katrol majemuk KM = jumlah tali penopang (n).',
         ],
         keyExamples: [
-          'Gaya 120 N ke kanan, gesek 30 N ke kiri, pindah 4 m → F_resultan = 120 - 30 = 90 N → W = 90 × 4 = 360 J.',
-          'Drum w = 600 N, tinggi h = 1,5 m, panjang papan s = 4,5 m → KM = 4,5 / 1,5 = 3; F = 600 / 3 = 200 N.',
+          'Drum berat 600 N didorong lewat papan sepanjang 4,5 m setinggi 1,5 m → KM = 4,5/1,5 = 3; F = 600/3 = 200 N.',
         ],
         thinkingPattern:
-          'Jika dua gaya berlawanan arah, kurangkan dulu sebelum dikalikan perpindahan. Untuk Tuas ingat singkatan posisi tengah "T-B-K". Untuk Bidang Miring ingat KM = panjang papan (s) dibagi tinggi (h).',
+          'Untuk tuas, ingat singkatan T-B-K (Gol 1: Tumpu tengah; Gol 2: Beban tengah; Gol 3: Kuasa tengah). Untuk bidang miring, KM = panjang papan (s) dibagi tinggi (h).',
         speechText:
-          'Bab tiga membahas Usaha, Energi, Daya, dan Pesawat Sederhana. Usaha adalah gaya resultan dikali perpindahan; jika benda tidak berpindah, usahanya nol Joule. Energi potensial adalah massa kali gravitasi kali tinggi, dan daya adalah usaha dibagi waktu. Pada tuas, ingat singkatan posisi tengah T B K: golongan satu tumpu di tengah, golongan dua beban di tengah, dan golongan tiga kuasa di tengah. Katrol tetap memiliki keuntungan mekanis satu, katrol bebas dua, sedangkan bidang miring panjang papan dibagi tinggi.',
+          'Bab tiga IPA membahas Usaha, Energi, Daya, dan Pesawat Sederhana. Usaha adalah gaya dikali perpindahan. Energi kinetik dirumuskan setengah massa kali kecepatan kuadrat. Ingat singkatan T-B-K untuk tuas, dan keuntungan mekanis bidang miring adalah panjang papan dibagi tinggi.',
       },
     ],
   },
@@ -576,7 +568,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'ips',
     curriculumTag: 'Kurikulum Merdeka · IPS Kelas VIII Semester Ganjil',
     overview:
-      'Menguasai Bab 1 & Bab 2 Buku Resmi IPS SMP/MTs Kelas VIII Kemendikbudristek beserta materi pengayaan kerajaan Nusantara: Kondisi Geografis & Geologis Indonesia, Pengelolaan SDA & Bonus Demografi (IPM), Norma & Mobilitas Sosial, Perdagangan Antarpulau, serta Sejarah Kerajaan Hindu-Buddha dan Islam di Nusantara.',
+      'Menguasai Bab 1 & Bab 2 Buku Resmi IPS SMP/MTs Kelas VIII Kemendikbudristek: Kondisi Geografis Indonesia (Letak Astronomis: 6°LU–11°LS, 95°BT–141°BT & 3 Zona Waktu WIB, WITA, WIT), Pengelolaan SDA & Tambang Golongan A/B/C, Dinamika Penduduk & IPM, Norma & Mobilitas Sosial Antargenerasi, Perdagangan Antarpulau, serta Sejarah Kerajaan Hindu-Buddha & Islam di Nusantara.',
     sources: [
       {
         title: 'Buku Resmi Ilmu Pengetahuan Sosial SMP/MTs Kelas VIII PDF',
@@ -586,81 +578,71 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
       {
         title: 'Pengertian dan Contoh Mobilitas Sosial Horizontal serta Vertikal',
         publisher: 'Kumparan',
-        url: 'https://kumparan.com/berita-terkini/pengertian-dan-contoh-mobilitas-horizontal-serta-vertikal-1yqo4ivAxVD',
+        url: 'https://kumparan.com/berita-terkini/pengertian-dan-dan-contoh-mobilitas-sosial-horizontal-serta-vertikal-1yqo4ivAxVD',
       },
       {
         title: 'Sejarah Kerajaan Maritim Hindu-Buddha di Nusantara',
         publisher: 'Ruangguru Blog',
         url: 'https://www.ruangguru.com/blog/sejarah-kerajaan-maritim-hindu-buddha-kutai-tarumanegara-kalingga',
       },
-      {
-        title: 'Kehidupan Masyarakat di Masa Kerajaan Islam di Indonesia',
-        publisher: 'Ruangguru Blog',
-        url: 'https://www.ruangguru.com/blog/kehidupan-masyarakat-di-masa-kerajaan-islam',
-      },
     ],
     sections: [
       {
         id: 'ips-1',
-        chapterTitle: 'Bab 1: Kondisi Geografis, Pengelolaan SDA, & Dinamika Penduduk',
+        chapterTitle: 'Bab 1: Kondisi Geografis, Letak Astronomis, SDA, & Kependudukan',
         summaryPoints: [
-          'Letak geografis Indonesia (antara Benua Asia dan Benua Australia serta Samudra Hindia dan Samudra Pasifik) menyebabkan berhembusnya Angin Muson Barat (Oktober–April, membawa banyak uap air sehingga terjadi musim hujan) dan Angin Muson Timur (April–Oktober, menyebabkan musim kemarau).',
-          'Pertemuan tiga lempeng tektonik besar (Indo-Australia, Eurasia, Pasifik) menghasilkan banyak gunung berapi aktif yang menyuburkan tanah pertanian melalui abu vulkanik.',
-          'Cuaca vs Iklim: Cuaca adalah keadaan atmosfer sesaat di wilayah sempit, sedangkan Iklim adalah rata-rata keadaan cuaca dalam jangka waktu panjang (±30 tahun) di wilayah luas.',
-          'Pengelolaan Hutan & Tambang: Hutan Konservasi (Cagar Alam & Suaka Margasatwa) melestarikan flora dan fauna. Tahapan pertambangan berurutan: Prospeksi → Eksplorasi → Eksploitasi → Pengolahan. Bahan galian Golongan A (strategis bagi pertahanan & ekonomi negara): minyak bumi, gas alam, batu bara, dan nikel.',
+          'Letak astronomis Indonesia: 6°LU–11°LS dan 95°BT–141°BT, yang membagi wilayah Indonesia ke dalam 3 zona waktu: WIB (GMT+7), WITA (GMT+8), dan WIT (GMT+9) dengan selisih waktu masing-masing 1 jam.',
+          'Letak geografis di antara dua benua dan dua samudra menyebabkan angin muson barat (musim hujan) dan angin muson timur (musim kemarau). Pertemuan 3 lempeng tektonik menghasilkan tanah vulkanik subur.',
+          'Tambang & Kependudukan: Barang tambang Golongan A (strategis untuk pertahanan negara) meliputi minyak bumi, gas alam, batu bara, dan nikel. Indeks Pembangunan Manusia (IPM) diukur dari kesehatan, pendidikan, dan standar hidup.',
         ],
         formulasOrRules: [
-          'Tiga dimensi dasar Indeks Pembangunan Manusia (IPM): Kesehatan (umur panjang & hidup sehat), Pendidikan (pengetahuan), dan Standar Hidup Layak.',
-          'Dinamika penduduk dipengaruhi oleh Kelahiran (natalitas), Kematian (mortalitas), dan Perpindahan penduduk (migrasi).',
-          'Tiga Bentuk Piramida Penduduk:\n| Bentuk Piramida | Ciri Demografis | Makna |\n| --- | --- | --- |\n| Ekspansif (Limas) | Dasar lebar, kelahiran tinggi | Dominasi penduduk usia muda (seperti Indonesia) |\n| Stasioner (Granat) | Jumlah kelahiran & kematian seimbang | Dominasi penduduk usia dewasa |\n| Konstriktif (Batu Nisan) | Dasar sempit, kelahiran sangat rendah | Dominasi penduduk usia tua |',
-          'Bonus Demografi: kondisi saat jumlah penduduk usia produktif (15–64 tahun) lebih besar daripada usia nonproduktif.',
+          'Tahapan pertambangan: Prospeksi → Eksplorasi → Eksploitasi → Pengolahan.',
+          'Tiga bentuk piramida penduduk: Ekspansif (muda), Stasioner (dewasa), Konstriktif (tua).',
         ],
         keyExamples: [
-          'Wilayah pesisir Kabupaten Sidoarjo berpotensi besar untuk budidaya tambak bandeng, udang, dan pembuatan garam.',
+          'Pukul 08.00 WIB di Jakarta setara dengan pukul 09.00 WITA di Bali dan pukul 10.00 WIT di Papua.',
         ],
         thinkingPattern:
-          'Ingat urutan tambang P-E-E-P (Prospeksi, Eksplorasi, Eksploitasi, Pengolahan) dan 3 bentuk piramida: Ekspansif (muda), Stasioner (dewasa), Konstriktif (tua — hati-hati jangan tertukar dengan "konstruktif").',
+          'Hafalkan letak astronomis (6°LU–11°LS, 95°BT–141°BT) dan 3 zona waktu Indonesia (WIB, WITA, WIT berselisih 1 jam). Tambang strategis militer/ekonomi = Golongan A.',
         speechText:
-          'Bab satu IPS membahas Kondisi Alam, Sumber Daya Alam, dan Dinamika Penduduk. Angin muson barat pada bulan Oktober sampai April membawa musim hujan. Urutan tahapan pertambangan adalah prospeksi, eksplorasi, eksploitasi, dan pengolahan. Minyak bumi, batu bara, gas alam, dan nikel tergolong bahan galian Golongan A strategis. Piramida penduduk dibedakan menjadi ekspansif untuk penduduk muda, stasioner untuk penduduk dewasa, dan konstriktif untuk penduduk tua.',
+          'Bab satu IPS membahas Letak Astronomis 6 derajat Lintang Utara sampai 11 derajat Lintang Selatan dan 95 derajat Bujur Timur sampai 141 derajat Bujur Timur. Indonesia terbagi dalam tiga zona waktu WIB, WITA, dan WIT. Minyak bumi dan batu bara tergolong bahan galian Golongan A.',
       },
       {
         id: 'ips-2',
         chapterTitle: 'Bab 2: Norma, Lembaga Sosial, Mobilitas Sosial, & Perdagangan Antarpulau',
         summaryPoints: [
-          'Tingkatan Norma Sosial dari sanksi paling ringan ke berat: Cara (Usage) → Kebiasaan (Folkways) → Tata Kelakuan (Mores) → Adat Istiadat (Customs).',
-          'Peran Lembaga Sosial: Lembaga Keluarga memberikan sosialisasi primer pertama sejak lahir; Lembaga Politik dan Hukum merumuskan undang-undang serta menegakkan ketertiban hukum.',
-          'Mobilitas Sosial: Mobilitas Horizontal adalah perpindahan posisi atau tempat tugas pada tingkatan sosial yang sederajat (contoh: guru dipindah ke SMP lain dengan pangkat dan penghasilan tetap). Mobilitas Vertikal Naik adalah peningkatan status sosial (saluran utamanya: lembaga pendidikan formal). Penghambat struktural utamanya adalah kemiskinan dan diskriminasi sosial.',
-          'Perdagangan Antarpulau didorong oleh perbedaan faktor produksi dan perbedaan harga antarwilayah; manfaat utamanya bagi konsumen adalah menyediakan beragam alternatif barang pemuas kebutuhan.',
+          'Tingkatan Norma Sosial: Cara (Usage) → Kebiasaan (Folkways) → Tata Kelakuan (Mores) → Adat Istiadat (Customs).',
+          'Mobilitas Sosial: Mobilitas Horizontal (perpindahan sederajat, mis. guru pindah sekolah pangkat tetap), Mobilitas Vertikal Naik (peningkatan status, saluran utamanya pendidikan), dan Mobilitas Antargenerasi (perubahan status antara orang tua dan anak).',
+          'Perdagangan Antarpulau didorong oleh perbedaan faktor produksi dan perbedaan harga antarwilayah.',
         ],
         formulasOrRules: [
-          'Modal utama menjaga persatuan dalam masyarakat majemuk (multikultural): mengembangkan sikap toleransi, empati, dan semangat Bhinneka Tunggal Ika.',
+          'Saluran utama mobilitas vertikal naik: lembaga pendidikan formal, organisasi politik, ekonomi, dan perkawinan.',
         ],
         keyExamples: [
-          'Anak petani menempuh pendidikan tinggi hingga menjadi dokter spesialis → Mobilitas Vertikal Naik melalui saluran pendidikan.',
+          'Anak seorang petani berhasil lulus sarjana lalu menjadi pejabat pemerintah → Mobilitas Antargenerasi Naik.',
         ],
         thinkingPattern:
-          'Saat menganalisis mobilitas sosial, cek apakah derajat statusnya berubah atau tetap: naik/turun = Vertikal; pindah tempat kerja dengan jabatan sederajat = Horizontal.',
+          'Perhatikan perubahan status sosial: jika derajat jabatan/status berubah naik atau turun = Vertikal; jika sederajat = Horizontal; jika membandingkan orang tua dan anak = Antargenerasi.',
         speechText:
-          'Bab dua membahas Norma, Lembaga, Mobilitas Sosial, dan Perdagangan Antarpulau. Urutan norma dari sanksi teringan ke terberat adalah cara, kebiasaan, tata kelakuan, lalu adat istiadat. Lembaga keluarga memberi sosialisasi primer pertama bagi anak. Perpindahan posisi yang sederajat disebut mobilitas horizontal, sedangkan pendidikan menjadi saluran utama mobilitas vertikal naik.',
+          'Bab dua membahas norma dari cara hingga adat istiadat. Mobilitas sosial dibedakan menjadi horizontal yang sederajat, vertikal naik turun, serta mobilitas antargenerasi antara orang tua dan anak.',
       },
       {
         id: 'ips-3',
         chapterTitle: 'Bab 3: Sejarah Kerajaan Hindu-Buddha & Islam di Nusantara',
         summaryPoints: [
-          'Teori Masuknya Hindu-Buddha: Teori Brahmana (J.C. van Leur) menekankan peran kaum pendeta yang menguasai kitab suci Weda dan huruf Pallawa/bahasa Sanskerta; Teori Arus Balik (F.D.K. Bosch) menekankan peran cendekiawan Nusantara belajar ke India lalu kembali menyebarkannya.',
-          'Teori Masuknya Islam: Teori Makkah (Buya Hamka — Islam masuk langsung dari Arab abad ke-7 M), Teori Gujarat (Snouck Hurgronje), Teori Persia (Hoesein Djajadiningrat), dan Teori Cina (Sumanto Al Qurtuby).',
-          'Kerajaan Utama di Nusantara:\n| Kerajaan | Corak | Tokoh & Bukti Peninggalan Penting |\n| --- | --- | --- |\n| Kutai (Kalimantan Timur) | Hindu (tertua) | Raja Mulawarman · 7 Prasasti Yupa berhuruf Pallawa |\n| Sriwijaya (Sumatra) | Buddha (maritim) | Raja Balaputradewa · Menguasai Selat Malaka |\n| Majapahit (Jawa Timur) | Hindu-Buddha | Raja Hayam Wuruk & Patih Gajah Mada (Sumpah Palapa) |\n| Samudera Pasai (Aceh) | Islam pertama di RI | Sultan Malik al-Saleh (abad ke-13 M) |\n| Demak (Jawa Tengah) | Islam pertama di Jawa | Raden Patah & Wali Songo (Masjid Agung Demak) |\n| Gowa-Tallo (Makassar) | Islam di Sulawesi | Sultan Hasanuddin ("Ayam Jantan dari Timur") |',
+          'Teori Masuknya Hindu-Buddha: Teori Brahmana (J.C. van Leur) dan Teori Arus Balik (F.D.K. Bosch). Teori Masuknya Islam: Teori Makkah (Buya Hamka, abad ke-7 M), Teori Gujarat, dan Teori Persia.',
+          'Kerajaan Penting Nusantara:\n| Kerajaan | Corak | Tokoh & Bukti Peninggalan |\n| --- | --- | --- |\n| Kutai | Hindu | Raja Mulawarman · 7 Prasasti Yupa |\n| Sriwijaya | Buddha | Raja Balaputradewa · Pusat maritim |\n| Majapahit | Hindu-Buddha | Hayam Wuruk & Gajah Mada (Sumpah Palapa) |\n| Samudera Pasai | Islam | Sultan Malik al-Saleh (Kerajaan Islam pertama) |\n| Demak | Islam | Raden Patah & Wali Songo (Atap tumpang masjid) |\n| Gowa-Tallo | Islam | Sultan Hasanuddin ("Ayam Jantan dari Timur") |',
         ],
         formulasOrRules: [
-          'Akulturasi budaya Islam dan tradisi lokal tampak pada atap tumpang bersusun Masjid Agung Demak, Menara Masjid Kudus yang menyerupai candi, dan dakwah wayang kulit oleh Sunan Kalijaga.',
+          'Akulturasi budaya Islam-lokal tampak pada arsitektur masjid beratap tumpang bersusun dan menara mirip candi.',
         ],
         keyExamples: [
-          'Sultan Hasanuddin dijuluki "Ayam Jantan dari Timur" karena keberaniannya melawan monopoli VOC.',
+          'Tujuh prasasti Yupa berhuruf Pallawa → Kerajaan Kutai Martadipura (Kalimantan Timur).',
         ],
         thinkingPattern:
-          'Hafalkan pelopor setiap zaman: Hindu tertua = Kutai (Yupa); Buddha maritim = Sriwijaya; Islam pertama di Indonesia = Samudera Pasai; Islam pertama di Jawa = Demak; Teori Makkah = Buya Hamka; Teori Brahmana = J.C. van Leur.',
+          'Hafalkan tokoh utama kerajaan: Kutai = Mulawarman (Yupa); Sriwijaya = Balaputradewa; Majapahit = Hayam Wuruk & Gajah Mada; Samudera Pasai = Malik al-Saleh; Demak = Raden Patah; Gowa-Tallo = Sultan Hasanuddin.',
         speechText:
-          'Bab tiga membahas Kerajaan Hindu-Buddha dan Islam di Nusantara. Teori Brahmana dikemukakan J.C. van Leur, sedangkan Teori Makkah masuknya Islam dikemukakan Buya Hamka. Kerajaan Kutai dengan tujuh prasasti Yupa adalah kerajaan Hindu tertua, Sriwijaya adalah kerajaan maritim Buddha terbesar, dan Majapahit mencapai kejayaan bersama Hayam Wuruk dan Sumpah Palapa Gajah Mada. Kerajaan Islam pertama di Indonesia adalah Samudera Pasai, di Jawa adalah Demak, dan atap tumpang masjid kuno menjadi bukti akulturasi budaya.',
+          'Bab tiga membahas Kerajaan Hindu-Buddha dan Islam. Teori Brahmana oleh Van Leur, Teori Makkah oleh Buya Hamka. Kutai adalah kerajaan Hindu tertua dengan prasasti Yupa, Samudera Pasai kerajaan Islam pertama, dan Sultan Hasanuddin dijuluki Ayam Jantan dari Timur.',
       },
     ],
   },
@@ -686,78 +668,64 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         publisher: 'Portal Edukasi · Modul Pendamping Siswa',
         url: 'https://portaledukasi.org/',
       },
-      {
-        title: 'Teorema Pythagoras, Tripel, & Segitiga Istimewa Kelas 8',
-        publisher: 'Ruangguru Blog · Referensi Matematika SMP',
-        url: 'https://www.ruangguru.com/blog/',
-      },
     ],
     sections: [
       {
         id: 'mtk-1',
         chapterTitle: 'Bab 1: Bilangan Berpangkat, Bentuk Akar, & Bentuk Baku',
         summaryPoints: [
-          'Bilangan berpangkat bulat positif aⁿ berarti perkalian berulang bilangan pokok (basis) a sebanyak n faktor. Untuk a ≠ 0 berlaku pangkat nol a⁰ = 1 dan pangkat negatif a⁻ⁿ = 1/aⁿ.',
-          'Sifat Operasi Bilangan Berpangkat Bulat:\n| Sifat Eksponen | Rumus Baku | Contoh Penerapan |\n| --- | --- | --- |\n| Perkalian basis sama | aᵐ × aⁿ = a^(m+n) | 3⁴ × 3⁵ = 3⁹ |\n| Pembagian basis sama | aᵐ ÷ aⁿ = a^(m-n) | 3⁹ ÷ 3⁶ = 3³ = 27 |\n| Pangkat dipangkatkan | (aᵐ)ⁿ = a^(m×n) | (2³)² = 2⁶ = 64 |\n| Pangkat nol & negatif | a⁰ = 1 ; a⁻ⁿ = 1/aⁿ | 5⁰ = 1 ; 2⁻² = 1/4 |',
-          'Bentuk Akar & Pangkat Pecahan: a^(m/n) = ⁿ√(aᵐ). Penjumlahan dan pengurangan bentuk akar hanya dapat dilakukan pada akar sejenis: p√c ± q√c = (p ± q)√c (contoh: √75 = √(25×3) = 5√3).',
-          'Penulisan Bentuk Baku (Notasi Ilmiah): dinyatakan sebagai a × 10ⁿ dengan 1 ≤ a < 10 dan n bilangan bulat. Bilangan sangat besar (≥ 10) memakai n positif (geser koma ke kiri); bilangan desimal kecil (0 < x < 1) memakai n negatif (geser koma ke kanan).',
+          'Bilangan berpangkat bulat positif aⁿ berarti perkalian berulang basis a sebanyak n faktor. Pangkat nol a⁰ = 1 dan pangkat negatif a⁻ⁿ = 1/aⁿ (a ≠ 0).',
+          'Sifat Operasi Eksponen:\n| Sifat Eksponen | Rumus Baku | Contoh Penerapan |\n| --- | --- | --- |\n| Perkalian basis sama | aᵐ × aⁿ = a^(m+n) | 3⁴ × 3⁵ = 3⁹ |\n| Pembagian basis sama | aᵐ ÷ aⁿ = a^(m-n) | 3⁹ ÷ 3⁶ = 3³ = 27 |\n| Pangkat dipangkatkan | (aᵐ)ⁿ = a^(m×n) | (2³)² = 2⁶ = 64 |',
+          'Bentuk Baku (Notasi Ilmiah): a × 10ⁿ dengan 1 ≤ a < 10 dan n bilangan bulat (bilangan besar pangkat positif, desimal kecil pangkat negatif).',
         ],
         formulasOrRules: [
-          'Pangkat perkalian aljabar: (k · aᵐbⁿ)ᵖ = kᵖ · a^(m×p) · b^(n×p).',
-          'Perkalian selisih kuadrat bentuk akar: (a - b)(a + b) = a² - b², sehingga (p√m - √n)(p√m + √n) = p²m - n.',
-          'Merasionalkan penyebut: kalikan pembilang & penyebut dengan sekawannya. Sekawan dari (√a - √b) adalah (√a + √b): c / (√a - √b) = [c(√a + √b)] / (a - b).',
+          'Merasionalkan penyebut: c / (√a - √b) = [c(√a + √b)] / (a - b).',
         ],
         keyExamples: [
-          'Persamaan eksponen: 2^(3x - 1) = 32 = 2⁵ ⇒ 3x - 1 = 5 ⇒ x = 2. | Pangkat pecahan: 27^(2/3) = (3³)^(2/3) = 3² = 9.',
-          'Notasi ilmiah: 0,0000075 m → koma digeser ke kanan 6 angka menjadi 7,5 × 10⁻⁶ m.',
+          'Notasi ilmiah: 0,0000075 → 7,5 × 10⁻⁶.',
         ],
         thinkingPattern:
-          'Waspadai jebakan paling sering: saat mengalikan basis sama (aᵐ × aⁿ), pangkatnya DIJUMLAHKAN bukan dikali! Untuk merasionalkan penyebut (√a - √b), kalikan dengan sekawan bertanda lawan (√a + √b).',
+          'Saat mengalikan basis sama (aᵐ × aⁿ), pangkatnya DIJUMLAHKAN bukan dikali! Untuk merasionalkan penyebut berbentuk akar, kalikan dengan sekawannya.',
         speechText:
-          'Bab satu Matematika membahas Bilangan Berpangkat, Bentuk Akar, dan Bentuk Baku. Setiap bilangan bukan nol berpangkat nol sama dengan satu, dan pangkat negatif berarti seper pangkat positif. Pada perkalian basis sama pangkat dijumlahkan, pada pembagian pangkat dikurangkan, dan pada pangkat dipangkatkan eksponennya dikalikan. Bentuk baku ditulis a kali sepuluh pangkat n dengan a antara satu sampai kurang dari sepuluh.',
+          'Bab satu Matematika membahas Bilangan Berpangkat, Bentuk Akar, dan Bentuk Baku. Pangkat nol bernilai satu, perkalian basis sama pangkatnya dijumlahkan, dan bentuk baku ditulis a kali sepuluh pangkat n.',
       },
       {
         id: 'mtk-2',
         chapterTitle: 'Bab 2: Teorema Pythagoras & Penerapannya',
         summaryPoints: [
-          'Pada segitiga siku-siku, kuadrat panjang sisi miring (hipotenusa, selalu berada di depan sudut siku-siku 90°) sama dengan jumlah kuadrat dua sisi penyikunya. Contoh pada △PQR siku-siku di Q: PR² = PQ² + QR².',
-          'Kebalikan Teorema Pythagoras (uji sisi terpanjang c terhadap sisi a dan b) & Segitiga Istimewa:\n| Pengujian / Sudut | Syarat Hubungan Sisi | Jenis / Perbandingan Sisi |\n| --- | --- | --- |\n| Siku-siku | c² = a² + b² | Membentuk sudut 90° (Tripel Pythagoras) |\n| Lancip / Tumpul | c² < a² + b² (Lancip) ; c² > a² + b² (Tumpul) | Tentukan sisi terpanjang c terlebih dahulu |\n| Sudut 45° - 45° - 90° | Siku-siku sama kaki / diagonal persegi | Perbandingan sisi = 1 : 1 : √2 |\n| Sudut 30° - 60° - 90° | Segitiga siku-siku sudut khusus | Sisi depan 30° : 60° : 90° = 1 : √3 : 2 |',
-          'Tripel Pythagoras utama (berlaku pula kelipatannya): (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), dan (9, 40, 41).',
-          'Rumus Jarak Dua Titik Koordinat Kartesius A(x₁, y₁) dan B(x₂, y₂): d = √((x₂ - x₁)² + (y₂ - y₁)²).',
+          'Pada segitiga siku-siku, kuadrat sisi miring (hipotenusa) sama dengan jumlah kuadrat dua sisi penyikunya: c² = a² + b².',
+          'Kebalikan Teorema Pythagoras: c² < a² + b² (Segitiga Lancip) ; c² > a² + b² (Segitiga Tumpul).',
+          'Tripel Pythagoras utama: (3, 4, 5), (5, 12, 13), (7, 24, 25), (8, 15, 17), (9, 40, 41).',
         ],
         formulasOrRules: [
-          'Mencari sisi miring (terpanjang): c = √(a² + b²). Mencari sisi siku-siku (lebih pendek): a = √(c² - b²).',
-          'Belah ketupat: 4 sisi sama panjang (s = Keliling ÷ 4), diagonal berpotongan tegak lurus di tengah membentuk 4 segitiga siku-siku dengan sisi miring s, sehingga s² = (d₁/2)² + (d₂/2)² dan Luas = (d₁ × d₂) ÷ 2.',
+          'Rumus Jarak Dua Titik Kartesius: d = √((x₂ - x₁)² + (y₂ - y₁)₂).',
+          'Segitiga istimewa 30°-60°-90° = 1 : √3 : 2; sudut 45°-45°-90° = 1 : 1 : √2.',
         ],
         keyExamples: [
-          'Sisi 8 cm, 11 cm, 15 cm → 15² = 225 > 8² + 11² = 185 ⇒ Segitiga Tumpul.',
-          'Kapal ke Utara 12 km lalu Timur 9 km → Jarak = √(12² + 9²) = √225 = 15 km.',
+          'Sisi 8, 11, 15 → 15² = 225 > 8² + 11² (185) → Segitiga Tumpul.',
         ],
         thinkingPattern:
-          'Jangan terkecoh huruf! Identifikasi sudut siku-sikunya lebih dulu: sisi di seberang sudut siku-siku adalah hipotenusa (terpanjang). Untuk persegi berdiagonal d = s√2, sisi langsung diperoleh tanpa √ lagi.',
+          'Identifikasi sisi miring (di seberang sudut siku-siku 90°) sebagai sisi terpanjang c. Gunakan c = √(a² + b²) atau a = √(c² - b²).',
         speechText:
-          'Bab dua membahas Teorema Pythagoras. Kuadrat hipotenusa atau sisi di depan sudut siku-siku sama dengan jumlah kuadrat kedua sisi penyikunya. Jika kuadrat sisi terpanjang lebih kecil dari jumlah kuadrat dua sisi lain maka segitiga lancip, sedangkan jika lebih besar maka segitiga tumpul. Ingat perbandingan segitiga istimewa tiga puluh, enam puluh, sembilan puluh derajat adalah satu banding akar tiga banding dua, dan empat puluh lima derajat adalah satu banding satu banding akar dua.',
+          'Bab dua membahas Teorema Pythagoras. Kuadrat hipotenusa sama dengan jumlah kuadrat dua sisi penyikunya. Segitiga istimewa tiga puluh enam puluh sembilan puluh berbanding satu banding akar tiga banding dua.',
       },
       {
         id: 'mtk-3',
         chapterTitle: 'Bab 3: Persamaan & Pertidaksamaan Linier Satu Variabel (PLSV & PtLSV)',
         summaryPoints: [
-          'Persamaan Linier Satu Variabel (PLSV) adalah kalimat terbuka dengan tanda sama dengan (=), memuat tepat satu jenis variabel berpangkat 1 (bentuk umum ax + b = c dengan a ≠ 0). Persamaan bervariabel x² (kuadrat) atau bervariabel lebih dari satu (a dan b) BUKAN PLSV.',
-          'Pertidaksamaan Linier Satu Variabel (PtLSV) memakai tanda ketidaksamaan dan grafik garis bilangan:\n| Kata Kunci Soal Cerita | Simbol PtLSV | Titik pada Garis Bilangan |\n| --- | --- | --- |\n| Kurang dari / di bawah | < | Titik kosong (○), nilai batas tidak ikut |\n| Lebih dari / di atas | > | Titik kosong (○), nilai batas tidak ikut |\n| Maksimal / paling banyak / tidak lebih dari | ≤ | Titik penuh/pejal (●), nilai batas ikut |\n| Minimal / paling sedikit / tidak kurang dari | ≥ | Titik penuh/pejal (●), nilai batas ikut |',
-          'Penyelesaian PLSV pecahan: kalikan kedua ruas dengan KPK seluruh penyebut untuk menghilangkan pecahan, lalu kumpulkan suku bervariabel di satu ruas dan konstanta di ruas lain.',
+          'Persamaan Linier Satu Variabel (PLSV) adalah kalimat terbuka dengan tanda "=" dan memuat satu variabel berpangkat 1 (bentuk umum ax + b = c).',
+          'Pertidaksamaan Linier Satu Variabel (PtLSV) memakai tanda ketidaksamaan (<, >, ≤, ≥). ATURAN EMAS: Jika kedua ruas dikali/dibagi BILANGAN NEGATIF, tanda pertidaksamaan WAJIB DIBALIK.',
         ],
         formulasOrRules: [
-          'ATURAN EMAS PtLSV: Jika kedua ruas pertidaksamaan dikali atau dibagi dengan BILANGAN NEGATIF, maka tanda pertidaksamaan WAJIB DIBALIK (< menjadi >, ≤ menjadi ≥, dan sebaliknya).',
-          'Aplikasi Geometri & Rata-rata: Keliling persegi panjang K = 2(p + l) ⇒ p + l = K ÷ 2; Rata-rata n ulangan ≥ T ⇒ (jumlah semua nilai) ÷ n ≥ T.',
+          'Aturan PtLSV: -3x ≥ 15 ⇒ dibagi (-3) menjadi x ≤ -5 (tanda dibalik).',
         ],
         keyExamples: [
-          '4 - 3x ≥ 19 ⇒ -3x ≥ 15 ⇒ dibagi (-3) tanda dibalik ⇒ x ≤ -5.',
-          'PLSV 5x - 7 = 2x + 11 ⇒ 3x = 18 ⇒ x = 6; periksa pertanyaan akhir (misal nilai 2x + 3 = 15).',
+          '5x - 7 = 2x + 11 ⇒ 3x = 18 ⇒ x = 6.',
         ],
         thinkingPattern:
-          'Periksa dua hal penting saat menyelesaikan PLSV/PtLSV: (1) Apakah soal menanyakan nilai x saja atau ekspresi lanjutan seperti 2x + 3 atau Luas? (2) Pada PtLSV, selalu balik tanda ketidaksamaan saat membagi dengan koefisien negatif!',
+          'Periksa apakah soal menanyakan nilai x saja atau ekspresi lanjutan (misal 2x + 3). Pada PtLSV, selalu balik tanda saat membagi dengan bilangan negatif!',
         speechText:
-          'Bab tiga membahas Persamaan dan Pertidaksamaan Linier Satu Variabel. PLSV hanya memiliki satu variabel berpangkat satu dengan tanda sama dengan. Pada PtLSV, kata maksimal atau tidak lebih dari berarti kurang dari atau sama dengan, sedangkan minimal berarti lebih dari atau sama dengan. Ingat aturan emas: jika kedua ruas dikali atau dibagi bilangan negatif, tanda pertidaksamaan wajib dibalik.',
+          'Bab tiga membahas Persamaan dan Pertidaksamaan Linier Satu Variabel. Ingat aturan emas PtLSV: jika kedua ruas dikali atau dibagi bilangan negatif, tanda pertidaksamaan wajib dibalik.',
       },
     ],
   },
@@ -766,7 +734,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'pai',
     curriculumTag: 'Kurikulum Merdeka · PAI & Budi Pekerti Kelas VIII Semester Ganjil',
     overview:
-      'Menguasai Bab 1–5 Buku Resmi PAI dan Budi Pekerti SMP/MTs Kelas VIII Kemendikbudristek: Bab 1 Pelestarian Alam & Tajwid Hukum Ra serta Lam Jalalah, Bab 2 Iman kepada Kitab-Kitab Allah & 100 Suhuf, Bab 3 Akhlak Mulia (Jujur, Amanah, Tasamuh), serta Bab 4 Fikih Salat Gerhana, Salat Istiska, dan Salat Jenazah.',
+      'Menguasai Bab 1–5 Buku Resmi PAI dan Budi Pekerti SMP/MTs Kelas VIII Kemendikbudristek: Bab 1 Pelestarian Alam & Tajwid Hukum Ra serta Lam Jalalah, Bab 2 Iman kepada Kitab-Kitab Allah & 100 Suhuf, Bab 3 Akhlak Mulia (Jujur, Amanah, Tasamuh), Bab 4 Salat Gerhana, Istiska, & Salat Jenazah (Kain kafan laki-laki 3 lapis, perempuan 5 lapis), serta Bab 5 Sejarah Daulah Abbasiyah (750–1258 M, Baghdad, Baitul Hikmah, Harun ar-Rasyid, Al-Ma\'mun, Al-Khawarizmi, Ibnu Sina).',
     sources: [
       {
         title: 'Buku Siswa PAI dan Budi Pekerti SMP/MTs Kelas VIII Kurikulum Merdeka',
@@ -779,14 +747,9 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         url: 'https://portaledukasi.org/2023/06/26/pai-kelas-8-bab-1-kurikulum-merdeka/',
       },
       {
-        title: 'PAI Kelas 8 Bab 2: Meyakini Kitab-Kitab Allah dan Menjadi Generasi Toleran',
-        publisher: 'Portal Edukasi',
-        url: 'https://portaledukasi.org/2023/06/27/pai-kelas-8-bab-2-kurikulum-merdeka/',
-      },
-      {
-        title: 'PAI Kelas 8 Bab 4: Salat Gerhana, Salat Istiska, dan Salat Jenazah',
-        publisher: 'Portal Edukasi',
-        url: 'https://portaledukasi.org/2023/08/09/pai-kelas-8-bab-4-kurikulum-merdeka/',
+        title: 'Sejarah Peradaban Islam: Masa Kejayaan Daulah Abbasiyah di Baghdad',
+        publisher: 'Kompas.com Skola',
+        url: 'https://www.kompas.com/skola/read/2023/05/12/100000069/sejarah-peradaban-islam-masa-kejayaan-daulah-abbasiyah',
       },
     ],
     sections: [
@@ -794,61 +757,55 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'pai-1',
         chapterTitle: 'Bab 1: Pelestarian Alam & Tajwid (Hukum Ra & Lam Jalalah)',
         summaryPoints: [
-          'Q.S. ar-Rum (30): 41 menegaskan telah tampak kerusakan di darat dan di laut akibat ulah tangan manusia sendiri, sebagai peringatan agar manusia kembali ke jalan yang benar.',
-          'Q.S. Ibrahim (14): 32 menjelaskan Allah menurunkan hujan untuk menumbuhkan buah-buahan serta menundukkan bahtera (kapal) yang berlayar di lautan bagi kemaslahatan manusia.',
-          'Q.S. az-Zukhruf (43): 13 memuat doa ketika menaiki kendaraan: "Subhanalladzi sakhkhara lana hadza wa ma kunna lahu muqrinin."',
-          'Hadis Riwayat Bukhari: setiap muslim yang menanam pohon atau tanaman lalu buahnya dimakan manusia, burung, atau binatang lain, bernilai sedekah bagi penanamnya.',
+          'Q.S. ar-Rum (30): 41 menegaskan telah tampak kerusakan di darat dan di laut akibat ulah tangan manusia. Q.S. Ibrahim (14): 32 menjelaskan Allah menurunkan hujan dan menundukkan kapal di lautan.',
+          'Hukum Lam Jalalah (ل pada Allah): Tarqiq (tipis) jika didahului kasrah (بِسْمِ اللّٰهِ); Tafkhim (tebal) jika didahului fathah/dhammah (قُلْ هُوَ اللّٰهُ). Hukum Ra (ر): Tafkhim (tebal) jika berharakat fathah/dhammah; Tarqiq (tipis) jika berharakat kasrah atau waqaf didahului ya sukun.',
         ],
         formulasOrRules: [
-          'Hukum Bacaan Ra (ر): dibaca Tafkhim (tebal) jika berharakat fathah/dhammah atau sukun didahului fathah/dhammah; dibaca Tarqiq (tipis) jika berharakat kasrah atau dibaca waqaf didahului ya sukun (contoh: خَبِيْرٌ).',
-          'Hukum Lam Jalalah (ل pada lafaz اللّٰه):\n| Hukum Bacaan | Syarat Harakat Sebelum Lafaz اللّٰه | Contoh |\n| --- | --- | --- |\n| Tarqiq (Tipis) | Didahului harakat kasrah | بِسْمِ اللّٰهِ, فِي دِينِ اللّٰهِ |\n| Tafkhim (Tebal) | Didahului harakat fathah atau dhammah | قُلْ هُوَ اللّٰهُ أَحَدٌ, عَبْدُ اللّٰهِ |',
+          'Lam Jalalah tipis (Tarqiq) diawali kasrah; tebal (Tafkhim) diawali fathah atau dhammah.',
         ],
         keyExamples: [
-          'Lafaz بِسْمِ اللّٰهِ (Mim berharakat kasrah sebelum Allah) → Lam Jalalah Tarqiq (tipis).',
+          'بِسْمِ اللّٰهِ → Mim berharakat kasrah sebelum Allah → Lam Jalalah Tarqiq (tipis).',
         ],
         thinkingPattern:
-          'Pada soal Lam Jalalah, cukup lihat harakat huruf tepat sebelum kata "Allah": bunyi "i" (kasrah) = Tipis (Tarqiq); bunyi "a/u" (fathah/dhammah) = Tebal (Tafkhim).',
+          'Pada soal Lam Jalalah, lihat harakat huruf tepat sebelum kata "Allah": bunyi "i" = Tipis; bunyi "a/u" = Tebal.',
         speechText:
-          'Bab satu PAI membahas Pelestarian Alam dan Tajwid. Surah ar-Rum ayat empat puluh satu menegaskan kerusakan di darat dan laut terjadi karena ulah tangan manusia. Surah Ibrahim ayat tiga puluh dua membahas hujan dan kapal di lautan, sedangkan Surah az-Zukhruf ayat tiga belas memuat doa naik kendaraan. Untuk Lam Jalalah, dibaca tipis jika didahului kasrah seperti bismillah dan dibaca tebal jika didahului fathah atau dhammah.',
+          'Bab satu PAI membahas Pelestarian Alam dan Tajwid. Surah ar-Rum ayat 41 mengingatkan kerusakan alam akibat ulah manusia. Lam Jalalah dibaca tipis jika didahului kasrah dan tebal jika didahului fathah atau dhammah.',
       },
       {
         id: 'pai-2',
         chapterTitle: 'Bab 2 & 3: Iman kepada Kitab-Kitab Allah & Akhlak Mulia',
         summaryPoints: [
-          'Iman kepada Kitab-Kitab Allah merupakan Rukun Iman ke-3. Umat Islam wajib meyakini keberadaan kitab suci terdahulu sebelum mengalami perubahan, tetapi syariat yang wajib diamalkan hanya Al-Qur\'an karena dijaga kemurniannya oleh Allah dalam Q.S. al-Hijr: 9.',
-          'Daftar 4 Kitab Suci Utama:\n| Nama Kitab | Nabi Penerima | Bahasa (Buku PAI Kemendikbud) |\n| --- | --- | --- |\n| Taurat | Nabi Musa a.s. | Bahasa Ibrani |\n| Zabur | Nabi Daud a.s. | Bahasa Qibti |\n| Injil | Nabi Isa a.s. | Bahasa Suryani |\n| Al-Qur\'an | Nabi Muhammad saw. | Bahasa Arab |',
-          'Total 100 Suhuf (lembaran wahyu terpisah): Nabi Syits (50 suhuf), Nabi Idris (30 suhuf), Nabi Ibrahim (10 suhuf), dan Nabi Musa (10 suhuf).',
-          'Akhlak Mulia: Tasamuh (toleransi, bekerja sama sosial tanpa mencampuradukkan akidah dan ibadah), Amanah (terpercaya kepada Allah, sesama manusia, dan diri sendiri seperti menjaga kesehatan dan belajar), serta Jujur / As-Sidqu (dalilnya Q.S. at-Taubah: 119; lawan jujur adalah Kidzib / dusta).',
+          'Empat Kitab Utama: Taurat (Nabi Musa a.s., Ibrani), Zabur (Nabi Daud a.s., Qibti), Injil (Nabi Isa a.s., Suryani), dan Al-Qur\'an (Nabi Muhammad saw., Arab, dijamin murni Q.S. al-Hijr: 9). Total 100 Suhuf: Syits (50), Idris (30), Ibrahim (10), Musa (10).',
+          'Akhlak Mulia: Tasamuh (toleransi sosial tanpa mencampuradukkan akidah), Amanah (terpercaya pada diri, sesama, dan Allah), serta Jujur / As-Sidqu (dalilnya Q.S. at-Taubah: 119).',
         ],
         formulasOrRules: [
-          'Hafalkan pembagian 100 Suhuf: 50 (Syits) + 30 (Idris) + 10 (Ibrahim) + 10 (Musa).',
-          'Dalil Al-Qur\'an perintah bertakwa dan bersama orang-orang jujur (shadiqin): Q.S. at-Taubah ayat 119.',
+          'Suhuf 100: 50 (Syits) + 30 (Idris) + 10 (Ibrahim) + 10 (Musa).',
         ],
         keyExamples: [
-          'Tidak menyontek saat ujian meski pengawas keluar sebentar → jujur dalam perbuatan nyata.',
+          'Tidak menyontek saat ujian → jujur dalam perbuatan nyata.',
         ],
         thinkingPattern:
-          'Hafalkan pasangan kitab–nabi–bahasa serta pembagian suhuf 50-30-10-10. Perhatikan pula perbedaan ayat: jaminan keaslian Al-Qur\'an = Q.S. al-Hijr: 9; perintah bersama orang jujur = Q.S. at-Taubah: 119.',
+          'Hafalkan pasangan kitab–nabi–bahasa serta pembagian suhuf 50-30-10-10.',
         speechText:
-          'Bab dua dan tiga membahas Iman kepada Kitab Allah dan Akhlak Mulia. Iman kepada kitab adalah rukun iman ketiga. Taurat untuk Nabi Musa berbahasa Ibrani, Zabur untuk Nabi Daud berbahasa Qibti, Injil untuk Nabi Isa berbahasa Suryani, dan Al-Qur\'an untuk Nabi Muhammad dijamin kemurniannya dalam Surah al-Hijr ayat sembilan. Seratus suhuf terbagi lima puluh untuk Syits, tiga puluh untuk Idris, sepuluh untuk Ibrahim, dan sepuluh untuk Musa. Dalil jujur adalah Surah at-Taubah ayat seratus sembilan belas.',
+          'Bab dua dan tiga membahas Iman kepada Kitab dan Akhlak Mulia. Taurat untuk Musa, Zabur untuk Daud, Injil untuk Isa, dan Al-Qur\'an untuk Muhammad saw. Seratus suhuf terbagi 50, 30, 10, dan 10.',
       },
       {
         id: 'pai-3',
-        chapterTitle: 'Bab 4: Fikih Salat Gerhana, Salat Istiska, & Salat Jenazah',
+        chapterTitle: 'Bab 4 & 5: Fikih Salat Khusus & Sejarah Daulah Abbasiyah (750–1258 M)',
         summaryPoints: [
-          'Perbandingan Tiga Salat Penting:\n| Jenis Salat | Hukum | Ketentuan Utama Pelaksanaan |\n| --- | --- | --- |\n| Salat Gerhana (Kusuf = Matahari, Khusuf = Bulan) | Sunah Muakkad | 2 rakaat, 4 kali rukuk, 4 kali sujud, ditutup 2 khotbah setelah salam (bacaan Khusuf = jahr/nyaring) |\n| Salat Istiska (Memohon Hujan) | Sunah Muakkad | Berjamaah di tanah lapang, didahului puasa 4 hari (3 hari sebelum + hari H) & istigfar; khatib membalikkan sorban/selendang |\n| Salat Jenazah | Fardu Kifayah | Berdiri 4 kali takbir TANPA rukuk dan TANPA sujud |\n',
-          'Posisi Imam Salat Jenazah: sejajar bagian kepala apabila jenazah laki-laki, dan sejajar bagian perut atau pinggang apabila jenazah perempuan.',
+          'Fikih Salat Khusus:\n| Jenis Salat | Hukum | Ketentuan Utama |\n| --- | --- | --- |\n| Salat Gerhana (Kusuf/Khusuf) | Sunah Muakkad | 2 rakaat, 4 kali rukuk, 4 sujud, 2 khotbah setelah salam |\n| Salat Istiska (Minta Hujan) | Sunah Muakkad | Berjamaah di lapangan, puasa 4 hari, khatib balik sorban/selendang |\n| Salat Jenazah | Fardu Kifayah | Berdiri 4 kali takbir TANPA rukuk & TANPA sujud |\n| Kain Kafan Jenazah | Syariat Islam | Laki-laki 3 lapis, perempuan 5 lapis |',
+          'Sejarah Daulah Abbasiyah (750–1258 M): Kekhalifahan ketiga pusat di Baghdad yang didirikan oleh Abu Abbas as-Saffah. Masa keemasan (Islamic Golden Age) dipimpin Harun ar-Rasyid & Al-Ma\'mun dengan perpustakaan raksasa Baitul Hikmah, serta ilmuwan termasyhur seperti Al-Khawarizmi (Bapak Aljabar) dan Ibnu Sina (Avicenna, Kedokteran).',
         ],
         formulasOrRules: [
-          'Urutan 4 Takbir Salat Jenazah: (1) Surah Al-Fatihah, (2) Salawat Nabi Muhammad saw., (3) Doa khusus jenazah ("Allahummagfirlahu warhamhu wa \'afihi wa\'fu \'anhu" untuk laki-laki), (4) Doa penutup ("Allahumma la tahrimna ajrahu...") lalu Salam.',
+          'Urutan 4 Takbir Salat Jenazah: (1) Al-Fatihah, (2) Salawat Nabi, (3) Doa khusus jenazah, (4) Doa penutup lalu salam.',
         ],
         keyExamples: [
-          'Doa "Allahummagfirlahu warhamhu..." dibaca tepat setelah takbir ketiga salat jenazah.',
+          'Pusat peradaban Islam dan Baitul Hikmah pada masa keemasan Abbasiyah terletak di kota Baghdad.',
         ],
         thinkingPattern:
-          'Bedakan dari ciri gerakan dan urutannya: Gerhana = 4 rukuk 4 sujud + 2 khotbah setelah salam; Istiska = puasa 4 hari + balik sorban; Jenazah = 4 takbir tanpa rukuk/sujud.',
+          'Untuk salat jenazah ingat 4 takbir tanpa rukuk/sujud dengan kain kafan 3 lapis (pria) atau 5 lapis (wanita). Untuk sejarah, Daulah Abbasiyah berpusat di Baghdad dengan tokoh ilmuwan Al-Khawarizmi dan Ibnu Sina.',
         speechText:
-          'Bab empat membahas Salat Gerhana, Salat Istiska, dan Salat Jenazah. Salat gerhana matahari disebut kusuf dan gerhana bulan disebut khusuf, dikerjakan dua rakaat dengan empat rukuk dan empat sujud lalu dua khotbah setelah salam. Salat istiska memohon hujan dilakukan di tanah lapang setelah berpuasa empat hari dan memperbanyak istigfar, serta khatib membalikkan selendang saat berdoa. Salat jenazah hukumnya fardu kifayah, dikerjakan empat takbir tanpa rukuk dan sujud.',
+          'Bab empat dan lima membahas Fikih Salat dan Sejarah Daulah Abbasiyah. Salat jenazah dikerjakan empat takbir tanpa rukuk dan sujud dengan kain kafan tiga lapis untuk laki-laki dan lima lapis untuk perempuan. Daulah Abbasiyah mencapai masa keemasan di Baghdad dengan Baitul Hikmah serta ilmuwan Al-Khawarizmi dan Ibnu Sina.',
       },
     ],
   },
@@ -865,7 +822,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         url: 'https://buku.kemendikdasmen.go.id/',
       },
       {
-        title: 'Materi PJOK Kelas 8 Semester 1 Kurikulum Merdeka Lengkap (Basket, Voli, Lompat Jauh, Pencak Silat)',
+        title: 'Materi PJOK Kelas 8 Semester 1 Kurikulum Merdeka Lengkap',
         publisher: 'Kumparan · Pojok Informasi',
         url: 'https://kumparan.com/pojok-informasi/materi-pjok-kelas-8-semester-1-kurikulum-merdeka-untuk-dipelajari-siswa-28bhb0Xaffe',
       },
@@ -873,79 +830,40 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     sections: [
       {
         id: 'pjok-1',
-        chapterTitle: 'Bab 1: Permainan Invasi (Bola Basket)',
-        summaryPoints: [
-          'Bola basket (bersama sepak bola) tergolong permainan invasi (invasion games), yakni permainan beregu yang bertujuan memasuki wilayah pertahanan lawan untuk mencetak poin sekaligus menjaga pertahanan sendiri.',
-          'Standar resmi FIBA: 5 pemain inti per regu di lapangan; tembakan masuk dari luar garis busur berjarak 6,75 meter bernilai 3 poin.',
-          'Teknik Operan & Menggiring: Chest Pass (operan tolakan dua tangan di depan dada untuk jarak pendek yang cepat dan akurat), Bounce Pass (operan pantul ke lantai sejauh dua pertiga jarak untuk melewati penjagaan lawan bertubuh tinggi), Dribbling (mendorong bola ke lantai dengan ujung jari lentur dan pandangan ke depan), serta Intercepting (memotong jalur operan atau menghalangi pergerakan lawan).',
-        ],
+        chapterTitle: 'Bab 1 & 2: Permainan Invasi (Basket) & Permainan Net (Voli)',
+        summaryPoints:
+          [
+            'Bola Basket (Invasi): Standar FIBA menurunkan 5 pemain inti per regu. Operan dada = Chest Pass, operan pantul = Bounce Pass. Tembakan dari luar garis 6,75 meter bernilai 3 poin.',
+            'Bola Voli (Net): Tinggi net resmi FIVB Putra = 2,43 meter dan Putri = 2,24 meter. Passing bawah mengenai lengan bawah di atas pergelangan tangan, passing atas menggunakan jari terbuka membentuk mangkuk.',
+          ],
         formulasOrRules: [
-          'Angka penting Bola Basket FIBA: 5 pemain inti per regu; garis tembakan 3 angka = 6,75 meter.',
+          'Tinggi net voli resmi FIVB: Putra 2,43 m · Putri 2,24 m.',
         ],
         keyExamples: [
-          'Dihadang pemain lawan bertubuh jangkung → gunakan operan pantul (Bounce Pass).',
+          'Menahan smash keras lawan di bagian bawah → Passing Bawah di lengan bawah.',
         ],
         thinkingPattern:
-          'Pilih teknik operan sesuai situasi di lapangan: cepat mendatar jarak pendek = Chest Pass; melewati lawan tinggi = Bounce Pass; memotong operan lawan = Intercepting.',
+          'Bedakan jenis permainan: beregu masuk daerah lawan = Invasi (Basket); dibatasi net tanpa kontak fisik = Net (Voli).',
         speechText:
-          'Bab satu PJOK membahas Bola Basket sebagai permainan invasi. Standar FIBA menurunkan lima pemain inti per regu dan tembakan dari luar garis enam koma tujuh lima meter bernilai tiga poin. Gunakan chest pass untuk operan cepat setinggi dada, bounce pass dengan pantulan lantai untuk melewati lawan tinggi, dribbling memakai ujung jari dengan pandangan ke depan, serta intercepting untuk memotong jalur operan lawan.',
+          'Bab satu dan dua PJOK membahas Bola Basket dan Bola Voli. Basket FIBA lima pemain dengan garis tiga poin enam koma tujuh lima meter. Voli FIVB tinggi net putra dua koma empat tiga meter dan putri dua koma dua empat meter.',
       },
       {
         id: 'pjok-2',
-        chapterTitle: 'Bab 2: Permainan Net (Bola Voli)',
+        chapterTitle: 'Bab 3 & 4: Atletik (Lompat Jauh) & Seni Bela Diri (Pencak Silat)',
         summaryPoints: [
-          'Bola voli, bulu tangkis, dan tenis meja termasuk permainan net (net games) karena dibatasi jaring di tengah lapangan tanpa kontak fisik langsung antar pemain.',
-          'Standar tinggi net resmi FIVB: kategori Putra = 2,43 meter dan kategori Putri = 2,24 meter.',
-          'Teknik Dasar & Peran Pemain: Passing Bawah (perkenaan tepat di lengan bagian bawah di atas pergelangan tangan dengan kedua lutut ditekuk untuk menahan smash), Passing Atas (jari terbuka membentuk mangkuk di depan atas dahi), Servis Atas (pukulan pembuka dari belakang garis akhir dengan telapak tangan terbuka di atas kepala), dan Tosser / Set-Upper (pengumpan utama pengatur serangan).',
+          'Lompat Jauh (PASI): 4 tahapan berurutan yaitu Awalan, Tolakan (1 kaki terkuat), Melayang (Gaya Jongkok / Menggantung), dan Mendarat ke depan (karena jarak diukur dari bekas tubuh terdekat dengan papan).',
+          'Pencak Silat (IPSI/PERSILAT): Induk nasional IPSI. Pukulan bandul mengayun dari bawah ke atas; tangkisan dalam dari luar ke badan; tendangan sabit melengkung; tendangan T menyamping membentuk huruf T.',
         ],
         formulasOrRules: [
-          'Tinggi Net Resmi FIVB:\n| Kategori | Tinggi Net Resmi |\n| --- | --- |\n| Putra | 2,43 meter |\n| Putri | 2,24 meter |',
-        ],
-        keyExamples: [
-          'Menerima smash keras lawan di bagian bawah → gunakan Passing Bawah dengan perkenaan pada lengan bawah.',
-        ],
-        thinkingPattern:
-          'Ingat pasangan posisi dan teknik voli: pengatur umpan = Tosser; menahan bola rendah/keras = Passing Bawah di lengan bawah; mengumpan tinggi = Passing Atas jari membentuk mangkuk di depan dahi.',
-        speechText:
-          'Bab dua membahas Bola Voli sebagai permainan net. Tinggi net resmi FIVB untuk putra adalah dua koma empat tiga meter dan putri dua koma dua empat meter. Tosser bertugas memberi umpan tinggi kepada smasher. Passing bawah mengenai lengan bawah di atas pergelangan tangan, sedangkan passing atas menggunakan jari terbuka membentuk mangkuk di depan dahi.',
-      },
-      {
-        id: 'pjok-3',
-        chapterTitle: 'Bab 3: Aktivitas Atletik (Lompat Jauh)',
-        summaryPoints: [
-          'Atletik dijuluki "Mother of Sports" karena meliputi gerak dasar alami manusia: jalan, lari, lompat, dan lempar. Induk organisasi atletik di Indonesia adalah PASI (Persatuan Atletik Seluruh Indonesia).',
-          'Empat tahapan berurutan Lompat Jauh: (1) Awalan (lari cepat terkontrol), (2) Tolakan / Take-off (menumpu menggunakan 1 kaki terkuat tepat di papan tumpuan tanpa melewati batas garis papan), (3) Melayang di udara, dan (4) Mendarat (kedua kaki mengeper lalu jatuhkan badan dan lengan ke depan).',
-          'Gaya Melayang: Gaya Jongkok / Tuck Style (menekuk kedua lutut rapat ke depan dada seperti berjongkok) dan Gaya Menggantung / Hang Style (badan melenting ke belakang dengan kedua lengan terangkat ke atas).',
-        ],
-        formulasOrRules: [
-          'Aturan Pengukuran Lompat Jauh: jarak diukur dari tepi depan papan tolakan hingga bekas jatuhan anggota tubuh PALING DEKAT dengan papan tolakan (sehingga badan wajib dijatuhkan ke depan saat mendarat, bukan terduduk ke belakang).',
-        ],
-        keyExamples: [
-          'Pelompat menjatuhkan badan ke depan saat mendarat agar bagian tubuh di belakang tumit tidak mengurangi hasil pengukuran.',
-        ],
-        thinkingPattern:
-          'Hafalkan 4 urutan gerak (Awalan → Tolakan 1 kaki → Melayang → Mendarat ke depan) serta pembeda gaya: lutut ke dada = Jongkok; badan melenting lengan ke atas = Menggantung.',
-        speechText:
-          'Bab tiga membahas Atletik nomor Lompat Jauh. Induk atletik Indonesia adalah PASI. Empat tahap lompat jauh adalah awalan, tolakan satu kaki terkuat tanpa melewati batas papan, melayang dengan gaya jongkok atau gaya menggantung, serta mendarat condong ke depan karena jarak diukur dari bekas tubuh paling dekat dengan papan tolakan.',
-      },
-      {
-        id: 'pjok-4',
-        chapterTitle: 'Bab 4: Seni Bela Diri (Pencak Silat)',
-        summaryPoints: [
-          'Pencak Silat adalah bela diri tradisional rumpun Melayu Nusantara. Induk organisasi nasional adalah IPSI dan induk internasional adalah PERSILAT. Empat aspek pembinaannya meliputi aspek mental spiritual, seni budaya, bela diri, dan olahraga.',
-          'Kuda-kuda & Pola Langkah: Kuda-kuda adalah posisi menapak kaki untuk memperkukuh tumpuan tubuh (Kuda-kuda tengah: kedua kaki dibuka lebar sejajar, lutut ditekuk, titik berat seimbang di tengah). Pola langkah mengatur perubahan injakan kaki membentuk lintasan lurus, zig-zag, U, S, segitiga, atau segi empat.',
-          'Teknik Serangan & Pembelaan:\n| Nama Teknik | Arah Gerakan / Perkenaan |\n| --- | --- |\n| Pukulan Bandul (Sengkol) | Ayunan kepalan dari bawah ke atas mengarah ke ulu hati atau dagu |\n| Tangkisan | Pembelaan dengan kontak langsung menahan serangan lawan |\n| Tangkisan Atas | Mengayunkan lengan dari bawah ke atas melindungi kepala |\n| Tangkisan Dalam vs Luar | Dalam: dari luar ke dalam badan · Luar: dari dalam ke luar badan |\n| Tendangan Sabit | Lintasan melengkung dari samping memakai punggung kaki |\n| Tendangan T | Posisi tubuh menyamping membentuk huruf T memakai telapak kaki luar/tumit |',
-        ],
-        formulasOrRules: [
-          'Perbedaan Tangkisan vs Elakan: Tangkisan menahan serangan dengan kontak langsung; Elakan memindahkan sasaran tanpa menyentuh serangan lawan.',
+          'Pengukuran lompat jauh: dari tepi depan papan tolakan hingga bekas jatuhan terdekat.',
         ],
         keyExamples: [
           'Melindungi kepala dari serangan atas → Tangkisan Atas.',
         ],
         thinkingPattern:
-          'Identifikasi teknik pencak silat dari arah dan bagian perkenaannya: pukulan bawah ke atas = Bandul; tendangan melengkung punggung kaki = Sabit; badan menyamping lurus = Tendangan T; tangkisan dari luar ke dalam = Tangkisan Dalam.',
+          'Hafalkan 4 tahap lompat jauh (Awalan → Tolakan 1 kaki → Melayang → Mendarat ke depan) serta jurus pencak silat (Pukulan bandul dari bawah ke atas, tendangan T menyamping).',
         speechText:
-          'Bab empat membahas Pencak Silat dengan induk nasional IPSI dan internasional PERSILAT. Empat aspek pencak silat meliputi mental spiritual, seni budaya, bela diri, dan olahraga. Pukulan bandul mengayun dari bawah ke atas ke arah ulu hati atau dagu. Tangkisan dilakukan dengan kontak langsung: tangkisan dalam bergerak dari luar ke dalam badan, sedangkan tangkisan luar dari dalam ke luar. Tendangan sabit melengkung memakai punggung kaki, dan tendangan T membentuk huruf T dengan tubuh menyamping.',
+          'Bab tiga dan empat membahas Lompat Jauh dan Pencak Silat. Empat tahap lompat jauh adalah awalan, tolakan satu kaki, melayang, dan mendarat ke depan. Pencak silat memiliki induk IPSI dengan teknik pukulan bandul dan tendangan T.',
       },
     ],
   },
@@ -954,7 +872,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
     subjectId: 'pkn',
     curriculumTag: 'Kurikulum Merdeka · Pendidikan Pancasila Kelas VIII Semester Ganjil',
     overview:
-      'Menguasai Bab 1–3 Buku Siswa Pendidikan Pancasila SMP/MTs Kelas VIII Kemendikbudristek: Bab 1 Kedudukan dan Fungsi Pancasila, Bab 2 Bentuk dan Kedaulatan Negara / Konstitusi & UUD NRI Tahun 1945, serta Bab 3 Tata Urutan Peraturan Perundang-Undangan Nasional (UU No. 12 Tahun 2011) dan Lembaga Pengujinya (MK & MA).',
+      'Menguasai Bab 1–3 Buku Siswa Pendidikan Pancasila SMP/MTs Kelas VIII Kemendikbudristek: Bab 1 Kedudukan & Fungsi Pancasila, Bab 2 Konstitusi & UUD NRI Tahun 1945 (Sistematika amandemen, Pasal 1 ayat 3, Pasal 31, 34, 35, 36), serta Bab 3 Tata Urutan Peraturan Perundang-Undangan Nasional (UU No. 12 Tahun 2011 & UU No. 13 Tahun 2022) beserta Lembaga Pengujinya (MK & MA).',
     sources: [
       {
         title: 'Buku Siswa Pendidikan Pancasila SMP/MTs Kelas VIII PDF',
@@ -977,59 +895,209 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'pkn-1',
         chapterTitle: 'Bab 1: Kedudukan dan Fungsi Pancasila',
         summaryPoints: [
-          'Pancasila sebagai Dasar Negara: tercantum secara resmi dalam Pembukaan UUD NRI Tahun 1945 alinea ke-4 dan berkedudukan sebagai sumber dari segala sumber hukum negara sehingga seluruh peraturan tidak boleh bertentangan dengannya.',
-          'Pancasila sebagai Pandangan Hidup Bangsa (Way of Life): berfungsi sebagai penuntun sikap dan perilaku sehari-hari masyarakat Indonesia, seperti toleransi antarumat, gotong royong piket kelas, serta menolak perundungan.',
-          'Pancasila sebagai Ideologi Terbuka: nilai-nilai dasarnya bersifat tetap dan tidak berubah, tetapi penjabarannya bersifat dinamis serta adaptif mengikuti perkembangan zaman dan kemajuan ilmu pengetahuan.',
+          'Pancasila sebagai Dasar Negara: tercantum dalam Pembukaan UUD NRI 1945 alinea ke-4 dan menjadi sumber dari segala sumber hukum negara.',
+          'Pancasila sebagai Pandangan Hidup Bangsa (Way of Life): menuntun sikap dan perilaku sehari-hari rakyat Indonesia seperti gotong royong dan toleransi.',
+          'Pancasila sebagai Ideologi Terbuka: nilai dasarnya tetap, tetapi penjabarannya adaptif mengikuti perkembangan zaman dan kemajuan ilmu pengetahuan.',
         ],
         formulasOrRules: [
-          'Hubungan Pancasila dan UUD NRI Tahun 1945: Pancasila adalah sumber nilai dan cita hukum tertinggi, sedangkan UUD NRI Tahun 1945 merupakan penjabaran konstitusional tertulisnya.',
+          'Hubungan Pancasila & UUD 1945: Pancasila adalah sumber nilai dan cita hukum tertinggi, sedangkan UUD 1945 merupakan penjabaran konstitusional tertulisnya.',
         ],
         keyExamples: [
-          'Rapat OSIS memberi kesempatan semua anggota berpendapat secara santun dan memutus lewat musyawarah mufakat → pengamalan ideologi Pancasila dalam berorganisasi demokratis.',
+          'Rapat OSIS memutuskan mufakat secara demokratis → pengamalan ideologi Pancasila.',
         ],
         thinkingPattern:
-          'Bedakan fungsi Pancasila sesuai konteks soal: terkait sumber hukum/peraturan negara = Dasar Negara; terkait sikap pergaulan harian = Pandangan Hidup; terkait adaptasi perkembangan zaman = Ideologi Terbuka.',
+          'Terkait sumber hukum = Dasar Negara; terkait sikap harian = Pandangan Hidup; terkait adaptasi zaman = Ideologi Terbuka.',
         speechText:
-          'Bab satu Pendidikan Pancasila membahas Kedudukan dan Fungsi Pancasila. Sebagai dasar negara, Pancasila tercantum dalam Pembukaan UUD 1945 alinea keempat dan menjadi sumber dari segala sumber hukum. Sebagai pandangan hidup, Pancasila menuntun sikap sehari-hari seperti toleransi dan gotong royong. Sebagai ideologi terbuka, nilai dasarnya tetap namun penjabarannya adaptif mengikuti perkembangan zaman.',
+          'Bab satu Pendidikan Pancasila membahas Kedudukan dan Fungsi Pancasila sebagai dasar negara, pandangan hidup bangsa, serta ideologi terbuka yang adaptif mengikuti perkembangan zaman.',
       },
       {
         id: 'pkn-2',
         chapterTitle: 'Bab 2: Konstitusi & UUD NRI Tahun 1945',
         summaryPoints: [
-          'Konstitusi adalah hukum dasar (baik tertulis maupun tidak tertulis) yang menjadi pedoman penyelenggaraan negara, pembatas kekuasaan pemerintah, serta penjamin hak asasi warga negara.',
-          'Perumusan Naskah UUD: dibahas pada Sidang Kedua BPUPKI tanggal 10–17 Juli 1945 (ketua BPUPKI Dr. K.R.T. Radjiman Wedyodiningrat) oleh Panitia Kecil Perancang UUD yang diketuai Prof. Dr. Mr. Soepomo.',
-          'Pengesahan UUD 1945: resmi ditetapkan oleh PPKI pada tanggal 18 Agustus 1945, sekaligus memilih Ir. Soekarno sebagai Presiden dan Drs. Mohammad Hatta sebagai Wakil Presiden RI pertama.',
-          'Sifat UUD NRI Tahun 1945: singkat dan supel (luwes, hanya memuat aturan pokok dan dapat disesuaikan perkembangan zaman melalui mekanisme amandemen oleh MPR sesuai Pasal 37).',
+          'Konstitusi adalah hukum dasar yang menjadi pedoman penyelenggaraan negara, pembatas kekuasaan, dan penjamin hak warga negara. Rancangan UUD disusun BPUPKI (panitia kecil Soepomo) dan disahkan PPKI pada 18 Agustus 1945.',
+          'Pasal penting UUD NRI 1945: Pasal 1 ayat (3) negara hukum; Pasal 31 pendidikan; Pasal 34 fakir miskin dipelihara negara; Pasal 35 Bendera Merah Putih; Pasal 36 Bahasa Indonesia.',
         ],
         formulasOrRules: [
-          'Pasal penting UUD NRI Tahun 1945:\n| Pasal | Pokok Pengaturan |\n| --- | --- |\n| Pasal 1 ayat (3) | Negara Indonesia adalah negara hukum |\n| Pasal 31 | Hak warga negara mendapat pendidikan & kewajiban pembiayaan pendidikan dasar |\n| Pasal 34 | Fakir miskin dan anak-anak terlantar dipelihara oleh negara |\n| Pasal 35 & Pasal 36 | Pasal 35 = Bendera Negara Merah Putih · Pasal 36 = Bahasa Negara Bahasa Indonesia |',
+          'UUD 1945 bersifat singkat dan supel, serta dapat diamandemen oleh MPR sesuai Pasal 37.',
         ],
         keyExamples: [
-          'Program bantuan pendidikan bagi siswa kurang mampu mencerminkan amanat Pasal 31 dan Pasal 34 UUD NRI Tahun 1945.',
+          'Program bantuan pendidikan bagi siswa kurang mampu → amanat Pasal 31 & 34 UUD 1945.',
         ],
         thinkingPattern:
-          'Bedakan tugas BPUPKI dan PPKI: BPUPKI merancang UUD (panitia kecil Soepomo pada Sidang II); PPKI mengesahkan UUD pada 18 Agustus 1945 sekaligus memilih Soekarno-Hatta.',
+          'BPUPKI merancang UUD (Sidang II); PPKI mengesahkan UUD pada 18 Agustus 1945 sekaligus memilih Soekarno-Hatta.',
         speechText:
-          'Bab dua membahas Konstitusi dan UUD 1945. Rancangan UUD disusun pada Sidang Kedua BPUPKI yang diketuai Radjiman Wedyodiningrat melalui panitia kecil pimpinan Profesor Soepomo. UUD 1945 disahkan PPKI pada delapan belas Agustus seribu sembilan ratus empat puluh lima sekaligus memilih Soekarno dan Hatta. UUD bersifat singkat dan supel sebagai hukum dasar tertulis tertinggi.',
+          'Bab dua membahas Konstitusi dan UUD 1945 yang dirancang BPUPKI dan disahkan PPKI pada delapan belas Agustus 1945, memuat pasal-pasal penting pendidikan dan kesejahteraan sosial.',
       },
       {
         id: 'pkn-3',
-        chapterTitle: 'Bab 3: Tata Urutan Peraturan Perundang-Undangan (UU No. 12 Tahun 2011)',
+        chapterTitle: 'Bab 3: Tata Urutan Peraturan Perundang-Undangan (UU No. 12/2011 & UU 13/2022)',
         summaryPoints: [
-          'Asas "Lex superior derogat legi inferiori": peraturan perundang-undangan yang lebih rendah tidak boleh bertentangan dengan peraturan yang lebih tinggi di atasnya.',
-          'Hierarki Peraturan menurut Pasal 7 Ayat (1) UU Nomor 12 Tahun 2011:\n| Urutan | Jenis Peraturan Perundang-Undangan | Keterangan / Penguji Jika Bermasalah |\n| --- | --- | --- |\n| 1 | UUD NRI Tahun 1945 | Hukum dasar tertulis tertinggi |\n| 2 | Ketetapan MPR (Tap MPR) | Ketetapan Majelis Permusyawaratan Rakyat |\n| 3 | Undang-Undang (UU) / Perppu | Perppu ditetapkan Presiden saat kegentingan memaksa · Diuji oleh MK |\n| 4 | Peraturan Pemerintah (PP) | Ditetapkan Presiden untuk menjalankan UU · Diuji oleh MA |\n| 5 | Peraturan Presiden (Perpres) | Diuji oleh Mahkamah Agung (MA) |\n| 6 | Peraturan Daerah (Perda) Provinsi | Dibentuk DPRD Provinsi & Gubernur · Diuji oleh MA |\n| 7 | Peraturan Daerah (Perda) Kab./Kota | Dibentuk DPRD Kab./Kota & Bupati/Wali Kota · Diuji oleh MA |',
-          'Asas pembentukan peraturan yang baik meliputi Asas Kejelasan Rumusan (bahasa hukum jelas dan tidak multitafsir), Asas Keterbukaan (proses pembentukan transparan bagi masyarakat), serta tahapan Sosialisasi agar warga mengetahui dan mematuhinya secara sadar.',
+          'Asas "Lex superior derogat legi inferiori": peraturan lebih rendah tidak boleh bertentangan dengan peraturan lebih tinggi.',
+          'Hierarki UU No. 12 Tahun 2011 (diperbarui UU No. 13 Tahun 2022):\n| Urutan | Jenis Peraturan | Penguji Jika Bermasalah |\n| --- | --- | --- |\n| 1 | UUD NRI Tahun 1945 | Hukum dasar tertulis tertinggi |\n| 2 | Ketetapan MPR (Tap MPR) | Majelis Permusyawaratan Rakyat |\n| 3 | Undang-Undang (UU) / Perppu | Diuji oleh Mahkamah Konstitusi (MK) |\n| 4 | Peraturan Pemerintah (PP) | Diuji oleh Mahkamah Agung (MA) |\n| 5 | Peraturan Presiden (Perpres) | Diuji oleh Mahkamah Agung (MA) |\n| 6 | Peraturan Daerah Provinsi | Diuji oleh Mahkamah Agung (MA) |\n| 7 | Peraturan Daerah Kab./Kota | Diuji oleh Mahkamah Agung (MA) |',
         ],
         formulasOrRules: [
-          'Kewenangan Uji Materiil (Judicial Review): Mahkamah Konstitusi (MK) menguji UU terhadap UUD NRI Tahun 1945; Mahkamah Agung (MA) menguji peraturan di bawah UU (PP, Perpres, Perda) terhadap UU.',
+          'Judicial Review: MK menguji UU terhadap UUD 1945; MA menguji peraturan di bawah UU (PP, Perpres, Perda) terhadap UU.',
         ],
         keyExamples: [
-          'Perda Kabupaten Sidoarjo dibentuk oleh DPRD Kabupaten Sidoarjo dengan persetujuan bersama Bupati Sidoarjo.',
+          'Perda Kabupaten Sidoarjo dibentuk oleh DPRD Kabupaten Sidoarjo dan Bupati Sidoarjo.',
         ],
         thinkingPattern:
-          'Hafalkan 7 tingkat hierarki UU No. 12/2011 secara urut dan bedakan lembaga pengujinya: UU terhadap UUD = Mahkamah Konstitusi (MK); PP/Perpres/Perda terhadap UU = Mahkamah Agung (MA).',
+          'Hafalkan 7 tingkat hierarki secara urut: UU terhadap UUD diuji MK; PP/Perpres/Perda diuji MA.',
         speechText:
-          'Bab tiga membahas Tata Urutan Peraturan Perundang-undangan menurut Undang-Undang Nomor dua belas Tahun dua ribu sebelas. Urutannya dari tertinggi adalah UUD 1945, Ketetapan MPR, Undang-Undang atau Perppu, Peraturan Pemerintah, Peraturan Presiden, Perda Provinsi, dan Perda Kabupaten atau Kota. Mahkamah Konstitusi menguji Undang-Undang terhadap UUD, sedangkan Mahkamah Agung menguji peraturan di bawah Undang-Undang terhadap Undang-Undang.',
+          'Bab tiga membahas Tata Urutan Peraturan Perundang-undangan menurut Undang-Undang Nomor 12 Tahun 2011. Dari UUD 1945 hingga Perda Kabupaten, dengan Mahkamah Konstitusi menguji UU dan Mahkamah Agung menguji peraturan di bawah UU.',
+      },
+    ],
+  },
+
+  prakarya: {
+    subjectId: 'prakarya',
+    curriculumTag: 'Kurikulum Merdeka · Prakarya Kelas VIII Semester Ganjil',
+    overview:
+      'Menguasai tiga aspek inti Buku Panduan Guru & Buku Siswa Prakarya SMP/MTs Kelas VIII Kemendikbudristek beserta Modul Pendamping Siswa Sidoarjo: Bab 1 Kerajinan Limbah Lunak/Keras & Prinsip 3R (serta olahan kerang pesisir & eceng gondok); Bab 2 Rekayasa Alat Penjernihan Air Sederhana (Filtrasi & Koagulasi Tawas/Kaporit); serta Bab 3 Pengolahan Serealia, Kacang-Kacangan, Umbi, Produk Setengah Jadi, dan Hasil Samping (Bekatul & Ampas Kedelai).',
+    sources: [
+      {
+        title: 'Buku Panduan Guru Prakarya: Kerajinan, Rekayasa, & Pengolahan SMP Kelas VIII',
+        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
+        url: 'https://buku.kemendikdasmen.go.id/',
+      },
+      {
+        title: 'Pengolahan Bahan Pangan Serealia, Kacang-Kacangan, & Umbi Kelas 8',
+        publisher: 'Portal Edukasi · Referensi Siswa SMP',
+        url: 'https://portaledukasi.org/',
+      },
+    ],
+    sections: [
+      {
+        id: 'prk-1',
+        chapterTitle: 'Bab 1: Kerajinan Bahan Limbah Lunak, Limbah Keras, & Prinsip 3R',
+        summaryPoints: [
+          'Klasifikasi Bahan Limbah: Limbah Lunak Organik (kulit jagung, pelepah pisang), Limbah Lunak Anorganik (plastik kemasan, kain perca), Limbah Keras Organik (cangkang kerang pesisir Sidoarjo, tempurung kelapa), dan Limbah Keras Anorganik (pecahan keramik, kaleng).',
+          'Prinsip 3R: Reduce (mengurangi sampah), Reuse (memakai ulang), dan Recycle (mendaur ulang). Potensi lokal Kabupaten Sidoarjo: pemanfaatan cangkang kerang Sedati dan batang eceng gondok kering.',
+        ],
+        formulasOrRules: [
+          'Lima syarat perancangan kerajinan: Kegunaan (Utility), Kenyamanan (Comfortable), Keluwesan (Flexibility), Keamanan (Safety), dan Keindahan (Aesthetic).',
+        ],
+        keyExamples: [
+          'Membawa botol minum isi ulang ke sekolah = Reduce.',
+          'Menyusun keping pecahan keramik pada bingkai = Teknik Mozaik.',
+        ],
+        thinkingPattern:
+          'Limbah Organik = makhluk hidup; Anorganik = pabrik. Lunak = lentur; Keras = kaku. Cangkang kerang selalu termasuk Limbah Keras Organik.',
+        speechText:
+          'Bab satu Prakarya membahas Kerajinan Limbah. Limbah organik mudah terurai, anorganik buatan pabrik. Prinsip 3R meliputi Reduce, Reuse, dan Recycle. Syarat perancangan meliputi kegunaan, kenyamanan, keluwesan, keamanan, dan keindahan.',
+      },
+      {
+        id: 'prk-2',
+        chapterTitle: 'Bab 2: Rekayasa Teknologi Alat Penjernihan Air Sederhana',
+        summaryPoints: [
+          'Syarat fisik air bersih: jernih tidak keruh, tidak berbau, tidak berasa, bebas endapan lumpur. Metode utama: Penyaringan (Filtrasi) dan Pengendapan (Koagulasi).',
+          'Peran Media Filter: Pasir kuarsa menyaring lumpur halus; ijuk menahan pasir; arang batok kelapa menyerap bau dan warna secara adsorpsi; tawas menggumpalkan endapan; kaporit membunuh kuman.',
+        ],
+        formulasOrRules: [
+          'Urutan lapisan filter air dari atas ke bawah: Kerikil besar → Ijuk → Pasir kuarsa → Arang aktif → Ijuk → Pasir halus.',
+        ],
+        keyExamples: [
+          'Air berbau & keruh kekuningan diserap memakai arang aktif / batok kelapa.',
+        ],
+        thinkingPattern:
+          'Pasangkan bahan dengan tugasnya: Pasir = saring lumpur; Ijuk = penahan pasir; Arang = serap bau/warna; Tawas = penggumpal; Kaporit = pembunuh kuman.',
+        speechText:
+          'Bab dua membahas Rekayasa Alat Penjernihan Air. Pasir kuarsa menyaring lumpur, ijuk menahan pasir, arang menyerap bau secara adsorpsi, tawas menggumpalkan kotoran, dan kaporit membunuh kuman patogen.',
+      },
+      {
+        id: 'prk-3',
+        chapterTitle: 'Bab 3: Pengolahan Serealia, Kacang-Kacangan, Umbi, & Hasil Samping',
+        summaryPoints: [
+          'Pengelompokan Nabati: Serealia (padi, jagung, gandum penghasil pati), Kacang-kacangan (kedelai, kacang hijau sumber protein nabati), dan Umbi-umbian (singkong, ubi jalar, kentang).',
+          'Hasil Samping Bernilai Gizi: Bekatul (kulit ari beras kaya vitamin B1 → kue bangket) dan Ampas Kedelai (sisa tahu → tempe gembus). Teknik memasak: Steaming (mengukus menjaga vitamin) dan Baking (memanggang oven kering).',
+        ],
+        formulasOrRules: [
+          'Teknik Panas Basah (Moist Heat): Boiling, Steaming. Teknik Panas Kering (Dry Heat): Baking, Deep Frying.',
+        ],
+        keyExamples: [
+          'Mengukus ubi jalar ungu agar empuk sekaligus menjaga vitamin → Steaming.',
+        ],
+        thinkingPattern:
+          'Padi/Jagung = Serealia; Kulit ari padi = Bekatul; Sisa sari kedelai = Ampas tahu menjadi Tempe Gembus; Kukus menjaga gizi = Steaming.',
+        speechText:
+          'Bab tiga Prakarya membahas Pengolahan Pangan Serealia, Kacang-kacangan, dan Umbi. Bekatul dari penggilingan padi dan ampas kedelai menjadi tempe gembus adalah hasil samping bergizi. Mengukus menjaga vitamin, sedangkan memanggang memakai oven kering.',
+      },
+    ],
+  },
+
+  'seni-budaya': {
+    subjectId: 'seni-budaya',
+    curriculumTag: 'Kurikulum Merdeka · Seni Budaya (Seni Rupa, Musik, & Tari) Kelas VIII',
+    overview:
+      'Menguasai Unit pembelajaran resmi Buku Panduan Guru Kemendikbudristek Kelas VIII: Bab 1 Menggambar Perspektif 1 & 2 Titik Hilang, Skala Grid, dan Ilustrasi; Bab 2 Desain Poster, Ragam Hias Nusantara (termasuk Batik Jetis Sidoarjo), dan Mock-Up Kemasan; serta Bab 3 Apresiasi Musik Daerah (Slendro-Pelog, Alat Musik Idiofon/Membranofon/Kordofon/Aerofon) dan Tari Tradisi (Tari Remo & Tari Banjar Kemuning Sidoarjo).',
+    sources: [
+      {
+        title: 'Buku Panduan Guru Seni Rupa SMP Kelas VIII Kurikulum Merdeka (Rasjoyo & Ahmad Mutohar)',
+        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
+        url: 'https://buku.kemendikdasmen.go.id/',
+      },
+      {
+        title: 'Ragam Hias Nusantara, Batik Jetis, & Tari Banjar Kemuning Sidoarjo',
+        publisher: 'Portal Edukasi · Kajian Seni Budaya Daerah',
+        url: 'https://portaledukasi.org/',
+      },
+    ],
+    sections: [
+      {
+        id: 'sbd-1',
+        chapterTitle: 'Bab 1: Seni Rupa — Perspektif, Skala Grid, & Ilustrasi',
+        summaryPoints: [
+          'Hukum Perspektif: Garis Horizon adalah garis mendatar sejajar mata pengamat; Titik Hilang adalah titik temu garis proyeksi pada garis horizon.',
+          'Jenis Perspektif: 1 Titik Hilang (objek sejajar lurus, mis. koridor kelas) dan 2 Titik Hilang (objek dilihat dari sudut miring, mis. sudut gedung).',
+          'Skala Grid & Dusel: Teknik grid memperbesar gambar dengan mengalikan ukuran kotak; dusel menghasilkan gradasi halus menggunakan kapas/tisu pada pensil lunak.',
+        ],
+        formulasOrRules: [
+          'Rumus Skala Grid (perbesaran n kali): Ukuran baru = (panjang asli × n) × (lebar asli × n), sisi kotak baru = sisi kotak awal × n.',
+        ],
+        keyExamples: [
+          'Gambar 18×12 cm grid 2 cm diperbesar 2× → kertas 36×24 cm grid 4 cm.',
+        ],
+        thinkingPattern:
+          'Objek sejajar lurus = 1 titik hilang; objek menghadap pojok bangunan = 2 titik hilang. Pada soal Grid, kalikan ukuran gambar dan sisi kotaknya sekaligus.',
+        speechText:
+          'Bab satu Seni Budaya membahas Menggambar Perspektif. Perspektif satu titik hilang untuk objek sejajar koridor, dua titik hilang untuk sudut bangunan. Teknik grid memperbesar ukuran gambar dan kotak grid secara proporsional.',
+      },
+      {
+        id: 'sbd-2',
+        chapterTitle: 'Bab 2: Seni Rupa Terapan — Poster, Ragam Hias, & Mock-Up Kemasan',
+        summaryPoints: [
+          'Desain Poster: memadukan tipografi Sans-Serif tegas dan ilustrasi mencolok dengan hierarki visual. Ragam Hias Nusantara: Flora, Fauna, Geometris (kawung, tumpal), dan Figuratif melalui teknik Stilisasi (menggayakan bentuk alam).',
+          'Batik Tulis Kampung Jetis Sidoarjo: motif khas pesisir Udang-Bandeng, Beras Wutah, dan Kembang Tebu. Mock-Up: purwarupa tiruan 3 dimensi kemasan sebelum dicetak massal.',
+        ],
+        formulasOrRules: [
+          'Mock-Up adalah purwarupa kemasan 3D berskala nyata dari jaring-jaring karton.',
+        ],
+        keyExamples: [
+          'Motif Kawung, Tumpal, dan Meander → Ragam Hias Geometris.',
+          'Kampung Batik Jetis Sidoarjo → Motif Udang-Bandeng.',
+        ],
+        thinkingPattern:
+          'Menggayakan bentuk alam tanpa hilangkan ciri asli = Stilisasi; purwarupa 3D kemasan = Mock-Up; sentra batik Sidoarjo bermotif Udang-Bandeng = Kampung Jetis.',
+        speechText:
+          'Bab dua membahas Poster, Ragam Hias, dan Mock Up. Ragam hias meliputi flora, fauna, dan geometris melalui stilisasi. Kabupaten Sidoarjo terkenal dengan Kampung Batik Jetis bermotif Udang Bandeng. Mock up adalah purwarupa tiga dimensi kemasan.',
+      },
+      {
+        id: 'sbd-3',
+        chapterTitle: 'Bab 3: Apresiasi Musik Daerah & Seni Tari Tradisi',
+        summaryPoints: [
+          'Tangga Nada Pentatonis: Laras Slendro (riang, gembira) dan Laras Pelog (tenang, khidmat). Sumber Bunyi Alat Musik:\n| Kelompok Bunyi | Sumber Getaran Utama | Contoh Alat Musik |\n| --- | --- | --- |\n| Idiofon | Badan alat musik bergetar | Angklung, Saron, Gong |\n| Membranofon | Selaput / kulit hewan | Kendang, Rebana, Tifa |\n| Kordofon | Senar / dawai dipetik/gesek | Sasando, Kecapi, Siter |\n| Aerofon | Kolom udara ditiup | Suling bambu, Serunai |',
+          'Unsur Tari: Wiraga (raga), Wirama (irama), dan Wirasa (rasa). Tari Jawa Timur: Tari Remo (gongseng kaki) dan Tari Banjar Kemuning Sidoarjo (karya Agustinus Heri Sugianto, mengisahkan ketangguhan istri nelayan Sedati).',
+        ],
+        formulasOrRules: [
+          'Empat sumber bunyi musik: Idiofon, Membranofon, Kordofon, Aerofon. Tiga unsur tari: Wiraga, Wirama, Wirasa.',
+        ],
+        keyExamples: [
+          'Kendang dan Saron → berturut-turut Membranofon dan Idiofon.',
+        ],
+        thinkingPattern:
+          'Hafalkan 4 sumber bunyi musik, 3 unsur tari, serta dua ikon Jawa Timur/Sidoarjo: Tari Remo (gongseng) dan Tari Banjar Kemuning (istri nelayan Sedati).',
+        speechText:
+          'Bab tiga membahas Seni Musik dan Seni Tari. Tangga nada Slendro berkarakter riang, Pelog tenang. Saron adalah idiofon, kendang membranofon, kecapi kordofon, suling aerofon. Unsur tari meliputi wiraga, wirama, wirasa. Tari Remo dan Tari Banjar Kemuning dari Sidoarjo.',
       },
     ],
   },

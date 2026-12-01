@@ -314,9 +314,9 @@ export const BTQ_QUESTIONS: QuestionItem[] = [
     question:
       'Huruf-huruf yang tempat keluarnya berasal dari pertemuan kedua bibir atau perut bibir bawah dengan ujung gigi seri atas dikelompokkan ke dalam ....',
     options: {
-      A: 'Huruf Asaliyah',
-      B: 'Huruf Litsawiyah',
-      C: 'Huruf Halqiyah',
+      A: 'Huruf Asaliyah (ujung lidah & gusi)',
+      B: 'Huruf Litsawiyah (ujung lidah & gigi)',
+      C: 'Huruf Halqiyah (tenggorokan dalam)',
       D: 'Huruf Syafawiyah (Asy-Syafatain)',
     },
     correctKey: 'D',
