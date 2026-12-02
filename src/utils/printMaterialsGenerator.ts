@@ -57,7 +57,46 @@ function renderMarkdownTableToHtml(markdown: string): string {
   return (textHtml ? `<p class="print-lead-text">${formatMathText(textHtml)}</p>` : '') + tableHtml;
 }
 
-// Generate complete standalone HTML printable document for 1 or all 10 subjects
+// Helper to render a compact section card with table-first layout and inline rules/examples strip
+function renderPrintSectionCard(
+  sec: {
+    chapterTitle: string;
+    summaryPoints: string[];
+    formulasOrRules: string[];
+    keyExamples?: string[];
+  },
+  icon: string
+): string {
+  const rulesHasTable = sec.formulasOrRules.some((r) => r.includes('\n|'));
+  const rulesHtml =
+    sec.formulasOrRules.length > 0
+      ? rulesHasTable
+        ? sec.formulasOrRules.map((r) => `<div class="table-block">${renderMarkdownTableToHtml(r)}</div>`).join('')
+        : `<div class="compact-strip amber-strip"><strong>Kaidah / Rumus:</strong> ${sec.formulasOrRules
+            .map((r) => formatMathText(r))
+            .join(' · ')}</div>`
+      : '';
+
+  const examplesHtml =
+    sec.keyExamples && sec.keyExamples.length > 0
+      ? `<div class="compact-strip blue-strip"><strong>Contoh SAS:</strong> ${sec.keyExamples
+          .map((ex) => formatMathText(ex))
+          .join(' · ')}</div>`
+      : '';
+
+  return `
+          <div class="section-card">
+            <h2 class="section-title">${icon} ${sec.chapterTitle}</h2>
+            <div class="section-tables">
+              ${sec.summaryPoints
+                .map((pt) => `<div class="table-block">${renderMarkdownTableToHtml(pt)}</div>`)
+                .join('')}
+            </div>
+            ${rulesHtml}${examplesHtml}
+          </div>`;
+}
+
+// Generate complete standalone HTML printable document for all subjects
 export function generatePrintableBookletHtml(
   subjects: SubjectBank[],
   filterSubjectId?: string
@@ -75,10 +114,12 @@ export function generatePrintableBookletHtml(
       const mat = STUDY_MATERIALS[sub.id];
       if (!mat) return '';
 
-      const sec1 = mat.sections[0];
-      const sec2 = mat.sections[1];
-      const sec3 = mat.sections[2];
-      const sec4 = mat.sections[3]; // for subjects with 4 sections (PJOK, Jawa)
+      const isTwoSectionSubject = mat.sections.length === 2;
+      const page1Sections = isTwoSectionSubject ? [mat.sections[0]] : mat.sections.slice(0, 2);
+      const page2Sections = isTwoSectionSubject ? [mat.sections[1]] : mat.sections.slice(2);
+
+      const page1Icons = ['📘', '📗'];
+      const page2Icons = ['📙', '📕'];
 
       const page1Num = sIdx * 2 + 1;
       const page2Num = sIdx * 2 + 2;
@@ -92,11 +133,11 @@ export function generatePrintableBookletHtml(
         <header class="doc-header">
           <div class="header-left">
             <div class="brand-row">
-              <span class="brand-title">MAUPINTAR · PANDUAN MATERI INTI SAS KELAS 8</span>
+              <span class="brand-title">MAUPINTAR · MATERI INTI SAS KELAS 8</span>
               <span class="badge-curriculum">KURIKULUM MERDEKA · KEMENDIKBUDRISTEK</span>
             </div>
             <h1 class="subject-title">${sub.rawTitle || sub.name.toUpperCase()}</h1>
-            <p class="subject-meta">Modul Pendamping Materi Sidoarjo & Buku Resmi Kemendikbud · Semester Ganjil</p>
+            <p class="subject-meta">Modul Pendamping Sidoarjo & Buku Resmi Kemendikbud · Semester Ganjil</p>
           </div>
           <div class="header-right">
             <div class="page-badge">HALAMAN 1 / 2</div>
@@ -108,92 +149,22 @@ export function generatePrintableBookletHtml(
         <div class="page-body">
           <!-- Overview Box -->
           <div class="callout-box overview-box">
-            <div class="box-title">🎯 CAPAIAN PEMBELAJARAN & CAKUPAN SAS</div>
-            <p>${mat.overview}</p>
+            <p><strong>🎯 Cakupan SAS:</strong> ${mat.overview}</p>
           </div>
 
-          <!-- Section 1 (Bab 1) -->
-          ${
-            sec1
-              ? `
-          <div class="section-card">
-            <h2 class="section-title">📘 ${sec1.chapterTitle}</h2>
-            <div class="section-tables">
-              <div class="subheading green">KONSEP POKOK, PENGERTIAN RESMI & TABEL KARAKTERISTIK KEMENDIKBUD</div>
-              ${sec1.summaryPoints
-                .map((pt) => `<div class="table-block">${renderMarkdownTableToHtml(pt)}</div>`)
-                .join('')}
-            </div>
-            <div class="grid-2col mt-sub">
-              <div class="col">
-                <div class="subheading amber">RUMUS / KAIDAH & ATURAN SOAL</div>
-                <ul class="rule-list">
-                  ${sec1.formulasOrRules
-                    .map((r) => `<li>${renderMarkdownTableToHtml(r)}</li>`)
-                    .join('')}
-                </ul>
-              </div>
-              <div class="col">
-                <div class="subheading blue">CONTOH SOAL SAS & KUNCI CEPAT</div>
-                ${
-                  sec1.keyExamples && sec1.keyExamples.length > 0
-                    ? `
-                <div class="example-box">
-                  ${sec1.keyExamples.map((ex) => `<p>${formatMathText(ex)}</p>`).join('')}
-                </div>`
-                    : ''
-                }
-              </div>
-            </div>
-          </div>`
-              : ''
-          }
-
-          <!-- Section 2 (Bab 2) -->
-          ${
-            sec2
-              ? `
-          <div class="section-card">
-            <h2 class="section-title">📗 ${sec2.chapterTitle}</h2>
-            <div class="section-tables">
-              <div class="subheading green">KONSEP INTI & TABEL KARAKTERISTIK</div>
-              ${sec2.summaryPoints
-                .map((pt) => `<div class="table-block">${renderMarkdownTableToHtml(pt)}</div>`)
-                .join('')}
-            </div>
-            <div class="grid-2col mt-sub">
-              <div class="col">
-                <div class="subheading amber">RUMUS, KAIDAH & PERSYARATAN</div>
-                <ul class="rule-list">
-                  ${sec2.formulasOrRules
-                    .map((r) => `<li>${renderMarkdownTableToHtml(r)}</li>`)
-                    .join('')}
-                </ul>
-              </div>
-              <div class="col">
-                <div class="subheading blue">CONTOH SOAL SAS & KUNCI CEPAT</div>
-                ${
-                  sec2.keyExamples && sec2.keyExamples.length > 0
-                    ? `
-                <div class="example-box">
-                  ${sec2.keyExamples.map((ex) => `<p>${formatMathText(ex)}</p>`).join('')}
-                </div>`
-                    : ''
-                }
-              </div>
-            </div>
-          </div>`
-              : ''
-          }
+          ${page1Sections
+            .filter(Boolean)
+            .map((sec, idx) => renderPrintSectionCard(sec, page1Icons[idx] || '📘'))
+            .join('')}
         </div>
 
         <!-- Footer Page 1 -->
         <footer class="doc-footer">
           <div class="footer-left">
-            <span>Identitas Siswa: ______________________ | Kelas: 8-___ | Target SAS: ≥ 85</span>
+            <span>Identitas: ______________________ | Kelas: 8-___ | Target SAS: ≥ 85</span>
           </div>
           <div class="footer-right">
-            <span>Bersambung ke Halaman 2 (Rumus, Kaidah Lanjut & Kunci 30 Soal) ➔</span>
+            <span>Bersambung ke Halaman 2 ➔</span>
           </div>
         </footer>
       </section>
@@ -206,11 +177,11 @@ export function generatePrintableBookletHtml(
         <header class="doc-header">
           <div class="header-left">
             <div class="brand-row">
-              <span class="brand-title">MAUPINTAR · PANDUAN MATERI INTI SAS KELAS 8</span>
+              <span class="brand-title">MAUPINTAR · MATERI INTI SAS KELAS 8</span>
               <span class="badge-curriculum">KURIKULUM MERDEKA · KEMENDIKBUDRISTEK</span>
             </div>
             <h1 class="subject-title">${sub.rawTitle || sub.name.toUpperCase()}</h1>
-            <p class="subject-meta">Kaidah Lengkap, Rumus Pasti & Strategi Menjawab 30 Soal SAS</p>
+            <p class="subject-meta">Tabel Lanjutan, Strategi Menjawab 30 Soal SAS & Rujukan Resmi</p>
           </div>
           <div class="header-right">
             <div class="page-badge page-badge-alt">HALAMAN 2 / 2</div>
@@ -220,70 +191,10 @@ export function generatePrintableBookletHtml(
 
         <!-- Page 2 Content Body -->
         <div class="page-body">
-          <!-- Section 3 (Bab 3) & Section 4 (if any) -->
-          ${
-            sec3
-              ? `
-          <div class="section-card">
-            <h2 class="section-title">📙 ${sec3.chapterTitle}</h2>
-            <div class="section-tables">
-              <div class="subheading green">MATERI POKOK, PENGERTIAN & TABEL CIRI</div>
-              ${sec3.summaryPoints
-                .map((pt) => `<div class="table-block">${renderMarkdownTableToHtml(pt)}</div>`)
-                .join('')}
-            </div>
-            <div class="grid-2col mt-sub">
-              <div class="col">
-                <div class="subheading amber">RUMUS EKSAK, HUKUM & ANALISIS</div>
-                <ul class="rule-list">
-                  ${sec3.formulasOrRules
-                    .map((r) => `<li>${renderMarkdownTableToHtml(r)}</li>`)
-                    .join('')}
-                </ul>
-              </div>
-              <div class="col">
-                <div class="subheading blue">CONTOH SOAL SAS & KUNCI CEPAT</div>
-                ${
-                  sec3.keyExamples && sec3.keyExamples.length > 0
-                    ? `
-                <div class="example-box">
-                  ${sec3.keyExamples.map((ex) => `<p>${formatMathText(ex)}</p>`).join('')}
-                </div>`
-                    : ''
-                }
-              </div>
-            </div>
-          </div>`
-              : ''
-          }
-
-          ${
-            sec4
-              ? `
-          <div class="section-card">
-            <h2 class="section-title">📕 ${sec4.chapterTitle}</h2>
-            <div class="section-tables">
-              <div class="subheading green">POKOK BAHASAN & TABEL CIRI KHAS</div>
-              ${sec4.summaryPoints
-                .map((pt) => `<div class="table-block">${renderMarkdownTableToHtml(pt)}</div>`)
-                .join('')}
-            </div>
-            <div class="grid-2col mt-sub">
-              <div class="col">
-                <div class="subheading amber">KAIDAH & CONTOH PENTING</div>
-                <ul class="rule-list">
-                  ${sec4.formulasOrRules
-                    .map((r) => `<li>${renderMarkdownTableToHtml(r)}</li>`)
-                    .join('')}
-                </ul>
-              </div>
-              <div class="col">
-                <div class="subheading blue">CONTOH SOAL SAS & KUNCI CEPAT</div>
-              </div>
-            </div>
-          </div>`
-              : ''
-          }
+          ${page2Sections
+            .filter(Boolean)
+            .map((sec, idx) => renderPrintSectionCard(sec, page2Icons[idx] || '📙'))
+            .join('')}
 
           <!-- SAS 30 Questions Mastery Strategy Card -->
           <div class="sas-strategy-card">
@@ -354,11 +265,11 @@ export function generatePrintableBookletHtml(
   <title>Buku_Materi_Inti_SAS_Kelas8_Kemendikbud_MauPintar</title>
   <style>
     /* ============================================================== */
-    /* STANDAR CETAK A4 PRESISI (MAKSIMAL 2 HALAMAN PER MATA PELAJARAN) */
+    /* STANDAR CETAK A4 PRESISI (FONT 11PT · SPASI 1 · MAX 2 HAL/MAPEL)*/
     /* ============================================================== */
     @page {
       size: A4 portrait;
-      margin: 8mm 10mm;
+      margin: 6mm 8mm;
     }
 
     * {
@@ -373,8 +284,8 @@ export function generatePrintableBookletHtml(
       background: #F4F1EA;
       color: #1C1917;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: 10.5px;
-      line-height: 1.35;
+      font-size: 11pt;
+      line-height: 1;
     }
 
     /* Floating Print & Navigation Toolbar for Browser Screen */
@@ -460,7 +371,7 @@ export function generatePrintableBookletHtml(
     /* STRICT 1 PAGE A4 PER SECTION */
     .sheet-page {
       width: 210mm;
-      min-height: 285mm;
+      min-height: 297mm;
       padding: 6mm 8mm;
       margin-bottom: 16px;
       background: #FFFFFF;
@@ -477,63 +388,70 @@ export function generatePrintableBookletHtml(
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      border-bottom: 2.5px solid #2A241E;
-      padding-bottom: 5px;
-      margin-bottom: 6px;
+      border-bottom: 2px solid #2A241E;
+      padding-bottom: 3px;
+      margin-bottom: 4px;
     }
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .brand-title {
-      font-size: 9.5px;
+      font-size: 8.5pt;
       font-weight: 900;
       color: #15803D;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      line-height: 1;
     }
     .badge-curriculum {
       background: #FEF3C7;
       color: #B45309;
-      font-size: 8px;
+      font-size: 7.5pt;
       font-weight: 800;
       padding: 1px 4px;
       border: 1px solid #B45309;
-      border-radius: 3px;
+      border-radius: 2px;
+      line-height: 1;
     }
     .subject-title {
       margin: 2px 0 0 0;
-      font-size: 15px;
+      font-size: 13pt;
       font-weight: 900;
       color: #1C1917;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.2px;
+      line-height: 1;
     }
     .subject-meta {
-      margin: 1px 0 0 0;
-      font-size: 8.5px;
+      margin: 2px 0 0 0;
+      font-size: 8.5pt;
       color: #57534E;
       font-weight: 600;
+      line-height: 1;
     }
     .header-right {
       text-align: right;
+      flex-shrink: 0;
     }
     .page-badge {
       background: #15803D;
       color: #FFFFFF;
       font-weight: 900;
-      font-size: 9.5px;
-      padding: 2.5px 7px;
-      border-radius: 3px;
+      font-size: 8.5pt;
+      padding: 2px 6px;
+      border-radius: 2px;
       display: inline-block;
+      line-height: 1;
     }
     .page-badge-alt {
       background: #B45309;
     }
     .overall-page {
-      font-size: 8px;
+      font-size: 8pt;
       color: #78716C;
       font-weight: bold;
       margin-top: 2px;
+      line-height: 1;
     }
 
     /* Body */
@@ -541,109 +459,86 @@ export function generatePrintableBookletHtml(
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     /* Callouts */
     .callout-box {
       background: #FAF7F0;
-      border: 1.5px solid #D6D3D1;
-      border-left: 4px solid #15803D;
-      padding: 4px 7px;
+      border: 1px solid #D6D3D1;
+      border-left: 3.5px solid #15803D;
+      padding: 3px 6px;
       border-radius: 2px;
-    }
-    .box-title {
-      font-size: 9px;
-      font-weight: 800;
-      color: #15803D;
-      margin-bottom: 2px;
     }
     .callout-box p {
       margin: 0;
-      font-size: 8.5px;
-      color: #44403C;
-      line-height: 1.3;
+      font-size: 11pt;
+      color: #292524;
+      line-height: 1;
     }
 
     /* Section Cards */
     .section-card {
-      border: 1.5px solid #E7E5E4;
+      border: 1px solid #D6D3D1;
       border-radius: 3px;
-      padding: 5px 7px;
+      padding: 3px 5px;
       background: #FFFFFF;
     }
     .section-title {
-      margin: 0 0 3px 0;
-      font-size: 10.5px;
+      margin: 0 0 2px 0;
+      font-size: 11pt;
       font-weight: 800;
       color: #1C1917;
-      border-bottom: 1.5px dashed #D6D3D1;
+      border-bottom: 1px dashed #D6D3D1;
       padding-bottom: 2px;
+      line-height: 1;
     }
     .section-tables {
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .table-block {
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .table-block:last-child {
       margin-bottom: 0;
     }
-    .mt-sub {
-      margin-top: 4px;
+
+    /* Compact Inline Rules / Examples Strips */
+    .compact-strip {
+      font-size: 11pt;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 2px;
+      margin-top: 2px;
+    }
+    .amber-strip {
+      background: #FFFBEB;
+      border-left: 3px solid #D97706;
+      color: #78350F;
+    }
+    .blue-strip {
+      background: #EFF6FF;
+      border-left: 3px solid #2563EB;
+      color: #1E3A8A;
     }
 
-    /* 2 Columns */
-    .grid-2col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-    .col {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .subheading {
-      font-size: 8px;
-      font-weight: 900;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
-      padding-bottom: 1px;
-      border-bottom: 1px solid #E7E5E4;
-    }
-    .subheading.green { color: #15803D; }
-    .subheading.amber { color: #B45309; }
-    .subheading.blue { color: #1D4ED8; }
-
-    /* Lists */
-    .bullet-list, .rule-list {
-      margin: 0;
-      padding-left: 12px;
-      font-size: 8px;
-      color: #292524;
-      line-height: 1.25;
-    }
-    .bullet-list li, .rule-list li {
-      margin-bottom: 2.5px;
-    }
     .print-lead-text {
       margin: 1px 0 2px 0;
-      font-size: 8px;
+      font-size: 11pt;
+      line-height: 1;
       font-weight: 700;
       color: #15803D;
     }
 
-    /* Tables */
+    /* Tables — STRICTLY 11PT · LINE-HEIGHT 1 */
     .print-table-wrap {
-      margin: 2px 0 3px 0;
-      overflow-x: auto;
+      margin: 1px 0 2px 0;
     }
     .print-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 7.5px;
-      line-height: 1.2;
+      font-size: 11pt;
+      line-height: 1;
       background: #FAF7F0;
     }
     .print-table th {
@@ -651,79 +546,65 @@ export function generatePrintableBookletHtml(
       color: #1C1917;
       font-weight: 800;
       border: 1px solid #78716C;
-      padding: 2px 3.5px;
+      padding: 2px 3px;
       text-align: left;
+      font-size: 11pt;
+      line-height: 1;
     }
     .print-table td {
       border: 1px solid #D6D3D1;
-      padding: 2px 3.5px;
-      color: #292524;
+      padding: 1.5px 3px;
+      color: #1C1917;
       vertical-align: top;
-    }
-
-    /* Example Box */
-    .example-box {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      border-left: 3px solid #2563EB;
-      padding: 2px 5px;
-      border-radius: 2px;
-      font-size: 7.5px;
-      color: #1E3A8A;
-      margin-top: 1px;
-    }
-    .example-badge {
-      font-weight: 800;
-      color: #1D4ED8;
-      display: block;
-      margin-bottom: 1px;
-    }
-    .example-box p {
-      margin: 1px 0;
+      font-size: 11pt;
+      line-height: 1;
     }
 
     /* SAS 30 Questions Strategy Card */
     .sas-strategy-card {
       background: #FEF9C3;
-      border: 1.5px solid #EAB308;
-      border-left: 4px solid #CA8A04;
-      padding: 4px 7px;
-      border-radius: 3px;
+      border: 1px solid #EAB308;
+      border-left: 3.5px solid #CA8A04;
+      padding: 3px 5px;
+      border-radius: 2px;
     }
     .strategy-header {
       display: flex;
       align-items: center;
       gap: 5px;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
     .strategy-badge {
       background: #854D0E;
       color: #FEF9C3;
-      font-size: 8px;
+      font-size: 9pt;
+      line-height: 1;
       font-weight: 900;
-      padding: 1px 4px;
+      padding: 1.5px 4px;
       border-radius: 2px;
     }
     .strategy-sub {
-      font-size: 8px;
+      font-size: 9pt;
+      line-height: 1;
       font-weight: 700;
       color: #713F12;
     }
     .strategy-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 4px;
+      gap: 3px 6px;
     }
     .strategy-item {
-      font-size: 7.5px;
+      font-size: 11pt;
       color: #422006;
-      line-height: 1.25;
+      line-height: 1;
     }
     .strategy-item strong {
       color: #713F12;
     }
     .strategy-item p {
       margin: 1px 0 0 0;
+      line-height: 1;
     }
 
     /* Footer Box Wrap (Sources + Seal) */
@@ -732,36 +613,37 @@ export function generatePrintableBookletHtml(
       align-items: center;
       gap: 6px;
       background: #FAF7F0;
-      border: 1.5px solid #D6D3D1;
-      padding: 4px 6px;
-      border-radius: 3px;
+      border: 1px solid #D6D3D1;
+      padding: 3px 5px;
+      border-radius: 2px;
     }
     .sources-box {
       flex: 1;
     }
     .sources-title {
-      font-size: 8px;
+      font-size: 8.5pt;
+      line-height: 1;
       font-weight: 800;
       color: #15803D;
       margin-bottom: 2px;
     }
     .sources-list {
       margin: 0;
-      padding-left: 12px;
-      font-size: 7px;
+      padding-left: 14px;
+      font-size: 8pt;
       color: #57534E;
-      line-height: 1.2;
+      line-height: 1.05;
     }
     .source-url {
       color: #0369A1;
       font-family: monospace;
-      font-size: 6.5px;
+      font-size: 7.5pt;
     }
 
     /* MauPintar Security Seal */
     .stamp-box {
-      width: 64px;
-      height: 64px;
+      width: 54px;
+      height: 54px;
       border: 2px solid #15803D;
       border-radius: 50%;
       display: flex;
@@ -769,26 +651,26 @@ export function generatePrintableBookletHtml(
       justify-content: center;
       background: #FEF3C7;
       flex-shrink: 0;
-      box-shadow: inset 0 0 0 2px #B45309;
+      box-shadow: inset 0 0 0 1.5px #B45309;
     }
     .seal-inner {
       text-align: center;
       transform: rotate(-5deg);
     }
     .seal-header {
-      font-size: 5.5px;
+      font-size: 5px;
       font-weight: 900;
       color: #15803D;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
     .seal-star {
-      font-size: 6.5px;
+      font-size: 6px;
       font-weight: 900;
       color: #B45309;
       margin: 1px 0;
     }
     .seal-sub {
-      font-size: 5px;
+      font-size: 4.5px;
       font-weight: 800;
       color: #1C1917;
     }
@@ -801,13 +683,14 @@ export function generatePrintableBookletHtml(
 
     /* Doc Footer */
     .doc-footer {
-      border-top: 1.5px solid #D6D3D1;
-      padding-top: 3px;
-      margin-top: 4px;
+      border-top: 1px solid #D6D3D1;
+      padding-top: 2px;
+      margin-top: 3px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 7.5px;
+      font-size: 8pt;
+      line-height: 1;
       color: #78716C;
       font-weight: 600;
     }
@@ -816,6 +699,8 @@ export function generatePrintableBookletHtml(
     @media print {
       body {
         background: #FFFFFF !important;
+        font-size: 11pt !important;
+        line-height: 1 !important;
       }
       .print-toolbar {
         display: none !important;
@@ -826,10 +711,11 @@ export function generatePrintableBookletHtml(
       }
       .sheet-page {
         margin: 0 !important;
+        padding: 0 !important;
         box-shadow: none !important;
         border: none !important;
         width: 100% !important;
-        min-height: 285mm !important;
+        min-height: 282mm !important;
         height: auto !important;
         page-break-after: always !important;
         break-after: page !important;
