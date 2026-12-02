@@ -150,20 +150,45 @@ export function StudyMaterialView({
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <h3 className="text-xs font-bold text-[#15803D] flex items-center gap-1.5">
-                  <BookOpenCheck className="w-4 h-4" />
-                  <span>Konsep Kunci & Definisi Wajib</span>
+            {/* Full-width block: Konsep Inti, Pengertian & Tabel Karakteristik Resmi Kemendikbud */}
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2 border-b border-[#2A241E]/15 pb-2">
+                <h3 className="text-xs sm:text-sm font-bold text-[#15803D] flex items-center gap-2">
+                  <BookOpenCheck className="w-4 h-4 text-[#15803D]" />
+                  <span>Konsep Pokok, Pengertian Resmi & Tabel Karakteristik Kemendikbud</span>
                 </h3>
-                <ul className="space-y-2 text-sm text-[#292524] leading-relaxed">
-                  {section.summaryPoints.map((pt, i) => (
+                <span className="text-[11px] font-semibold text-[#57534E] hidden sm:inline">
+                  Tabel Komparasi & Indikator SAS
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                {section.summaryPoints.map((pt, i) => (
+                  <div
+                    key={i}
+                    className="bg-white p-3.5 sm:p-4 border-2 border-[#2A241E]/20 rounded-sm shadow-[0_2px_0_rgba(42,36,30,0.06)]"
+                  >
+                    <RichText text={pt} />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom 2-column grid for Formulas/Rules & Key Examples/Thinking Pattern */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div className="p-4 bg-[#FAF7F0] border-2 border-[#2A241E]/25 space-y-2.5">
+                <h3 className="text-xs font-bold text-[#92400E] flex items-center gap-1.5">
+                  <span className="w-2 h-2 bg-[#D97706] inline-block rounded-full"></span>
+                  <span>Rumus Pasti, Kaidah Bahasa / Tajwid & Aturan Soal</span>
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-sm text-[#292524] leading-relaxed">
+                  {section.formulasOrRules.map((rule, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="font-mono-num text-xs font-bold text-[#16A34A] mt-1 shrink-0">
-                        {i + 1}.
+                      <span className="font-mono-num text-xs font-bold text-[#B45309] mt-0.5 shrink-0">
+                        •
                       </span>
                       <div className="min-w-0 flex-1">
-                        <RichText text={pt} />
+                        <RichText text={rule} />
                       </div>
                     </li>
                   ))}
@@ -171,29 +196,11 @@ export function StudyMaterialView({
               </div>
 
               <div className="space-y-3">
-                <div className="p-3.5 bg-[#FAF7F0] border-2 border-[#2A241E]/25 space-y-2">
-                  <h3 className="text-xs font-bold text-[#92400E]">
-                    Rumus, Kaidah Bahasa / Tajwid & Aturan Penting
-                  </h3>
-                  <ul className="space-y-1.5 text-sm text-[#292524] leading-relaxed">
-                    {section.formulasOrRules.map((rule, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <span className="font-mono-num text-xs font-bold text-[#B45309] mt-1 shrink-0">
-                          •
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <RichText text={rule} />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
                 {section.keyExamples && section.keyExamples.length > 0 && (
                   <div className="p-3.5 bg-[#EFF6FF] border-2 border-[#1D4ED8]/40 space-y-1.5">
                     <p className="text-xs font-bold text-[#1E40AF] flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Contoh Soal & Kunci Cepat</span>
+                      <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                      <span>Contoh Soal SAS Sidoarjo & Kunci Cepat</span>
                     </p>
                     <ul className="space-y-1.5 text-xs sm:text-sm text-[#1E3A8A] leading-relaxed">
                       {section.keyExamples.map((ex, i) => (
@@ -210,12 +217,12 @@ export function StudyMaterialView({
 
                 <div className="p-3.5 bg-[#FEF9C3] border-2 border-[#CA8A04] space-y-1">
                   <p className="text-xs font-bold text-[#854D0E] flex items-center gap-1.5">
-                    <Lightbulb className="w-4 h-4" />
-                    <span>Cara Cepat Menjawab Soal</span>
+                    <Lightbulb className="w-4 h-4 text-[#CA8A04]" />
+                    <span>Strategi Cepat Menjawab Soal</span>
                   </p>
                   <RichText
                     text={section.thinkingPattern}
-                    className="text-sm text-[#422006] leading-relaxed"
+                    className="text-xs sm:text-sm text-[#422006] leading-relaxed"
                   />
                 </div>
               </div>
