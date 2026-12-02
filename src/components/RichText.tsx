@@ -74,19 +74,82 @@ function parseBlocks(text: string): Block[] {
   return blocks;
 }
 
+function renderInlineBoldAndMath(text: string): React.ReactNode {
+  const formatted = formatMathText(text);
+  const parts = formatted.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-bold text-[#1C1917]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <Fragment key={idx}>{part}</Fragment>;
+  });
+}
+
+function renderStructuredCell(raw: string): React.ReactNode {
+  if (!raw) return null;
+  const lines = raw
+    .split(/<br\s*\/?>|\n/i)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length <= 1) {
+    return renderInlineBoldAndMath(lines[0] ?? raw);
+  }
+
+  return (
+    <div className="space-y-1">
+      {lines.map((line, idx) => {
+        const numberedMatch = line.match(/^(\d+\.)\s+(.*)$/);
+        if (numberedMatch) {
+          return (
+            <div key={idx} className="flex items-start gap-1.5 leading-snug">
+              <span className="font-bold text-[#15803D] shrink-0 tabular-nums">
+                {numberedMatch[1]}
+              </span>
+              <span className="min-w-0 flex-1">{renderInlineBoldAndMath(numberedMatch[2])}</span>
+            </div>
+          );
+        }
+
+        const isSectionHeader =
+          /^(?:\*\*)?(Pengertian|Ciri-ciri|Ciri|Perbedaan|Struktur|Tahapan|Rumus|Syarat|Aturan|Unsur|Tujuan|Fungsi|Contoh|Jenis|Pembagian|Cara|Sifat)(?:\*\*)?:/i.test(
+            line
+          );
+
+        return (
+          <div
+            key={idx}
+            className={
+              isSectionHeader
+                ? 'font-bold text-[#14532D] mt-1 first:mt-0 leading-snug'
+                : 'leading-snug'
+            }
+          >
+            {renderInlineBoldAndMath(line)}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export function RichText({ text, className = '', inline = false }: RichTextProps) {
   if (!text) return null;
 
   if (inline || !text.includes('|')) {
-    const lines = text.split('\n');
+    const lines = text.split(/<br\s*\/?>|\n/i);
     if (lines.length === 1) {
-      return <span className={className}>{formatMathText(text)}</span>;
+      return <span className={className}>{renderInlineBoldAndMath(text)}</span>;
     }
     return (
-      <div className={`space-y-2 ${className}`}>
+      <div className={`space-y-1.5 ${className}`}>
         {lines.map((line, idx) =>
           line.trim() ? (
-            <p key={idx}>{formatMathText(line)}</p>
+            <div key={idx}>{renderStructuredCell(line)}</div>
           ) : null
         )}
       </div>
@@ -104,7 +167,7 @@ export function RichText({ text, className = '', inline = false }: RichTextProps
             <Fragment key={idx}>
               {lines.map((line, lIdx) => (
                 <p key={lIdx} className="leading-relaxed">
-                  {formatMathText(line)}
+                  {renderInlineBoldAndMath(line)}
                 </p>
               ))}
             </Fragment>
@@ -121,7 +184,7 @@ export function RichText({ text, className = '', inline = false }: RichTextProps
                 <tr className="bg-[#EDE8DC] border-b-2 border-[#2A241E] text-[#1C1917]">
                   {block.headers.map((header, hIdx) => (
                     <th key={hIdx} className="py-2 px-3 font-bold border-r border-[#2A241E]/20 last:border-r-0">
-                      {formatMathText(header)}
+                      {renderInlineBoldAndMath(header)}
                     </th>
                   ))}
                 </tr>
@@ -137,7 +200,7 @@ export function RichText({ text, className = '', inline = false }: RichTextProps
                         key={cIdx}
                         className="py-2 px-3 text-[#292524] border-r border-[#2A241E]/15 last:border-r-0 tabular-nums align-top"
                       >
-                        {formatMathText(row[cIdx] ?? '')}
+                        {renderStructuredCell(row[cIdx] ?? '')}
                       </td>
                     ))}
                   </tr>

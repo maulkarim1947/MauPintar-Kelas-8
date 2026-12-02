@@ -2,6 +2,46 @@ import type { SubjectBank } from '../content/questions';
 import { STUDY_MATERIALS } from '../content/studyMaterials';
 import { formatMathText } from './mathText';
 
+function escapePrintHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function formatInlineBoldPrint(text: string): string {
+  return escapePrintHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
+function formatPrintCell(raw: string): string {
+  const withMath = formatMathText(raw);
+  const lines = withMath
+    .split(/<br\s*\/?>|\n/i)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length <= 1) {
+    return formatInlineBoldPrint(lines[0] ?? withMath);
+  }
+
+  return lines
+    .map((line) => {
+      const numberedMatch = line.match(/^(\d+\.)\s+(.*)$/);
+      if (numberedMatch) {
+        return `<div class="cell-item"><span class="cell-num">${numberedMatch[1]}</span><span>${formatInlineBoldPrint(numberedMatch[2])}</span></div>`;
+      }
+      const isHeader =
+        /^(?:\*\*)?(Pengertian|Ciri-ciri|Ciri|Perbedaan|Struktur|Tahapan|Rumus|Syarat|Aturan|Unsur|Tujuan|Fungsi|Contoh|Jenis|Pembagian|Cara|Sifat)(?:\*\*)?:/i.test(
+          line
+        );
+      if (isHeader) {
+        return `<div class="cell-label">${formatInlineBoldPrint(line)}</div>`;
+      }
+      return `<div class="cell-line">${formatInlineBoldPrint(line)}</div>`;
+    })
+    .join('');
+}
+
 // Helper to convert Markdown pipe tables into clean HTML table
 function renderMarkdownTableToHtml(markdown: string): string {
   const lines = markdown.split('\n');
@@ -30,17 +70,48 @@ function renderMarkdownTableToHtml(markdown: string): string {
         .map((c) => c.trim())
     );
 
+    // Compute proportional column widths so dense numbered-list columns get wider space
+    const colCount = headerCols.length;
+    const colWeights = headerCols.map((h, idx) => {
+      const cellScores = bodyRows.map((r) => {
+        const raw = (r[idx] || '').replace(/\*\*/g, '');
+        const segs = raw.split(/<br\s*\/?>/gi).map((s) => s.trim()).filter(Boolean);
+        const maxSeg = segs.length > 0 ? Math.max(...segs.map((s) => s.length)) : 0;
+        const totalLen = segs.join(' ').length;
+        return Math.max(maxSeg * 1.15, totalLen * 0.65);
+      });
+      const maxScore = cellScores.length > 0 ? Math.max(...cellScores) : h.length;
+      const avgScore =
+        cellScores.length > 0
+          ? cellScores.reduce((a, b) => a + b, 0) / cellScores.length
+          : h.length;
+      const demand = Math.max(h.length * 0.9, avgScore * 0.65 + maxScore * 0.35);
+      return Math.max(4, Math.pow(demand, 0.78));
+    });
+    const totalWeight = colWeights.reduce((a, b) => a + b, 0) || 1;
+    const colWidths = colWeights.map((w) =>
+      Math.max(14, Math.min(46, Math.round((w / totalWeight) * 100)))
+    );
+    const widthSum = colWidths.reduce((a, b) => a + b, 0);
+    if (widthSum !== 100 && colCount > 0) {
+      const maxIdx = colWidths.indexOf(Math.max(...colWidths));
+      colWidths[maxIdx] += 100 - widthSum;
+    }
+
     tableHtml = `
       <div class="print-table-wrap">
         <table class="print-table">
+          <colgroup>
+            ${colWidths.map((pct) => `<col style="width: ${pct}%;">`).join('')}
+          </colgroup>
           <thead>
-            <tr>${headerCols.map((c) => `<th>${formatMathText(c)}</th>`).join('')}</tr>
+            <tr>${headerCols.map((c) => `<th>${formatInlineBoldPrint(formatMathText(c))}</th>`).join('')}</tr>
           </thead>
           <tbody>
             ${bodyRows
               .map(
                 (cols) =>
-                  `<tr>${cols.map((c) => `<td>${formatMathText(c)}</td>`).join('')}</tr>`
+                  `<tr>${cols.map((c) => `<td>${formatPrintCell(c)}</td>`).join('')}</tr>`
               )
               .join('')}
           </tbody>
@@ -51,10 +122,9 @@ function renderMarkdownTableToHtml(markdown: string): string {
 
   const textHtml = otherLines
     .join(' ')
-    .trim()
-    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    .trim();
 
-  return (textHtml ? `<p class="print-lead-text">${formatMathText(textHtml)}</p>` : '') + tableHtml;
+  return (textHtml ? `<p class="print-lead-text">${formatInlineBoldPrint(formatMathText(textHtml))}</p>` : '') + tableHtml;
 }
 
 // Helper to render a compact section card with table-first layout and inline rules/examples strip
@@ -156,6 +226,20 @@ export function generatePrintableBookletHtml(
             .filter(Boolean)
             .map((sec, idx) => renderPrintSectionCard(sec, page1Icons[idx] || '📘'))
             .join('')}
+
+          <div class="sas-strategy-card">
+            <div class="strategy-grid">
+              ${page1Sections
+                .filter(Boolean)
+                .map(
+                  (s, idx) => `
+                <div class="strategy-item">
+                  <strong>⚡ Trik Bab ${idx + 1}:</strong> ${s.thinkingPattern}
+                </div>`
+                )
+                .join('')}
+            </div>
+          </div>
         </div>
 
         <!-- Footer Page 1 -->
@@ -196,19 +280,15 @@ export function generatePrintableBookletHtml(
             .map((sec, idx) => renderPrintSectionCard(sec, page2Icons[idx] || '📙'))
             .join('')}
 
-          <!-- SAS 30 Questions Mastery Strategy Card -->
+          <!-- SAS 30 Questions Mastery Strategy Card (Page 2 Sections) -->
           <div class="sas-strategy-card">
-            <div class="strategy-header">
-              <span class="strategy-badge">⚡ PANDUAN INTEGRASI MENJAWAB 30 SOAL SAS</span>
-              <span class="strategy-sub">Kuasai Konsep Berikut untuk Meraih Nilai 100 Tanpa Jebakan:</span>
-            </div>
             <div class="strategy-grid">
-              ${mat.sections
+              ${page2Sections
+                .filter(Boolean)
                 .map(
                   (s, idx) => `
                 <div class="strategy-item">
-                  <strong>Bab ${idx + 1} (${s.chapterTitle.split(':')[0]}):</strong>
-                  <p>${s.thinkingPattern}</p>
+                  <strong>⚡ Trik Bab ${page1Sections.length + idx + 1}:</strong> ${s.thinkingPattern}
                 </div>`
                 )
                 .join('')}
@@ -269,7 +349,7 @@ export function generatePrintableBookletHtml(
     /* ============================================================== */
     @page {
       size: A4 portrait;
-      margin: 6mm 8mm;
+      margin: 5mm 6mm;
     }
 
     * {
@@ -372,7 +452,7 @@ export function generatePrintableBookletHtml(
     .sheet-page {
       width: 210mm;
       min-height: 297mm;
-      padding: 6mm 8mm;
+      padding: 5mm 6mm;
       margin-bottom: 16px;
       background: #FFFFFF;
       box-shadow: 0 4px 14px rgba(0,0,0,0.08);
@@ -459,7 +539,7 @@ export function generatePrintableBookletHtml(
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     /* Callouts */
@@ -467,7 +547,7 @@ export function generatePrintableBookletHtml(
       background: #FAF7F0;
       border: 1px solid #D6D3D1;
       border-left: 3.5px solid #15803D;
-      padding: 3px 6px;
+      padding: 2px 5px;
       border-radius: 2px;
     }
     .callout-box p {
@@ -481,23 +561,23 @@ export function generatePrintableBookletHtml(
     .section-card {
       border: 1px solid #D6D3D1;
       border-radius: 3px;
-      padding: 3px 5px;
+      padding: 2px 4px;
       background: #FFFFFF;
     }
     .section-title {
-      margin: 0 0 2px 0;
+      margin: 0 0 1.5px 0;
       font-size: 11pt;
       font-weight: 800;
       color: #1C1917;
       border-bottom: 1px dashed #D6D3D1;
-      padding-bottom: 2px;
+      padding-bottom: 1.5px;
       line-height: 1;
     }
     .section-tables {
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
     .table-block {
-      margin-bottom: 2px;
+      margin-bottom: 1.5px;
     }
     .table-block:last-child {
       margin-bottom: 0;
@@ -507,9 +587,9 @@ export function generatePrintableBookletHtml(
     .compact-strip {
       font-size: 11pt;
       line-height: 1;
-      padding: 2px 5px;
+      padding: 1.5px 4px;
       border-radius: 2px;
-      margin-top: 2px;
+      margin-top: 1.5px;
     }
     .amber-strip {
       background: #FFFBEB;
@@ -523,7 +603,7 @@ export function generatePrintableBookletHtml(
     }
 
     .print-lead-text {
-      margin: 1px 0 2px 0;
+      margin: 1px 0 1.5px 0;
       font-size: 11pt;
       line-height: 1;
       font-weight: 700;
@@ -532,10 +612,11 @@ export function generatePrintableBookletHtml(
 
     /* Tables — STRICTLY 11PT · LINE-HEIGHT 1 */
     .print-table-wrap {
-      margin: 1px 0 2px 0;
+      margin: 1px 0 1.5px 0;
     }
     .print-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       font-size: 11pt;
       line-height: 1;
@@ -546,16 +627,44 @@ export function generatePrintableBookletHtml(
       color: #1C1917;
       font-weight: 800;
       border: 1px solid #78716C;
-      padding: 2px 3px;
+      padding: 1.5px 3px;
       text-align: left;
       font-size: 11pt;
       line-height: 1;
     }
     .print-table td {
       border: 1px solid #D6D3D1;
-      padding: 1.5px 3px;
+      padding: 1px 2.5px;
       color: #1C1917;
       vertical-align: top;
+      font-size: 11pt;
+      line-height: 1;
+    }
+    .cell-label {
+      font-weight: 800;
+      color: #14532D;
+      margin-top: 1px;
+      font-size: 11pt;
+      line-height: 1;
+    }
+    .cell-label:first-child {
+      margin-top: 0;
+    }
+    .cell-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5px;
+      margin-top: 0.5px;
+      font-size: 11pt;
+      line-height: 1;
+    }
+    .cell-num {
+      font-weight: 700;
+      color: #15803D;
+      flex-shrink: 0;
+    }
+    .cell-line {
+      margin-top: 0.5px;
       font-size: 11pt;
       line-height: 1;
     }
@@ -565,34 +674,13 @@ export function generatePrintableBookletHtml(
       background: #FEF9C3;
       border: 1px solid #EAB308;
       border-left: 3.5px solid #CA8A04;
-      padding: 3px 5px;
+      padding: 2px 4px;
       border-radius: 2px;
-    }
-    .strategy-header {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-bottom: 2px;
-    }
-    .strategy-badge {
-      background: #854D0E;
-      color: #FEF9C3;
-      font-size: 9pt;
-      line-height: 1;
-      font-weight: 900;
-      padding: 1.5px 4px;
-      border-radius: 2px;
-    }
-    .strategy-sub {
-      font-size: 9pt;
-      line-height: 1;
-      font-weight: 700;
-      color: #713F12;
     }
     .strategy-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3px 6px;
+      gap: 2px 6px;
     }
     .strategy-item {
       font-size: 11pt;
@@ -602,10 +690,6 @@ export function generatePrintableBookletHtml(
     .strategy-item strong {
       color: #713F12;
     }
-    .strategy-item p {
-      margin: 1px 0 0 0;
-      line-height: 1;
-    }
 
     /* Footer Box Wrap (Sources + Seal) */
     .footer-box-wrap {
@@ -614,7 +698,7 @@ export function generatePrintableBookletHtml(
       gap: 6px;
       background: #FAF7F0;
       border: 1px solid #D6D3D1;
-      padding: 3px 5px;
+      padding: 2px 4px;
       border-radius: 2px;
     }
     .sources-box {

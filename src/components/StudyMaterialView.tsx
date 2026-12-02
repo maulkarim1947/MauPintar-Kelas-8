@@ -241,7 +241,7 @@ export function StudyMaterialView({
             </h3>
           </div>
           <p className="text-xs text-[#57534E]">
-            Materi dirangkum sesuai Buku Paket Terbaru Edisi Revisi Kemendikdasmen (SIBI) & Arahan Kab. Sidoarjo TA 2026/2027 serta artikel edukasi terverifikasi berikut:
+            Materi disusun sesuai CP Fase D, ATP Kelas VIII, Buku Paket Terbaru Kemendikdasmen (SIBI), Erlangga, Ruangguru, Zenius & Arahan Kab. Sidoarjo TA 2026/2027 serta artikel edukasi terverifikasi berikut:
           </p>
           <ul className="space-y-2">
             {material.sources.map((src, i) => (
