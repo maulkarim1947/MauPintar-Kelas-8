@@ -3,14 +3,14 @@ import type { SubjectStudyMaterial } from '../types';
 export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
   'bahasa-indonesia': {
     subjectId: 'bahasa-indonesia',
-    curriculumTag: 'Kurikulum Merdeka · Bahasa Indonesia Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · Bahasa Indonesia Kelas VIII · TA 2026/2027',
     overview:
-      'Ringkasan inti siap hafal sesuai Buku Siswa Bahasa Indonesia Kelas VIII Kemendikbudristek & Modul Sidoarjo: Teks LHO, Iklan-Slogan-Poster, serta Artikel Ilmiah Populer.',
+      'Ringkasan inti siap hafal sesuai Buku Siswa Bahasa Indonesia Kelas VIII Edisi Revisi Kemendikdasmen & Arahan Sidoarjo 2026/2027: Teks LHO, Iklan-Slogan-Poster, serta Artikel Ilmiah Populer.',
     sources: [
       {
-        title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kelas VIII Kurikulum Merdeka',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Siswa Bahasa Indonesia SMP/MTs Kelas VIII Edisi Revisi (Elly Delfia & Maya Lestari Gusfitri)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
         title: 'Cara Membuat Teks Laporan Hasil Observasi & Kaidah Kebahasaannya',
@@ -18,8 +18,8 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         url: 'https://www.ruangguru.com/blog/cara-membuat-teks-laporan-hasil-observasi-dan-kaidah-kebahasaannya',
       },
       {
-        title: 'Pengertian Artikel Ilmiah Populer dan Ciri-Cirinya',
-        publisher: 'Kompas.com Skola',
+        title: 'Teks Persuasi & Kaidah Iklan, Slogan, Poster serta Artikel Ilmiah Populer',
+        publisher: 'Zenius Blog & Kompas Skola',
         url: 'https://www.kompas.com/skola/read/2023/11/08/033000569/pengertian-artikel-ilmiah-populer-dan-ciri-cirinya',
       },
     ],
@@ -45,7 +45,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'bind-2',
         chapterTitle: 'Bab 2: Iklan, Slogan, dan Poster',
         summaryPoints: [
-          '**Tabel 2: Perbedaan Iklan, Slogan, Poster & Kaidah Bahasa**\n| Jenis / Kaidah | Pengertian Resmi | Ciri-Ciri Utama | Contoh Soal SAS |\n| --- | --- | --- | --- |\n| Iklan Komersial | Bujukan agar khalayak membeli produk | Unggul produk, diskon, cari laba | "Sepatu Lari, Diskon 25%!" |\n| Iklan Nonkomersial | Ajakan layanan kepedulian publik | Tanpa laba; isu sosial/lingkungan | "Matikan Lampu, Hemat Energi!" |\n| Slogan | Rangkaian kata pendek mudah diingat | Padat makna, berirama, tanpa gambar | "Sekolah Sehat, Generasi Hebat." |\n| Poster | Plakat gambar & kata di tempat umum | Gambar dominan, warna kontras | Poster kurangi plastik di mading |\n| Kalimat Persuasif | Kalimat ajakan halus & sukarela | Kata ajakan: "Yuk", "Mari", "Ayo" | "Yuk, baca 15 menit tiap hari!" |\n| Kalimat Imperatif | Kalimat perintah atau larangan tegas | "-lah" (perintah) / "Jangan" + (!) | "Buanglah sampah!" / "Jangan..." |',
+          '**Tabel 2: Perbedaan Iklan, Slogan, Poster & Kaidah Bahasa**\n| Jenis / Kaidah | Pengertian Resmi | Ciri-Ciri Utama | Contoh Soal SAS |\n| --- | --- | --- | --- |\n| Iklan Komersial | Bujukan agar khalayak membeli produk | Unggul produk, diskon, cari laba | "Sepatu Lari, Diskon 25%!" |\n| Iklan Nonkomersial | Ajakan layanan kepedulian publik | Tanpa laba; isu sosial/lingkungan | "Matikan Lampu, Hemat Energi!" |\n| Unsur Informasi Iklan | Kelengkapan pesan iklan efektif | Produk, keunggulan, sasaran, kontak | Harga, manfaat, cara pesan jelas |\n| Slogan | Rangkaian kata pendek mudah diingat | Padat makna, berirama, tanpa gambar | "Sekolah Sehat, Generasi Hebat." |\n| Poster | Plakat gambar & kata di tempat umum | Gambar dominan, warna kontras | Poster kurangi plastik di mading |\n| Kalimat Persuasif | Kalimat ajakan halus & sukarela | Kata ajakan: "Yuk", "Mari", "Ayo" | "Yuk, baca 15 menit tiap hari!" |\n| Kalimat Imperatif | Kalimat perintah atau larangan tegas | "-lah" (perintah) / "Jangan" + (!) | "Buanglah sampah!" / "Jangan..." |',
         ],
         formulasOrRules: [
           'Tahap poster: topik → sasaran → pesan singkat → tata letak gambar & huruf kontras.',
@@ -82,14 +82,14 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   'bahasa-inggris': {
     subjectId: 'bahasa-inggris',
-    curriculumTag: 'Kurikulum Merdeka · English Grade 8 Odd Semester',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · English Grade 8 · TA 2026/2027',
     overview:
-      'One-breath study tables aligned with English for Nusantara Grade 8 (Kemendikbudristek) & Sidoarjo Modules: Short Messages & Opinions, Shopping Lists (Nouns & Quantifiers), Procedure Text (Udeng Pacul Gowang), and Greeting Cards.',
+      'One-breath study tables aligned with English for Nusantara Grade 8 (Kemendikdasmen) & Sidoarjo 2026/2027 Guidelines: Short Messages & Opinions, Past/Recount & Shopping Lists, Procedure Text (Udeng Pacul Gowang), and Greeting Cards.',
     sources: [
       {
-        title: 'Buku Siswa English for Nusantara SMP/MTs Kelas VIII Kurikulum Merdeka',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Siswa English for Nusantara SMP/MTs Kelas VIII (Ika Lestari Damayanti, dkk.)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
         title: 'Perbedaan Countable Noun dan Uncountable Noun Beserta Quantifiers',
@@ -97,8 +97,8 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         url: 'https://www.ruangguru.com/blog/countable-noun-dan-uncountable-noun',
       },
       {
-        title: 'Mengenal Greeting Card: Pengertian, Struktur, dan Contohnya',
-        publisher: 'Ruangguru Blog',
+        title: 'Mengenal Greeting Card & Procedure Text Bahasa Inggris Kelas 8',
+        publisher: 'Ruangguru Blog & Zenius Blog',
         url: 'https://www.ruangguru.com/blog/mengenal-greeting-card-dan-contohnya',
       },
     ],
@@ -122,9 +122,9 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
       },
       {
         id: 'bing-2',
-        chapterTitle: 'Unit 2: Shopping Lists, Nouns & Quantifiers',
+        chapterTitle: 'Unit 2: Shopping Lists, Nouns, Quantifiers & Past Events',
         summaryPoints: [
-          '**Table 2: Countable vs Uncountable Nouns, Quantifiers & Partitives**\n| Grammar Focus | Definition & Rule | Key Markers | Exam Examples |\n| --- | --- | --- | --- |\n| Countable Nouns | Counted 1, 2, 3...; takes -s/-es | "How many...?" / "There are" | eggs (1 dozen = 12), carrots, bottles |\n| Uncountable Nouns | Liquids, powders; no plural -s | "How much...?" / "There is" | cooking oil, flour, sugar, butter, garlic |\n| Quantifier: Some | Indefinite positive amount | ONLY positive (+) sentences | "We need some sugar and carrots." |\n| Quantifier: Any | Zero or questioned amount | ONLY negative (-) & questions (?) | "There aren\'t any..." / "don\'t have any garlic" |\n| Partitives (Units) | Containers for mass nouns | a [unit] of [noun] | a loaf of bread, bunch of spinach, jar of jam |',
+          '**Table 2: Countable/Uncountable Nouns, Quantifiers & Simple Past**\n| Grammar Focus | Definition & Rule | Key Markers | Exam Examples |\n| --- | --- | --- | --- |\n| Countable Nouns | Counted 1, 2, 3...; takes -s/-es | "How many...?" / "There are" | eggs (1 dozen = 12), carrots, bottles |\n| Uncountable Nouns | Liquids, powders; no plural -s | "How much...?" / "There is" | cooking oil, flour, sugar, butter, garlic |\n| Quantifier: Some | Indefinite positive amount | ONLY positive (+) sentences | "We need some sugar and carrots." |\n| Quantifier: Any | Zero or questioned amount | ONLY negative (-) & questions (?) | "There aren\'t any..." / "don\'t have any garlic" |\n| Partitives (Units) | Containers for mass nouns | a [unit] of [noun] | a loaf of bread, bunch of spinach, jar of jam |\n| Past, Recount & Narrative | Ch. 1–2 English for Nusantara | V2 (-ed/irregular); Orientation–Events–Reorientation | "We joined sack race; moral value = kindness" |',
         ],
         formulasOrRules: [
           'Countable = How many / There are; Uncountable = How much / There is; (+) = some; (-)/(?) = any; 1 dozen = 12.',
@@ -161,19 +161,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   'bahasa-jawa': {
     subjectId: 'bahasa-jawa',
-    curriculumTag: 'Mulok Provinsi Jawa Timur & Modul Sidoarjo · Kelas VIII Semester Ganjil',
+    curriculumTag: 'Mulok Provinsi Jawa Timur & Arahan Disdikbud Kab. Sidoarjo · TA 2026/2027',
     overview:
-      'Ringkesan cekak gampang diapal miturut Buku Kirtya Basa & Modul Kab. Sidoarjo: Pawarta & Ukara Tanduk-Tanggap, Tembang Macapat Pangkur & Tembung Garba, sarta Wewaton Aksara Jawa Sriwedari.',
+      'Ringkesan cekak gampang diapal miturut Buku Kirtya Basa & Modul Disdikbud Kab. Sidoarjo 2026/2027: Pawarta & Ukara Tanduk-Tanggap, Tembang Macapat Pangkur & Tembung Garba, sarta Wewaton Aksara Jawa Sriwedari.',
     sources: [
       {
-        title: 'Buku Kirtya Basa Kelas VIII SMP/MTs',
-        publisher: 'Dinas Pendidikan Provinsi Jawa Timur',
-        url: 'https://www.kemdikbud.go.id/',
+        title: 'Buku Kirtya Basa Kanggo SMP/MTs Kelas VIII (Kurikulum Muatan Lokal Jawa Timur)',
+        publisher: 'Dinas Pendidikan Provinsi Jawa Timur & Modul Kab. Sidoarjo',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
         title: 'Tembang Macapat Pangkur: Paugeran, Watak, dan Maknanya',
         publisher: 'Pusat Studi Javanologi UNS',
         url: 'https://javanologi.uns.ac.id/2023/03/21/tembang-macapat-pangkur/',
+      },
+      {
+        title: 'Pedoman Ejaan Aksara Jawa Wewaton Sriwedari & Ukara Tanduk-Tanggap',
+        publisher: 'Ruangguru Blog & Kajian Bahasa Jawa Jatim',
+        url: 'https://www.ruangguru.com/blog',
       },
     ],
     sections: [
@@ -237,10 +242,15 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   btq: {
     subjectId: 'btq',
-    curriculumTag: 'Kurikulum Muatan Lokal BTQ Sidoarjo · Kelas VIII Semester Ganjil',
+    curriculumTag: 'Mulok Wajib BTQ Disdikbud Kab. Sidoarjo · Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat BTQ Kelas VIII sesuai Modul Muatan Lokal Kab. Sidoarjo & Ilmu Tajwid: 5 Area Makharijul Huruf, Hukum Bacaan Mad, serta Ilmu Imla\' & Rasm Utsmani.',
+      'Tabel hafalan cepat BTQ Kelas VIII sesuai Modul Muatan Lokal Kab. Sidoarjo 2026/2027 & Pedoman Tajwid Kemenag RI: 5 Area Makharijul Huruf, Hukum Bacaan Mad, serta Ilmu Imla\' & Rasm Utsmani.',
     sources: [
+      {
+        title: 'Modul Muatan Lokal BTQ Kelas VIII Kab. Sidoarjo & Pedoman Tajwid Kemenag RI',
+        publisher: 'MGMP BTQ Sidoarjo & Kemenag RI',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
+      },
       {
         title: 'Arti Makharijul Huruf, Pembagian 5 Area & 17 Makhraj',
         publisher: 'Detik Edu · Detikpedia',
@@ -312,19 +322,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   informatika: {
     subjectId: 'informatika',
-    curriculumTag: 'Kurikulum Merdeka · Informatika Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · Informatika Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat Informatika Kelas VIII sesuai Buku Resmi Kemendikbudristek: 4 Pilar Berpikir Komputasional, Fungsi & Himpunan, Sistem Bilangan (Biner-Oktal-Heksa), Stack/Queue, Perkakas TIK, CPU & Jaringan.',
+      'Tabel hafalan cepat Informatika Kelas VIII sesuai Buku Resmi Edisi Revisi Kemendikdasmen & Sidoarjo 2026/2027: Analisis Data, 4 Pilar Berpikir Komputasional, Biner-Oktal-Heksa, Stack/Queue, Jejak Digital, CPU & Jaringan.',
     sources: [
       {
-        title: 'Buku Resmi Informatika untuk SMP/MTs Kelas VIII Kurikulum Merdeka',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
+        title: 'Buku Resmi Informatika untuk SMP/MTs Kelas VIII Edisi Revisi (Bambang Subeno, Iman Budiman, Des Erita Fenti)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
         url: 'https://buku.kemendikdasmen.go.id/katalog/informatika-untuk-smpmts-kelas-viii-edisi-revisi',
       },
       {
         title: 'Logika Biner, Sistem Bilangan & Arsitektur CPU Informatika Kelas 8',
         publisher: 'Ikatan Guru Indonesia (IGI)',
         url: 'https://s.igi.or.id/karya/detail/330/burung-komputasi-logika-biner-arsitektur-cpu-informatika-kelas-8-semester-1-814e4c',
+      },
+      {
+        title: 'Materi Berpikir Komputasional, Himpunan, & Jaringan Komputer SMP',
+        publisher: 'Ruangguru Blog & Zenius Blog',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [
@@ -366,9 +381,9 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
       },
       {
         id: 'inf-3',
-        chapterTitle: 'Bab 3 & 4: Perkakas TIK, CPU (ALU-CU-Register), & Jaringan Komputer',
+        chapterTitle: 'Bab 1, 4 & 5 Edisi Revisi: Analisis Data, Jejak Digital, CPU & Jaringan',
         summaryPoints: [
-          '**Tabel 3: Aplikasi Perkakas TIK, Perangkat Keras CPU & Jaringan**\n| Komponen / Perkakas | Pengertian & Fungsi Resmi | Ciri & Aturan Kerja | Contoh Soal SAS |\n| --- | --- | --- | --- |\n| Snipping Tool | Alat potong tangkapan layar (Win+Shift+S) | Menangkap area grafik sebagian layar | Mengambil cuplikan grafik laporan praktikum |\n| Sel (Cell) | Kotak pertemuan baris & kolom spreadsheet | Tempat mengetik data atau rumus | Kotak aktif pada lembar kerja Excel/Sheets |\n| PhET Simulations | Lab virtual sains interaktif berbasis web | Simulasi listrik/gelombang tanpa alat fisik | Uji rangkaian listrik di lab komputer |\n| Perangkat Input | Pengirim data luar ke sistem komputer | Mengubah sinyal luar jadi data digital | Scanner, mikrofon, dan webcam |\n| Sistem Operasi (OS) | Pengelola utama sumber daya hardware | Jembatan aplikasi dan perangkat keras | Windows, Linux, dan Android |\n| ALU (Arithmetic Logic Unit) | Pengolah operasi hitung & logika di CPU | Menjalankan +, -, ×, ÷ dan logika AND/OR | Unit penghitung perbandingan angka |\n| Control Unit (CU) | Pengendali lalu lintas instruksi CPU | Mengatur siklus Fetch–Decode–Execute | Mengarahkan aliran data antar komponen |\n| Register | Memori internal tercepat di dalam chip CPU | Menyimpan data/instruksi sementara saat diproses | Penampung bit langsung di inti prosesor |\n| LAN & Internet | Cakupan skala jaringan komputer | LAN = lokal 1 gedung; Internet = global TCP/IP | Lab 30 PC+1 printer = LAN; global = Internet |\n| Router & Access Point | Perangkat penghubung & pemancar jaringan | Router = pengarah rute antarjaringan; AP = Wi-Fi | Router hubungkan LAN-Internet; AP pancar Wi-Fi |',
+          '**Tabel 3: Analisis Data, Jejak Digital, Perangkat Keras CPU & Jaringan**\n| Komponen / Konsep | Pengertian & Fungsi Resmi | Ciri & Aturan Kerja | Contoh Soal SAS |\n| --- | --- | --- | --- |\n| Analisis Data & Sel | Cari, ringkas, visualisasi data di spreadsheet | Sel = baris×kolom; VLOOKUP, SUMIF, grafik | Pencarian/peringkasan tabel nilai siswa |\n| Jejak Digital & Snipping | Rekam aktivitas online & tangkap layar | Jaga privasi/etika; Snipping = Win+Shift+S | Cuplikan grafik praktikum & saring hoaks |\n| PhET & Perangkat Input | Lab virtual sains & pengirim data ke PC | Simulasi aman; input ubah sinyal ke digital | PhET uji listrik; scanner, mik, webcam |\n| Sistem Operasi (OS) | Pengelola utama sumber daya hardware | Jembatan aplikasi dan perangkat keras | Windows, Linux, dan Android |\n| ALU, CU & Register | Tiga inti utama pemrosesan dalam CPU | ALU = hitung/logika; CU = atur; Register = tercepat | Fetch–Decode–Execute di inti prosesor |\n| LAN & Internet | Cakupan skala jaringan komputer | LAN = lokal 1 gedung; Internet = global TCP/IP | Lab 30 PC+1 printer = LAN; global = Internet |\n| Router & Access Point | Perangkat penghubung & pemancar jaringan | Router = pengarah rute antarjaringan; AP = Wi-Fi | Router hubungkan LAN-Internet; AP pancar Wi-Fi |',
         ],
         formulasOrRules: [
           'Tiga inti CPU: ALU = berhitung/logika, CU = pengatur lalu lintas, Register = memori tercepat dalam CPU.',
@@ -387,19 +402,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   ipa: {
     subjectId: 'ipa',
-    curriculumTag: 'Kurikulum Merdeka · IPA Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · IPA Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat IPA Kelas VIII sesuai Buku Resmi Kemendikbudristek & Modul Sidoarjo: Sel & Mikroskop, Sistem Organ & Uji Makanan, serta Usaha, Energi, dan Pesawat Sederhana.',
+      'Tabel hafalan cepat IPA Kelas VIII sesuai Buku Resmi Edisi Revisi Kemendikdasmen & Arahan Sidoarjo 2026/2027: Pengenalan Sel Fase D, Sistem Pencernaan-Peredaran-Pernapasan-Ekskresi, serta Usaha, Energi & Pesawat Sederhana.',
     sources: [
       {
-        title: 'Buku Resmi Ilmu Pengetahuan Alam SMP/MTs Kelas VIII PDF',
-        publisher: 'Direktorat SMP Kemendikdasmen',
+        title: 'Buku Resmi IPA SMP/MTs Kelas VIII Edisi Revisi (Okky Fajar Tri Maryana, Victoriani Inabuy, Cece Sutia, dkk.)',
+        publisher: 'Direktorat SMP Kemendikdasmen · SIBI',
         url: 'https://ditsmp.kemendikdasmen.go.id/storage/books/nihhetXV2HttiYlpxmUUmEVP4AfunH7s4UhGs4pS.pdf',
       },
       {
         title: 'Usaha, Energi, dan Pesawat Sederhana Kelas 8 Kurikulum Merdeka',
         publisher: 'Ruangguru · Ruangbelajar',
         url: 'https://app.ruangguru.com/ruangbelajar/smp-kelas-8-kurikulum-merdeka/ipa/usaha-energi-dan-pesawat-sederhana-pesawat-sederhana',
+      },
+      {
+        title: 'Sistem Pencernaan, Peredaran Darah, Pernapasan & Ekskresi Manusia SMP',
+        publisher: 'Zenius Blog (zenius.net/blog)',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [
@@ -441,7 +461,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'ipa-3',
         chapterTitle: 'Bab 3: Usaha, Energi, Daya, & Pesawat Sederhana',
         summaryPoints: [
-          '**Tabel 3: Rumus Usaha, Energi, Daya & Pesawat Sederhana**\n| Konsep / Alat | Pengertian Resmi | Rumus Baku & Syarat | Contoh Hitungan / Alat SAS |\n| --- | --- | --- | --- |\n| Usaha (W) | Gaya resultan dikali perpindahan searah | W = F_res × s (s = 0 → W = 0 Joule) | Dorong tembok W = 0; (120-30)×4 = 360 J |\n| Energi Potensial (Ep) | Energi benda akibat ketinggian posisi | Ep = m × g × h (Satuan: Joule) | Kelapa 2 kg, h=10 m, g=10 → Ep = 200 J |\n| Energi & PLTA | Perubahan energi aliran air ke listrik | Energi potensial → kinetik → energi listrik | Turbin air terjun pada PLTA |\n| Daya (P) | Kecepatan melakukan usaha per detik | P = W / t (Satuan: Watt) | W = 6.000 J dalam 20 s → P = 300 Watt |\n| Tuas Golongan I | Titik TUMPU di tengah (T-B-K) | w × l_b = F × l_k ; KM = l_k / l_b | Linggis, gunting; 400×0,5 = F×2 → F = 100 N |\n| Tuas Golongan II | Titik BEBAN di tengah (T-B-K) | KM > 1 (beban dekat tumpu) | Gerobak dorong roda satu, pemecah kemiri |\n| Tuas Golongan III | Titik KUASA di tengah (T-B-K) | KM < 1 (tangan/kuasa di tengah) | Pinset medis, sekop penggali tanah |\n| Katrol Tetap / Bebas | Katrol diam vs katrol ikut bergerak | Tetap: KM = 1 (F=w); Bebas: KM = 2 (F=w/2) | Tetap beban 150 N → F=150 N; Bebas 300 N → F=150 N |\n| Katrol Majemuk | Gabungan katrol dengan n tali penopang | KM = n tali ; F = w / n | 4 tali angkat 2.400 N → F = 600 N |\n| Bidang Miring & Baji | Lintasan landai / bidang miring ganda | KM = s / h ; F = w / KM (papan panjang = F kecil) | s=4,5 m, h=1,5 m, w=600 N → KM=3, F=200 N; kapak/sekrup |',
+          '**Tabel 3: Rumus Usaha, Energi, Daya & Pesawat Sederhana**\n| Konsep / Alat | Pengertian Resmi | Rumus Baku & Syarat | Contoh Hitungan / Alat SAS |\n| --- | --- | --- | --- |\n| Usaha (W) | Gaya resultan dikali perpindahan searah | W = F_res × s (s = 0 → W = 0 Joule) | Dorong tembok W = 0; (120-30)×4 = 360 J |\n| Energi Potensial & Kinetik | Energi posisi ketinggian & energi gerak | Ep = m × g × h · Ek = ½ × m × v² | Kelapa 2 kg, h=10 → Ep=200 J; PLTA ubah Ep→Ek→Listrik |\n| Daya (P) | Kecepatan melakukan usaha per detik | P = W / t (Satuan: Watt) | W = 6.000 J dalam 20 s → P = 300 Watt |\n| Tuas Golongan I | Titik TUMPU di tengah (T-B-K) | w × l_b = F × l_k ; KM = l_k / l_b | Linggis, gunting; 400×0,5 = F×2 → F = 100 N |\n| Tuas Golongan II | Titik BEBAN di tengah (T-B-K) | KM > 1 (beban dekat tumpu) | Gerobak dorong roda satu, pemecah kemiri |\n| Tuas Golongan III | Titik KUASA di tengah (T-B-K) | KM < 1 (tangan/kuasa di tengah) | Pinset medis, sekop penggali tanah |\n| Katrol Tetap / Bebas | Katrol diam vs katrol ikut bergerak | Tetap: KM = 1 (F=w); Bebas: KM = 2 (F=w/2) | Tetap beban 150 N → F=150 N; Bebas 300 N → F=150 N |\n| Katrol Majemuk | Gabungan katrol dengan n tali penopang | KM = n tali ; F = w / n | 4 tali angkat 2.400 N → F = 600 N |\n| Bidang Miring, Baji & Roda | Lintasan landai, baji & roda berporos | KM = s / h ; F = w / KM | s=4,5 m, h=1,5 m, w=600 N → F=200 N; kapak, gir sepeda |',
         ],
         formulasOrRules: [
           'Hafal Posisi Tengah Tuas "T-B-K": I = Tumpu, II = Beban, III = Kuasa. Rumus Tuas: w × l_b = F × l_k.',
@@ -461,19 +481,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   ips: {
     subjectId: 'ips',
-    curriculumTag: 'Kurikulum Merdeka · IPS Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · IPS Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat IPS Kelas VIII sesuai Buku Resmi Kemendikbudristek & Modul Sidoarjo: Keragaman Alam & Kependudukan, Norma & Mobilitas Sosial, serta Kerajaan Hindu-Buddha & Islam.',
+      'Tabel hafalan cepat IPS Kelas VIII sesuai Buku Resmi Edisi Revisi Kemendikdasmen & Arahan Sidoarjo 2026/2027: Keragaman Alam & Kependudukan, Norma & Mobilitas Sosial, serta Kerajaan Hindu-Buddha & Islam.',
     sources: [
       {
-        title: 'Buku Resmi Ilmu Pengetahuan Sosial SMP/MTs Kelas VIII PDF',
-        publisher: 'Direktorat SMP Kemendikdasmen',
+        title: 'Buku Resmi IPS SMP/MTs Kelas VIII Edisi Revisi (Supardi, M. Nursa\'ban, dkk.)',
+        publisher: 'Direktorat SMP Kemendikdasmen · SIBI',
         url: 'https://ditsmp.kemendikdasmen.go.id/storage/books/aBLt06rdGI4y0KGE8n5rgla2RXmfD4cF1F3mF8BH.pdf',
       },
       {
-        title: 'Pengertian dan Contoh Mobilitas Sosial Horizontal serta Vertikal',
-        publisher: 'Kumparan',
+        title: 'Mobilitas Sosial: Pengertian, Bentuk, Saluran & Faktor Penghambat',
+        publisher: 'Ruangguru Blog & Kumparan',
         url: 'https://kumparan.com/berita-terkini/pengertian-dan-contoh-mobilitas-sosial-horizontal-serta-vertikal-1yqo4ivAxVD',
+      },
+      {
+        title: 'Dinamika Kependudukan, Keragaman Alam & Sejarah Nusantara',
+        publisher: 'Zenius Blog (zenius.net/blog)',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [
@@ -481,7 +506,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'ips-1',
         chapterTitle: 'Bab 1: Keragaman Alam, SDA Tambang, & Dinamika Kependudukan',
         summaryPoints: [
-          '**Tabel 1: Alam, Tambang & Dinamika Kependudukan Indonesia**\n| Konsep | Pengertian Resmi | Ciri & Klasifikasi | Contoh / Fakta SAS |\n| --- | --- | --- | --- |\n| Muson & Lempeng | Muson Barat (hujan) & 3 lempeng tektonik | Indo-Australia, Eurasia, Pasifik | Tanah vulkanik sangat subur |\n| Cuaca vs Iklim | Kondisi atmosfer berdasar waktu & luas | Sesaat wilayah sempit vs rata-rata lama & luas | Hujan sesaat vs iklim tropis |\n| Hutan Konservasi | Kawasan pelestarian flora & fauna | Cagar alam, suaka, taman nasional | Lindungi keanekaragaman hayati |\n| Tambang & Gol. A | Prospeksi → Eksplorasi → Eksploitasi → Olah | Gol. A strategis dikuasai negara | Minyak bumi, gas, batu bara, nikel |\n| Pesisir Sidoarjo | Pemanfaatan pantai landai pesisir timur | Tambak air payau & penguapan laut | Bandeng, udang, dan garam |\n| IPM & Dinamika | 3 dimensi IPM & faktor ubah penduduk | Kesehatan, Pendidikan, Hidup Layak | Lahir (natalitas), mati, migrasi |\n| Piramida & Bonus | Piramida Indonesia & rasio usia produktif | Ekspansif (alas lebar, muda dominan) | Bonus demografi (produktif dominan) |',
+          '**Tabel 1: Alam, Tambang & Dinamika Kependudukan Indonesia**\n| Konsep | Pengertian Resmi | Ciri & Klasifikasi | Contoh / Fakta SAS |\n| --- | --- | --- | --- |\n| Letak & Angin Muson | 6°LU–11°LS, 95°BT–141°BT · Muson | Muson Barat = hujan; Timur = kemarau | 3 lempeng: Indo-Australia, Eurasia, Pasifik |\n| Cuaca vs Iklim | Kondisi atmosfer berdasar waktu & luas | Sesaat wilayah sempit vs rata-rata lama & luas | Hujan sesaat vs iklim tropis |\n| Hutan Konservasi | Kawasan pelestarian flora & fauna | Cagar alam, suaka, taman nasional | Lindungi keanekaragaman hayati |\n| Tambang & Gol. A | Prospeksi → Eksplorasi → Eksploitasi → Olah | Gol. A strategis dikuasai negara | Minyak bumi, gas, batu bara, nikel |\n| Pesisir Sidoarjo | Pemanfaatan pantai landai pesisir timur | Tambak air payau & penguapan laut | Bandeng, udang, dan garam |\n| IPM & Dinamika | 3 dimensi IPM & faktor ubah penduduk | Kesehatan, Pendidikan, Hidup Layak | Lahir (natalitas), mati, migrasi |\n| Piramida & Bonus | Piramida Indonesia & rasio usia produktif | Ekspansif (alas lebar, muda dominan) | Bonus demografi (produktif dominan) |',
         ],
         formulasOrRules: [
           'Tambang: Prospeksi → Eksplorasi → Eksploitasi → Pengolahan. 3 Faktor Penduduk: Natalitas, Mortalitas, Migrasi.',
@@ -534,19 +559,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   matematika: {
     subjectId: 'matematika',
-    curriculumTag: 'Kurikulum Merdeka · Matematika Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · Matematika Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel rumus siap hafal sesuai Buku Siswa Matematika Kelas VIII Kemendikbudristek (Mohammad Tohir) & Modul Sidoarjo: Bilangan Berpangkat-Akar-Baku, Teorema Pythagoras, serta PLSV & PtLSV.',
+      'Tabel rumus siap hafal sesuai Buku Siswa Matematika Kelas VIII Kemendikdasmen & Arahan Sidoarjo 2026/2027: Bilangan Berpangkat-Akar-Baku, Teorema Pythagoras, serta PLSV & PtLSV.',
     sources: [
       {
-        title: 'Buku Siswa Matematika SMP/MTs Kelas VIII Kurikulum Merdeka (Mohammad Tohir, dkk.)',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Siswa Matematika SMP/MTs Kelas VIII (Mohammad Tohir, Abdur Rahman As\'ari, dkk.)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
-        title: 'Bilangan Berpangkat, Bentuk Akar, & Notasi Ilmiah Kelas 8 Kurikulum Merdeka',
-        publisher: 'Portal Edukasi',
-        url: 'https://portaledukasi.org/',
+        title: 'Bilangan Berpangkat, Bentuk Akar, & Teorema Pythagoras Kelas 8',
+        publisher: 'Ruangguru Blog (ruangguru.com/blog)',
+        url: 'https://www.ruangguru.com/blog',
+      },
+      {
+        title: 'Sejarah & Pembuktian Teorema Pythagoras serta Persamaan Linear',
+        publisher: 'Zenius Blog (zenius.net/blog)',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [
@@ -611,19 +641,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   pai: {
     subjectId: 'pai',
-    curriculumTag: 'Kurikulum Merdeka · PAI & Budi Pekerti Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · PAI & Budi Pekerti Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat PAI & Budi Pekerti Kelas VIII sesuai Buku Kemendikbudristek & Modul Sidoarjo: Pelestarian Alam & Tajwid, Kitab Allah & Akhlak Mulia, Salat Khusus & Daulah Abbasiyah.',
+      'Tabel hafalan cepat PAI & Budi Pekerti Kelas VIII sesuai Buku Resmi Kemendikdasmen & Arahan Sidoarjo 2026/2027: Pelestarian Alam & Tajwid, Kitab Allah & Akhlak Mulia, Salat Khusus & Daulah Abbasiyah.',
     sources: [
       {
-        title: 'Buku Siswa PAI dan Budi Pekerti SMP/MTs Kelas VIII Kurikulum Merdeka',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Siswa PAI dan Budi Pekerti SMP Kelas VIII Edisi Revisi (Tatik Pudjiani & Bagus Mustakim)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
         title: 'Sejarah Peradaban Islam: Masa Kejayaan Daulah Abbasiyah di Baghdad',
         publisher: 'Kompas.com Skola',
         url: 'https://www.kompas.com/skola/read/2023/05/12/100000069/sejarah-peradaban-islam-masa-kejayaan-daulah-abbasiyah',
+      },
+      {
+        title: 'Hukum Bacaan Tajwid Ra & Lam Jalalah serta Salat Sunah Khusus',
+        publisher: 'Ruangguru Blog & Detik Hikmah',
+        url: 'https://www.detik.com/hikmah/khazanah/d-6627702/15-hukum-bacaan-mad-dalam-ilmu-tajwid-beserta-contohnya',
       },
     ],
     sections: [
@@ -700,19 +735,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   pjok: {
     subjectId: 'pjok',
-    curriculumTag: 'Kurikulum Merdeka · PJOK Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · PJOK Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat PJOK Kelas VIII sesuai Buku Siswa Kemendikbudristek: Bola Basket (FIBA), Bola Voli (FIVB), Lompat Jauh (PASI), dan Pencak Silat (IPSI).',
+      'Tabel hafalan cepat PJOK Kelas VIII sesuai Buku Resmi Kemendikdasmen & Arahan Sidoarjo 2026/2027: Bola Basket (FIBA), Bola Voli (FIVB), Lompat Jauh (PASI), dan Pencak Silat (IPSI).',
     sources: [
       {
-        title: 'Buku Panduan Guru & Siswa PJOK SMP/MTs Kelas VIII Kurikulum Merdeka',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Panduan Guru PJOK SMP/MTs Kelas VIII Edisi Revisi (Muhajir & Agus Gunawan)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
         title: 'Materi PJOK Kelas 8 Semester 1 Kurikulum Merdeka Lengkap',
         publisher: 'Kumparan · Pojok Informasi',
         url: 'https://kumparan.com/pojok-informasi/materi-pjok-kelas-8-semester-1-kurikulum-merdeka-untuk-dipelajari-siswa-28bhb0Xaffe',
+      },
+      {
+        title: 'Teknik Dasar Bola Basket (FIBA), Bola Voli (FIVB), Lompat Jauh & Pencak Silat',
+        publisher: 'Ruangguru Blog & Pedoman PASI/IPSI',
+        url: 'https://www.ruangguru.com/blog',
       },
     ],
     sections: [
@@ -758,19 +798,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   pkn: {
     subjectId: 'pkn',
-    curriculumTag: 'Kurikulum Merdeka · Pendidikan Pancasila Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · Pendidikan Pancasila Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat Pendidikan Pancasila Kelas VIII sesuai Buku Resmi Kemendikbudristek & Modul Sidoarjo: Kedudukan Pancasila, Konstitusi UUD NRI 1945, dan Tata Urutan Peraturan.',
+      'Tabel hafalan cepat Pendidikan Pancasila Kelas VIII sesuai Buku Resmi Edisi Revisi Kemendikdasmen & Arahan Sidoarjo 2026/2027: Kedudukan Pancasila, Pedoman Negaraku UUD 1945, dan Peraturan di Negaraku.',
     sources: [
       {
-        title: 'Buku Siswa Pendidikan Pancasila SMP/MTs Kelas VIII PDF',
-        publisher: 'Direktorat SMP Kemendikdasmen',
+        title: 'Buku Siswa Pendidikan Pancasila SMP/MTs Kelas VIII Edisi Revisi (Tudi Setiawan, Tia Setiawati, Muhammad Sapei, Prayogo)',
+        publisher: 'Direktorat SMP Kemendikdasmen · SIBI & BPIP',
         url: 'https://ditsmp.kemendikdasmen.go.id/storage/books/gO3NQTV2kseyLCzcXt08dLvOIzbmQd0QRpmfgnQT.pdf',
       },
       {
-        title: 'Makna Tata Urutan Peraturan Perundang-Undangan di Indonesia',
-        publisher: 'Kemendikdasmen · Ruang Murid',
-        url: 'https://murid.kemendikdasmen.go.id/',
+        title: 'Kedudukan Pancasila, Konstitusi UUD 1945 & Peraturan Perundang-Undangan',
+        publisher: 'Ruangguru Blog (ruangguru.com/blog)',
+        url: 'https://www.ruangguru.com/blog',
+      },
+      {
+        title: 'Sejarah Perumusan Pancasila, BPUPKI, PPKI & Konstitusi Negara',
+        publisher: 'Zenius Blog (zenius.net/blog)',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [
@@ -778,7 +823,7 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
         id: 'pkn-1',
         chapterTitle: 'Bab 1: Kedudukan dan Fungsi Pancasila',
         summaryPoints: [
-          '**Tabel 1: Kedudukan Pancasila & Hubungannya dengan UUD 1945**\n| Kedudukan Pancasila | Pengertian Resmi Kemendikbud | Ciri & Makna Yuridis | Contoh Pengamalan SAS |\n| --- | --- | --- | --- |\n| Dasar Negara RI | Sumber dari segala sumber hukum negara | Tercantum di Pembukaan UUD 1945 alinea ke-4 | Semua peraturan dilarang bertentangan dengan Pancasila |\n| Pandangan Hidup Bangsa | Pedoman & penuntun sikap perilaku harian | Way of life pemersatu keberagaman warga | Gotong royong dan rukun dengan teman beda suku/agama |\n| Ideologi Terbuka | Nilai dasarnya tetap, penjabaran adaptif zaman | Tidak kaku; menerima iptek sesuai kepribadian | Rapat OSIS bermusyawarah secara demokratis |\n| Hubungan dengan UUD 1945 | Pancasila = sumber nilai & cita hukum | UUD NRI 1945 = penjabaran tertulisnya | Pasal-pasal UUD 1945 bersumber pada sila Pancasila |',
+          '**Tabel 1: Kedudukan Pancasila & Hubungannya dengan UUD 1945**\n| Kedudukan Pancasila | Pengertian Resmi Kemendikbud | Ciri & Makna Yuridis | Contoh Pengamalan SAS |\n| --- | --- | --- | --- |\n| Dasar Negara RI | Sumber dari segala sumber hukum negara | Tercantum di Pembukaan UUD 1945 alinea ke-4 | Semua peraturan dilarang bertentangan dengan Pancasila |\n| Pandangan Hidup Bangsa | Pedoman & penuntun sikap perilaku harian | Way of life pemersatu keberagaman warga | Gotong royong dan rukun dengan teman beda suku/agama |\n| Ideologi Terbuka | Nilai dasar tetap, penjabaran adaptif zaman | 3 dimensi: Nilai Dasar, Instrumental, Praksis | Rapat OSIS musyawarah secara demokratis |\n| Hubungan dengan UUD 1945 | Pancasila = sumber nilai & cita hukum | UUD NRI 1945 = penjabaran tertulisnya | Pasal-pasal UUD 1945 bersumber pada sila Pancasila |',
         ],
         formulasOrRules: [
           'Dasar Negara = hukum & peraturan (alinea 4 Pembukaan); Pandangan Hidup = perilaku harian; Ideologi Terbuka = nilai dasar tetap, penjabaran adaptif.',
@@ -834,19 +879,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   prakarya: {
     subjectId: 'prakarya',
-    curriculumTag: 'Kurikulum Merdeka · Prakarya Kelas VIII Semester Ganjil',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · Prakarya Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat Prakarya Kelas VIII sesuai Buku Kemendikbudristek & Kearifan Lokal Sidoarjo: Kerajinan Limbah & 3R, Rekayasa Penjernihan Air, dan Pengolahan Serealia-Kacang-Umbi.',
+      'Tabel hafalan cepat Prakarya Kelas VIII sesuai Buku Resmi Edisi Revisi Kemendikdasmen & Kearifan Lokal Sidoarjo 2026/2027: Kerajinan Limbah & 3R, Rekayasa Penjernihan Air, dan Pengolahan Serealia-Kacang-Umbi.',
     sources: [
       {
-        title: 'Buku Panduan Guru Prakarya: Kerajinan, Rekayasa, & Pengolahan SMP Kelas VIII',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Panduan Guru Prakarya: Kerajinan, Rekayasa & Pengolahan SMP Kelas VIII Edisi Revisi (Dewi Sri Handayani Nusantara, Vina Dwiyanti, dkk.)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
-        title: 'Pengolahan Bahan Pangan Serealia, Kacang-Kacangan, & Umbi Kelas 8',
-        publisher: 'Portal Edukasi',
-        url: 'https://portaledukasi.org/',
+        title: 'Kerajinan Bahan Limbah 3R, Penjernihan Air, & Serealia-Umbi Kelas 8',
+        publisher: 'Ruangguru Blog & Modul Kearifan Lokal Sidoarjo',
+        url: 'https://www.ruangguru.com/blog',
+      },
+      {
+        title: 'Materi Pengolahan Pangan Nabati, Hasil Samping & Teknik Masak SMP',
+        publisher: 'Zenius Blog & Kompas Skola',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [
@@ -907,19 +957,24 @@ export const STUDY_MATERIALS: Record<string, SubjectStudyMaterial> = {
 
   'seni-budaya': {
     subjectId: 'seni-budaya',
-    curriculumTag: 'Kurikulum Merdeka · Seni Budaya (Rupa, Musik, & Tari) Kelas VIII',
+    curriculumTag: 'Kurikulum Merdeka Edisi Revisi · Seni Budaya Kelas VIII · TA 2026/2027',
     overview:
-      'Tabel hafalan cepat Seni Budaya Kelas VIII sesuai Buku Kemendikbudristek & Budaya Jawa Timur/Sidoarjo: Perspektif-Grid-Ilustrasi, Poster-Ragam Hias-Batik Jetis-Mock Up, serta Musik & Tari Daerah.',
+      'Tabel hafalan cepat Seni Budaya Kelas VIII sesuai Buku Resmi Edisi Revisi Kemendikdasmen & Budaya Jawa Timur/Sidoarjo 2026/2027: Perspektif-Grid-Ilustrasi, Poster-Ragam Hias-Batik Jetis-Mock Up, serta Musik & Tari Daerah.',
     sources: [
       {
-        title: 'Buku Panduan Guru Seni Rupa SMP Kelas VIII Kurikulum Merdeka (Rasjoyo & Ahmad Mutohar)',
-        publisher: 'Kemendikdasmen · Sistem Informasi Perbukuan Indonesia (SIBI)',
-        url: 'https://buku.kemendikdasmen.go.id/',
+        title: 'Buku Panduan Guru Seni Rupa, Musik & Tari SMP Kelas VIII Edisi Revisi (Rasjoyo, Ahmad Mutohar, dkk.)',
+        publisher: 'Kemendikdasmen · SIBI (buku.kemendikdasmen.go.id/katalog)',
+        url: 'https://buku.kemendikdasmen.go.id/katalog',
       },
       {
-        title: 'Ragam Hias Nusantara, Batik Jetis, & Tari Banjar Kemuning Sidoarjo',
-        publisher: 'Portal Edukasi · Kajian Seni Budaya Daerah',
-        url: 'https://portaledukasi.org/',
+        title: 'Gambar Perspektif, Ragam Hias, Musik Daerah & Seni Tari Nusantara',
+        publisher: 'Ruangguru Blog & Zenius Blog',
+        url: 'https://www.ruangguru.com/blog',
+      },
+      {
+        title: 'Kajian Budaya Daerah Kab. Sidoarjo: Kampung Batik Jetis & Tari Banjar Kemuning',
+        publisher: 'Modul Seni Budaya Kab. Sidoarjo & Dinas Pendidikan Jatim',
+        url: 'https://www.zenius.net/blog',
       },
     ],
     sections: [

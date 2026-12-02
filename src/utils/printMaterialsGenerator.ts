@@ -134,10 +134,10 @@ export function generatePrintableBookletHtml(
           <div class="header-left">
             <div class="brand-row">
               <span class="brand-title">MAUPINTAR · MATERI INTI SAS KELAS 8</span>
-              <span class="badge-curriculum">KURIKULUM MERDEKA · KEMENDIKBUDRISTEK</span>
+              <span class="badge-curriculum">KURIKULUM MERDEKA EDISI REVISI · KEMENDIKDASMEN 2026/2027</span>
             </div>
             <h1 class="subject-title">${sub.rawTitle || sub.name.toUpperCase()}</h1>
-            <p class="subject-meta">Modul Pendamping Sidoarjo & Buku Resmi Kemendikbud · Semester Ganjil</p>
+            <p class="subject-meta">Buku Paket Terbaru Kemendikdasmen & Arahan Disdikbud Sidoarjo · TA 2026/2027</p>
           </div>
           <div class="header-right">
             <div class="page-badge">HALAMAN 1 / 2</div>
@@ -178,10 +178,10 @@ export function generatePrintableBookletHtml(
           <div class="header-left">
             <div class="brand-row">
               <span class="brand-title">MAUPINTAR · MATERI INTI SAS KELAS 8</span>
-              <span class="badge-curriculum">KURIKULUM MERDEKA · KEMENDIKBUDRISTEK</span>
+              <span class="badge-curriculum">KURIKULUM MERDEKA EDISI REVISI · KEMENDIKDASMEN 2026/2027</span>
             </div>
             <h1 class="subject-title">${sub.rawTitle || sub.name.toUpperCase()}</h1>
-            <p class="subject-meta">Tabel Lanjutan, Strategi Menjawab 30 Soal SAS & Rujukan Resmi</p>
+            <p class="subject-meta">Tabel Lanjutan, Strategi Menjawab 30 Soal SAS & Rujukan SIBI 2026/2027</p>
           </div>
           <div class="header-right">
             <div class="page-badge page-badge-alt">HALAMAN 2 / 2</div>
@@ -218,7 +218,7 @@ export function generatePrintableBookletHtml(
           <!-- Official Book Sources & Accreditation Seal -->
           <div class="footer-box-wrap">
             <div class="sources-box">
-              <div class="sources-title">📚 DAFTAR SUMBER RUJUKAN RESMI KEMENDIKBUDRISTEK:</div>
+              <div class="sources-title">📚 RUJUKAN BUKU PAKET TERBARU KEMENDIKDASMEN (SIBI) & ARTIKEL PENDUKUNG:</div>
               <ol class="sources-list">
                 ${mat.sources
                   .map(
